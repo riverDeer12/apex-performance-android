@@ -236,6 +236,15 @@ class HomeState {
                     tab = AppTab.HOME
                 }
             }
+            // The package reminder opens the package from home's first screen.
+            tab == AppTab.HOME && NotificationRouter.opensPackage -> {
+                if (tab in tabs) {
+                    navigator(AppTab.HOME).popToRoot()
+                } else {
+                    // Only clients have a package (and home).
+                    NotificationRouter.opensPackage = false
+                }
+            }
             // Requests open from appointments when there is no requests tab.
             tab == AppTab.APPOINTMENT_REQUESTS && tab !in tabs -> {
                 tab = AppTab.APPOINTMENTS

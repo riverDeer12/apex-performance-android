@@ -20,6 +20,7 @@ import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material.icons.outlined.GpsFixed
+import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Straighten
@@ -88,6 +89,7 @@ data class AppNotification(
             "client_goal" -> Icons.Outlined.GpsFixed
             "monthly_review", "monthly_review_reminder" -> Icons.Outlined.Description
             "training" -> Icons.Outlined.FitnessCenter
+            "package_reminder" -> Icons.Outlined.Inventory2
             else -> Icons.Outlined.Notifications
         }
 }
