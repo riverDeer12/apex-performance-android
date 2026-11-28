@@ -66,6 +66,7 @@ import software.rdd.apexperformance.core.network.ApiClient
 import software.rdd.apexperformance.core.widget.ApexWidget
 import software.rdd.apexperformance.core.util.AppTab
 import software.rdd.apexperformance.core.util.DateFormats
+import software.rdd.apexperformance.core.util.NotificationRouter
 import software.rdd.apexperformance.core.util.Permissions
 import software.rdd.apexperformance.model.Appointment
 import software.rdd.apexperformance.model.AppointmentsStatus
@@ -106,6 +107,8 @@ class ClientHomeScreen(private val openTab: (AppTab) -> Unit) : Screen() {
     private var approvedAppointments by mutableStateOf<List<Appointment>>(emptyList())
     private var pendingAppointments by mutableStateOf<List<Appointment>>(emptyList())
     private var isLoading by mutableStateOf(false)
+    // Client and appointments loaded (or failed) once, the package can open.
+    private var hasLoaded by mutableStateOf(false)
     private var goal by mutableStateOf<ClientGoal?>(null)
     private var showGoalSheet by mutableStateOf(false)
     // Changed on every load, the Health Connect card reads the day again.
@@ -119,6 +122,14 @@ class ClientHomeScreen(private val openTab: (AppTab) -> Unit) : Screen() {
         // Fresh data every time the screen is shown, not only after pulling to refresh.
         LaunchedEffect(Unit) {
             load()
+        }
+
+        // A tapped package reminder opens the package once its data is here.
+        val navigator = LocalNavigator.current
+        LaunchedEffect(NotificationRouter.opensPackage, hasLoaded) {
+            if (!NotificationRouter.opensPackage || !hasLoaded) return@LaunchedEffect
+            NotificationRouter.opensPackage = false
+            navigator.push(MyPackageScreen(client, approvedAppointments, pendingAppointments))
         }
 
         val planTitle = ClientPlan.from(client?.plan)?.let { stringResource(it.title) }
@@ -587,6 +598,7 @@ class ClientHomeScreen(private val openTab: (AppTab) -> Unit) : Screen() {
                     pendingAppointments = it.pendingAppointments
                 }
             }
+            hasLoaded = true
 
             updateWidget()
 

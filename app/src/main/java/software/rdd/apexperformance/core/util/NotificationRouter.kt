@@ -36,6 +36,9 @@ object NotificationRouter {
     // Appointment a tapped reminder ("Trening za 2 h") opens.
     var pendingAppointmentId by mutableStateOf<String?>(null)
 
+    // A package reminder ("Paket uskoro istječe") opens the client's package on home.
+    var opensPackage by mutableStateOf(false)
+
     fun handle(
         notificationType: String,
         conversationId: String? = null,
@@ -62,6 +65,10 @@ object NotificationRouter {
             "body_measurement" -> pendingTab = AppTab.BODY_MEASUREMENTS
             "client_goal", "monthly_review" -> pendingTab = AppTab.HOME
             "monthly_review_reminder" -> pendingTab = AppTab.CLIENTS
+            "package_reminder" -> {
+                opensPackage = true
+                pendingTab = AppTab.HOME
+            }
             else -> if (BuildConfig.DEBUG) Log.w("NotificationRouter", "Unknown notification type: $notificationType")
         }
     }
