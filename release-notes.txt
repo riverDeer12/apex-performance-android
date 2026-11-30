@@ -1,6 +1,3 @@
 Novosti:
-- Zajednički termin: trener vodi treninge za više klijenata u isto vrijeme ("+ Klijent"), s prekidačem i zajedničkim vremenom; uređivanje, popis treninga i obavijesti otvaraju cijeli termin.
-- Promjena jezika sada radi na svim uređajima.
-- Zvonce i poruke u gornjoj traci svakog ekrana.
-- YouTube video preko cijelog ekrana.
-- Dodir na karticu u donjem izborniku uvijek otvara njen početni ekran.
+- Podsjetnik da ti paket istječe (ostao 1 trening ili nijedan) sada stiže i kao obavijest na mobitel; dodir otvara Moj paket.
+- Manja poboljšanja i ispravci.
