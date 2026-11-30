@@ -5,16 +5,16 @@
 - **Projekt:** Apex Performance – Android
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
-- **Verzija:** 1.45 (44)
-- **Zadnje ažurirano:** 2026-11-28
+- **Verzija:** 1.46 (45)
+- **Zadnje ažurirano:** 2026-11-30
 
 ## Zadnje isporučeno
+- 2026-11-30 1.46 na zatvorenom testiranju: podsjetnik za paket kao obavijest (otvara Moj paket)
 - 2026-11-28 Podsjetnik da paket istječe stiže i kao notifikacija; dodir otvara Moj paket
 - 2026-11-24 Dnevni workflow „Store status”: stanje na Google Playu zapisuje u store-status.json (grana store-status) za dashboard
 - 2026-11-19 1.45: treninzi sesije uvijek se otvaraju kao sesija
 - 2026-11-19 1.44: zajednički trening, jezik iz aplikacije radi i s Google Playa, gornja traka, video, tabovi
 - 2026-11-17 Health Connect: puls na treningu, san, koraci, kalorije, puls u mirovanju
-- 2026-10-09 1.3: redizajn i funkcije prenesene s iOS-a
 
 ## Čeka
 - 1.45 je na zatvorenom testiranju na Google Playu; za objavu u produkciji treba dovoljno testera (na vlasniku).
