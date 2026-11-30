@@ -17,7 +17,7 @@
 - 2026-11-17 Health Connect: puls na treningu, san, koraci, kalorije, puls u mirovanju
 
 ## Čeka
-- 1.45 je na zatvorenom testiranju na Google Playu; za objavu u produkciji treba dovoljno testera (na vlasniku).
+- 1.46 je na zatvorenom testiranju na Google Playu; za objavu u produkciji treba dovoljno testera (na vlasniku).
 
 ## Klijent
 - Aplikacija je u stvarnoj upotrebi (termini, krediti i prijave klijenata).
