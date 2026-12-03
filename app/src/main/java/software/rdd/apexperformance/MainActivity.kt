@@ -11,6 +11,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import software.rdd.apexperformance.core.auth.AuthManager
+import software.rdd.apexperformance.core.health.HealthConnectWorkouts
 import software.rdd.apexperformance.core.network.OfflineTrainingQueue
 import software.rdd.apexperformance.core.network.PushTokenService
 import software.rdd.apexperformance.core.util.AppLanguage
@@ -75,6 +76,8 @@ class MainActivity : ComponentActivity() {
         AppUpdateChecker.check(this, updateLauncher)
         // Training saves made without a connection.
         OfflineTrainingQueue.syncLater()
+        // Workouts from other apps in Health Connect (clients only, once allowed).
+        HealthConnectWorkouts.syncLater()
     }
 
     override fun onNewIntent(intent: Intent) {

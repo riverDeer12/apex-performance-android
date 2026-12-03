@@ -2,6 +2,7 @@ package software.rdd.apexperformance.ui.clients
 
 import software.rdd.apexperformance.ui.components.EmptyStateView
 import androidx.compose.material.icons.outlined.FitnessCenter
+import androidx.compose.material.icons.outlined.Watch
 import androidx.compose.ui.platform.testTag
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -89,6 +90,7 @@ import software.rdd.apexperformance.ui.fms.FunctionalMovementScreenScreen
 import software.rdd.apexperformance.ui.theme.ApexColors
 import software.rdd.apexperformance.ui.theme.ApexText
 import software.rdd.apexperformance.ui.trainings.ClientTrainingProgressScreen
+import software.rdd.apexperformance.ui.trainings.ExternalActivitiesScreen
 import software.rdd.apexperformance.ui.trainings.PersonalRecordsScreen
 import software.rdd.apexperformance.ui.trainings.TrainingSessionScreen
 import software.rdd.apexperformance.ui.trainings.TrainingRows
@@ -444,6 +446,17 @@ class ClientDetailsScreen(private val client: Client) : Screen() {
                         if (saved.client.id == client.id) upsertTraining(saved)
                     }))
             }
+
+            // What the client did outside the studio (Garmin Connect, Mi Fitness...), read-only.
+            SettingsRow(
+                icon = Icons.Outlined.Watch,
+                iconTint = ApexColors.accent,
+                modifier = Modifier.testTag("client-external-activities"),
+                title = stringResource(R.string.external_activities_title),
+                showChevron = true,
+                onClick = { navigator.push(ExternalActivitiesScreen(client.id, client.fullName)) }
+            )
+            RowDivider()
 
             if (trainings.isEmpty()) {
                 EmptyStateView(

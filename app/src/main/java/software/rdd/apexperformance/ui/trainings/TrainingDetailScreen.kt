@@ -92,6 +92,7 @@ import software.rdd.apexperformance.core.network.ApiClient
 import software.rdd.apexperformance.core.network.HttpMethod
 import software.rdd.apexperformance.ui.components.ApexPrimaryButton
 import software.rdd.apexperformance.core.health.HealthConnect
+import software.rdd.apexperformance.core.health.HealthConnectWorkouts
 import java.time.Instant
 import androidx.compose.material.icons.outlined.Timer
 
@@ -339,7 +340,7 @@ class TrainingDetailScreen(
                 isReadingHealth = true
                 launch {
                     if (HealthConnect.isConnected()) readHealth()
-                    else permissions.launch(setOf(HealthConnect.heartRatePermission))
+                    else permissions.launch(setOf(HealthConnect.heartRatePermission) + HealthConnectWorkouts.permissions)
                 }
             }
             Text(stringResource(R.string.health_connect_hint), style = ApexText.footnote, color = ApexColors.secondaryLabel)

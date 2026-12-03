@@ -17,6 +17,8 @@ import androidx.compose.ui.unit.dp
 import software.rdd.apexperformance.R
 import software.rdd.apexperformance.core.navigation.Screen
 import software.rdd.apexperformance.core.network.ApiClient
+import software.rdd.apexperformance.core.navigation.LocalNavigator
+import software.rdd.apexperformance.model.ExternalActivity
 import software.rdd.apexperformance.model.Training
 import software.rdd.apexperformance.model.Workout
 import software.rdd.apexperformance.ui.components.ApexLabel
@@ -37,9 +39,17 @@ class ClientTrainingProgressScreen(
 
     private var period by mutableStateOf(ProgressPeriod.SIX_MONTHS)
     private var workouts by mutableStateOf<List<Workout>>(emptyList())
+    // Workouts from other devices (Garmin Connect, Mi Fitness...).
+    private var activities by mutableStateOf<List<ExternalActivity>>(emptyList())
 
     @Composable
     override fun Content() {
+        val navigator = LocalNavigator.current
+
+        LaunchedEffect(Unit) {
+            // A card above the charts, the charts work without it.
+            runCatching { ExternalActivity.load(clientId) }.getOrNull()?.let { activities = it }
+        }
         LaunchedEffect(Unit) {
             // Only used for muscle groups, so the charts work without it.
             if (workouts.isEmpty()) {
@@ -62,6 +72,12 @@ class ClientTrainingProgressScreen(
                     }
 
                     ProgressPeriodMenu(period) { period = it }
+                }
+
+                if (activities.isNotEmpty()) {
+                    ExternalActivitiesMonthCard(activities) {
+                        navigator.push(ExternalActivitiesScreen(clientId, clientName, canDelete = clientId == null))
+                    }
                 }
 
                 TrainingProgress(trainings = trainings, workouts = workouts, period = period)

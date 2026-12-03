@@ -16,6 +16,10 @@
     <uses-permission android:name="android.permission.health.READ_STEPS" />
     <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED" />
     <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE" />
+    <!-- Workouts from other apps (Garmin Connect, Strava...): type, time, distance, energy
+         and heart rate of each go to the server for the client and their coach. -->
+    <uses-permission android:name="android.permission.health.READ_EXERCISE" />
+    <uses-permission android:name="android.permission.health.READ_DISTANCE" />
 
     <!-- Whether Health Connect (an app from Google Play before Android 14) is installed. -->
     <queries>
