@@ -1,3 +1,3 @@
 Novosti:
-- Podsjetnik da ti paket istječe (ostao 1 trening ili nijedan) sada stiže i kao obavijest na mobitel; dodir otvara Moj paket.
+- Treninzi iz Garmin Connecta, Mi Fitnessa, Strave i drugih aplikacija iz Health Connecta sada se vide u Treninzima, u napretku i kod trenera.
 - Manja poboljšanja i ispravci.
