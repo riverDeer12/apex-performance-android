@@ -19,7 +19,7 @@
 ## Čeka
 - Prije sljedećeg izdanja na Google Playu: u Play Consoleu (App content → Health apps) dodati READ_EXERCISE i READ_DISTANCE s obrazloženjem (na vlasniku).
 - Backend za aktivnosti s drugih uređaja i pravila privatnosti na webu čekaju puštanje u produkciju (na vlasniku).
-- 1.45 je na zatvorenom testiranju na Google Playu; za objavu u produkciji treba dovoljno testera (na vlasniku).
+- 1.46 je na zatvorenom testiranju na Google Playu; za objavu u produkciji treba dovoljno testera (na vlasniku).
 
 ## Klijent
 - Aplikacija je u stvarnoj upotrebi (termini, krediti i prijave klijenata).
