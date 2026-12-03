@@ -64,6 +64,7 @@ class HealthPermissionsActivity : ComponentActivity() {
                     Text(stringResource(R.string.health_daily_connect_hint), style = ApexText.body, color = ApexColors.label)
                     Text(stringResource(R.string.health_rationale_heart_rate), style = ApexText.body, color = ApexColors.label)
                     Text(stringResource(R.string.health_rationale_daily), style = ApexText.body, color = ApexColors.label)
+                    Text(stringResource(R.string.health_rationale_workouts), style = ApexText.body, color = ApexColors.label)
                     Text(stringResource(R.string.health_rationale_rest), style = ApexText.body, color = ApexColors.label)
 
                     val language = stringResource(R.string.app_language_code)

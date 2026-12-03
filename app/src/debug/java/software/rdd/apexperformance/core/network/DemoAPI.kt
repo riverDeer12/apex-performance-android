@@ -77,7 +77,7 @@ object DemoAPI {
     enum class Kind {
         USER, COACH, CLIENT, WORKOUT, WORKOUT_TYPE, TRAINING, EXERCISE, EXERCISE_SET,
         MEASUREMENT, APPOINTMENT, TIME_SLOT, STATUS, REQUEST, CONVERSATION, MESSAGE,
-        ATTACHMENT, NOTIFICATION, RECORD, REVIEW, FMS, TEMPLATE, CATALOG
+        ATTACHMENT, NOTIFICATION, RECORD, REVIEW, FMS, TEMPLATE, CATALOG, ACTIVITY
     }
 
     fun id(kind: Kind, number: Int = 0): String =
@@ -867,6 +867,38 @@ private class Fixtures(private val role: DemoAPI.Role, private val language: Str
                 "sets" to sets,
                 "isSupersetWithPrevious" to exercise.isSuperset,
                 "paceType" to DemoAPI.paceTypes[exercise.workout]
+            )
+        }
+
+    // Ana's workouts from other apps (invented), read from Health Connect, newest first.
+    val anaExternalActivities: List<JsonObject>
+        get() {
+            fun activity(
+                number: Int, type: String, app: String, start: ZonedDateTime, minutes: Int,
+                meters: Double?, kcal: Double?, average: Int?, max: Int?
+            ) = json(
+                "id" to DemoAPI.id(DemoAPI.Kind.ACTIVITY, number),
+                "clientId" to DemoAPI.anaClientId,
+                "source" to "health_connect",
+                "sourceApp" to app,
+                "externalId" to "demo-$number",
+                "activityType" to type,
+                "startedAt" to iso(start),
+                "endedAt" to iso(start.plusMinutes(minutes.toLong())),
+                "durationSeconds" to minutes * 60,
+                "distanceMeters" to meters,
+                "activeEnergyKcal" to kcal,
+                "avgHeartRate" to average,
+                "maxHeartRate" to max,
+                "createdAt" to iso(start.plusMinutes(minutes + 10L))
+            )
+            return listOf(
+                activity(1, "running", "Garmin Connect", day(-2, 7), 46, 8240.0, 512.0, 152, 174),
+                activity(2, "walking", "Mi Fitness", day(-4, 12, 30), 38, 3150.0, 164.0, 104, 121),
+                activity(3, "cycling", "Strava", day(-6, 9), 92, 31400.0, 780.0, 138, 166),
+                activity(4, "yoga", "Samsung Health", day(-9, 20), 30, null, 96.0, 92, 110),
+                activity(5, "running", "Garmin Connect", day(-12, 7), 41, 7300.0, 455.0, 149, 169),
+                activity(6, "hiking", "Garmin Connect", day(-17, 10), 165, 11800.0, 960.0, 118, 151)
             )
         }
 
@@ -1764,6 +1796,13 @@ private class Fixtures(private val role: DemoAPI.Role, private val language: Str
                 else anaTrainings.filter { (it["isCompleted"] as? JsonPrimitive)?.booleanOrNull == true }
             )
         }
+        // Workouts from other apps: Ana's, for her and for the coach asking for her.
+        if (route("GET", "external-activities") != null) return ok(if (asksForAna) anaExternalActivities else emptyList())
+        if (route("PUT", "external-activities") != null) {
+            val sent = (input["activities"] as? JsonArray)?.size ?: 0
+            return ok(json("created" to sent, "updated" to 0))
+        }
+        route("DELETE", "external-activities/*")?.let { ids -> return ok(json("id" to ids[0])) }
         if (route("GET", "training-templates") != null) return ok(templates)
         if (route("GET", "workouts") != null) return ok(allWorkouts)
         route("GET", "workouts/*")?.let { ids ->

@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import software.rdd.apexperformance.R
 import software.rdd.apexperformance.core.health.HealthConnect
+import software.rdd.apexperformance.core.health.HealthConnectWorkouts
 import software.rdd.apexperformance.core.health.HealthMath
 import software.rdd.apexperformance.core.util.DateFormats
 import software.rdd.apexperformance.core.util.ToastManager
@@ -125,7 +126,8 @@ fun HealthConnectCard(refreshKey: Int) {
                     isLoading = isConnecting
                 ) {
                     isConnecting = true
-                    permissions.launch(HealthConnect.dailyPermissions)
+                    // Workouts from other apps are asked at the same time.
+                    permissions.launch(HealthConnect.dailyPermissions + HealthConnectWorkouts.permissions)
                 }
             }
         }
