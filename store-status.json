@@ -1,0 +1,43 @@
+{
+  "checked": "2026-12-05T13:28:46.070Z",
+  "googlePlay": {
+    "package": "software.rdd.apexperformance",
+    "tracks": [
+      {
+        "track": "alpha",
+        "releases": [
+          {
+            "name": "46 (1.47)",
+            "versionCodes": [
+              "46"
+            ],
+            "status": "draft",
+            "userFraction": null
+          },
+          {
+            "name": "1.46",
+            "versionCodes": [
+              "45"
+            ],
+            "status": "completed",
+            "userFraction": null
+          }
+        ]
+      },
+      {
+        "track": "internal",
+        "releases": [
+          {
+            "name": "46 (1.47)",
+            "versionCodes": [
+              "46"
+            ],
+            "status": "completed",
+            "userFraction": null
+          }
+        ]
+      }
+    ],
+    "production": false
+  }
+}
