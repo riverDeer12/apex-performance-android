@@ -16,7 +16,7 @@
     <string name="all_plans">Svi planovi</string>
     <string name="all_trainings_subtitle">Treninzi svih klijenata</string>
     <string name="all_workouts">Sve vježbe</string>
-    <string name="already_in_appointment">Već ste u terminu</string>
+    <string name="already_in_appointment">Već si u terminu</string>
     <!-- Language the app is shown in, used to pick API translations. -->
     <string name="app_language_code">hr</string>
     <string name="appearance">Izgled</string>
@@ -33,7 +33,7 @@
     <string name="approve_request">Prihvati izmjenu</string>
     <string name="approve_request_confirmation">Odobravanje poslanog zahtjeva klijenta.</string>
     <string name="approve_request_info">Odobravanje poslanog zahtjeva klijenta.</string>
-    <string name="approve_request_question">Želite li odoriti zahtjev?</string>
+    <string name="approve_request_question">Želiš li odobriti zahtjev?</string>
     <string name="approved_appointments">Trenutni termini</string>
     <string name="arms">Ruke</string>
     <string name="assign">Dodijeli</string>
@@ -55,8 +55,8 @@
     <string name="cancel">Otkaži</string>
     <string name="cancel_appointment">Otkaži termin</string>
     <string name="cancel_appointment_info">Otkazivanje ovog termina.</string>
-    <string name="cancel_appointment_question">Želite li otkazati ovaj termin?</string>
-    <string name="cancelation_comment_placeholder">Unesite razlog otkazivanja termina...</string>
+    <string name="cancel_appointment_question">Želiš li otkazati ovaj termin?</string>
+    <string name="cancelation_comment_placeholder">Unesi razlog otkazivanja termina…</string>
     <string name="cancelation_request">Otkazivanje termina</string>
     <string name="cancelation_requests">Zahtjevi za otkazivanje</string>
     <string name="cancelation_terms_by_agreement">Uvjeti otkazivanja prema dogovoru</string>
@@ -64,9 +64,9 @@
     <string name="category">Kategorija</string>
     <string name="category_mobility_flexibility">Mobilnost i fleksibilnost</string>
     <string name="category_strength_conditioning">Snaga i kondicija</string>
-    <string name="change_password">Promjeni lozinku</string>
+    <string name="change_password">Promijeni lozinku</string>
     <string name="change_profile_picture">Promijeni profilnu sliku</string>
-    <string name="change_username">Promjeni korisničko ime</string>
+    <string name="change_username">Promijeni korisničko ime</string>
     <string name="chat_attach">Priloži</string>
     <string name="chat_block">Blokiraj razgovor</string>
     <string name="chat_block_info">Ni ti ni trener nećete moći pisati dok ga ne odblokiraš. Poruke ostaju sačuvane.</string>
@@ -94,7 +94,7 @@
     <string name="chat_photo">📷 Slika</string>
     <string name="chat_photo_or_gif">Slika ili GIF</string>
     <string name="chat_picture_not_supported">Ova slika se ne može poslati. Slika može imati najviše 10 MB.</string>
-    <string name="chat_placeholder">Napiši poruku...</string>
+    <string name="chat_placeholder">Napiši poruku…</string>
     <string name="chat_read">Pročitano</string>
     <string name="chat_report">Prijavi razgovor</string>
     <string name="chat_report_info">Prijava i zadnje poruke ovog razgovora šalju se administratoru, koji će ih pregledati.</string>
@@ -152,7 +152,7 @@
     <string name="delete_monthly_review">Obriši review</string>
     <string name="delete_monthly_review_question">Obrisati mjesečni review?</string>
     <string name="delete_template">Obriši predložak</string>
-    <string name="delete_template_question">Jeste li sigurni da želite obrisati ovaj predložak?</string>
+    <string name="delete_template_question">Želiš li obrisati ovaj predložak?</string>
     <string name="delete_training">Obriši trening</string>
     <string name="delete_training_question">Obrisati trening?</string>
     <string name="delete_workout">Obriši vježbu</string>
@@ -179,7 +179,7 @@
     <string name="edit_training">Uredi trening</string>
     <string name="edit_workout">Uredi vježbu</string>
     <string name="email">E-mail</string>
-    <string name="email_copied">Email je kopiran.</string>
+    <string name="email_copied">E-mail je kopiran.</string>
     <string name="end_training">Završi trening</string>
     <string name="english">Engleski</string>
     <string name="enter_confirm_password">Ponovi unos lozinke</string>
@@ -188,7 +188,7 @@
     <string name="err_1000">Obavezno polje.</string>
     <string name="err_1001">Nije ispravno.</string>
     <string name="err_1002">Duplicirani unosi nisu dopušteni.</string>
-    <string name="err_1100">Nemate ovlaštenje.</string>
+    <string name="err_1100">Nemaš ovlaštenje.</string>
     <string name="err_1101">Nedopuštena radnja.</string>
     <string name="err_1102">Pogrešno korisničko ime ili lozinka.</string>
     <string name="err_1103">Nije odobreno.</string>
@@ -198,16 +198,17 @@
     <string name="err_1202">Korisnik nije pronađen.</string>
     <string name="err_1300">Već postoji.</string>
     <string name="err_1301">Korisničko ime već postoji.</string>
-    <string name="err_1302">Email već postoji.</string>
+    <string name="err_1302">E-mail već postoji.</string>
     <string name="err_1400">Greška pri spremanju.</string>
     <string name="err_1401">Greška pri slanju e-pošte.</string>
+    <string name="err_1500">Previše pokušaja. Pričekaj malo pa pokušaj ponovno.</string>
     <string name="error">Greška</string>
     <string name="error_generic">Nešto je pošlo po krivu.</string>
-    <string name="error_network">Greška mreže. Pokušajte ponovno.</string>
+    <string name="error_network">Greška mreže. Pokušaj ponovno.</string>
     <string name="error_no_internet">Nema internetske veze.</string>
     <string name="error_something_went_wrong">Nešto je pošlo po zlu.</string>
-    <string name="error_timed_out">Zahtjev je istekao. Pokušajte ponovno.</string>
-    <string name="error_unauthorized">Niste prijavljeni. Prijavite se ponovno.</string>
+    <string name="error_timed_out">Zahtjev je istekao. Pokušaj ponovno.</string>
+    <string name="error_unauthorized">Potrebna je prijava. Prijavi se ponovno.</string>
     <string name="error_unexpected_response">Neočekivan odgovor poslužitelja.</string>
     <string name="error_unknown_server">Nepoznata greška poslužitelja.</string>
     <string name="estimated_one_rep_max">Procijenjeni 1RM</string>
@@ -232,7 +233,7 @@
     <string name="from_template_hint">Popunjava naziv, bilješku i vježbe iz predloška.</string>
     <string name="full_body_muscles_hint">Kad odabereš tip za cijelo tijelo (npr. Full body), mišići se označe prema nazivu vježbe.</string>
     <string name="full_body_muscles_marked">Označeni su mišići vježbe za cijelo tijelo.</string>
-    <string name="generate_recurring_appointments">Generiraj raspored za slijedeći tjedan.</string>
+    <string name="generate_recurring_appointments">Generiraj raspored za sljedeći tjedan.</string>
     <string name="generating_recurring_appointments">Generiranje novih termina…</string>
     <string name="glutes">Gluteus</string>
     <string name="goal">Cilj</string>
@@ -278,7 +279,7 @@
     <string name="in_progress">U tijeku</string>
     <string name="info">Info</string>
     <string name="invalid_profile_picture">Odabrana slika nije valjana.</string>
-    <string name="invalid_youtube_url">Unesite ispravnu YouTube poveznicu.</string>
+    <string name="invalid_youtube_url">Unesi ispravnu YouTube poveznicu.</string>
     <string name="italian">Talijanski</string>
     <string name="join_appointment">Pridruži se terminu</string>
     <string name="join_request">Pridruživanje terminu</string>
@@ -302,7 +303,7 @@
     <string name="loading_time_slots">Učitavanje vremena termina</string>
     <string name="login">Prijava</string>
     <string name="logout">Odjava</string>
-    <string name="logout_question">Želite li se odjaviti?</string>
+    <string name="logout_question">Želiš li se odjaviti?</string>
     <string name="longest_distance">Najveća udaljenost</string>
     <string name="longest_duration">Najduže trajanje</string>
     <string name="manage_appointment_details">Upravljaj detaljima termina</string>
@@ -349,10 +350,10 @@
     <string name="muscles_guess_hint">Ako ne odabereš mišiće, odredit će se prema nazivu vježbe.</string>
     <string name="my_goal_and_plan">Moj cilj i plan</string>
     <string name="my_goal_and_plan_subtitle">Tvoj trener je ažurirao cilj i plan.</string>
-    <string name="my_measurements_subtitle">Pratite svoj napredak kroz vrijeme</string>
+    <string name="my_measurements_subtitle">Prati svoj napredak kroz vrijeme</string>
     <string name="my_package">Moj paket</string>
     <string name="my_profile">Moj profil</string>
-    <string name="my_requests_subtitle">Status zahtjeva koje ste poslali</string>
+    <string name="my_requests_subtitle">Status tvojih poslanih zahtjeva</string>
     <string name="my_trainings">Moji treninzi</string>
     <string name="name">Naziv</string>
     <string name="new_appointment">Novi termin</string>
@@ -392,7 +393,7 @@
     <string name="no_requests">Nema novih zahtjeva.</string>
     <string name="no_sets_logged">Nema upisanih serija.</string>
     <string name="no_template">Bez predloška</string>
-    <string name="no_templates">Još nemate predložaka. Kreirajte novi ili spremite postojeći trening kao predložak.</string>
+    <string name="no_templates">Još nemaš predložaka. Kreiraj novi ili spremi postojeći trening kao predložak.</string>
     <string name="no_templates_found">Nema pronađenih predložaka.</string>
     <string name="no_time_slots">Nema slobodnih termina za odabrani dan.</string>
     <string name="no_trainings">Klijent još nema treninga.</string>
@@ -421,7 +422,7 @@
     <string name="package_remaining">%d preostalo</string>
     <string name="package_trainings">%d treninga</string>
     <string name="password">Lozinka</string>
-    <string name="password_changed_successfully">Lozinka je uspješno izmjenjena</string>
+    <string name="password_changed_successfully">Lozinka je uspješno izmijenjena</string>
     <string name="passwords_do_not_match">Lozinke se ne podudaraju.</string>
     <string name="pending">Na čekanju</string>
     <string name="pending_approvals">Novi termini</string>
@@ -464,7 +465,7 @@
     <string name="reject_request">Odbij izmjenu</string>
     <string name="reject_request_confirmation">Odbijanje poslanog zahtjeva klijenta.</string>
     <string name="reject_request_info">Odbijanje poslanog zahtjeva klijenta.</string>
-    <string name="reject_request_question">Želite li odbiti zahtjev?</string>
+    <string name="reject_request_question">Želiš li odbiti zahtjev?</string>
     <string name="related_appointment">Termin</string>
     <string name="remaining_includes_reserved">%1$d preostalih termina uključuje %2$d rezervirana</string>
     <string name="remove_exercise">Ukloni vježbu</string>
@@ -504,10 +505,10 @@
     <string name="search_workouts">Pretraži po nazivu, opisu ili vrsti</string>
     <string name="secondary_muscle">Sekundarni</string>
     <string name="secondary_muscles">Sekundarni mišići</string>
-    <string name="select_appointment_type">Odaberite vrstu termina</string>
-    <string name="select_clients">Odaberite klijente</string>
-    <string name="select_coaches">Odaberite trenera</string>
-    <string name="select_day">Odaberite dan</string>
+    <string name="select_appointment_type">Odaberi vrstu termina</string>
+    <string name="select_clients">Odaberi klijente</string>
+    <string name="select_coaches">Odaberi trenera</string>
+    <string name="select_day">Odaberi dan</string>
     <string name="select_exercise">Odaberi vježbu</string>
     <string name="add_new_exercise">Dodaj novu vježbu</string>
     <string name="add_new_exercise_named">Dodaj novu vježbu „%1$s”</string>
@@ -517,7 +518,7 @@
     <string name="add_to_training">Dodaj u trening</string>
     <string name="exercise_added_to_training">Nova vježba je dodana u trening.</string>
     <string name="select_time_slot">Vrijeme termina</string>
-    <string name="select_value">Odaberite vrijednost</string>
+    <string name="select_value">Odaberi vrijednost</string>
     <string name="selected_count">Odabrano: %d</string>
     <string name="send_cancelation_request">Pošalji zahtjev za otkazivanje</string>
     <string name="send_request">Pošalji zahtjev</string>
@@ -562,11 +563,11 @@
     <string name="template_updated">Predložak je ažuriran.</string>
     <string name="thigh">Bedro</string>
     <string name="thumbnail_url">Poveznica na sličicu</string>
-    <string name="thumbnail_url_hint">Ostavite prazno za sličicu s YouTube videa.</string>
+    <string name="thumbnail_url_hint">Ostavi prazno za sličicu s YouTube videa.</string>
     <string name="time">Vrijeme</string>
     <string name="time_slot">Vrijeme termina</string>
     <string name="timed_workout">Vježba na vrijeme</string>
-    <string name="timed_workout_hint">Setovi bilježe trajanje (npr. plank) umjesto ponavljanja.</string>
+    <string name="timed_workout_hint">Serije bilježe trajanje (npr. plank) umjesto ponavljanja.</string>
     <string name="to_book">Za rezervaciju</string>
     <string name="total_reps_per_training">Ukupno ponavljanja po treningu</string>
     <string name="training_actions">Radnje treninga</string>
@@ -596,8 +597,8 @@
     <string name="upcoming_appointments">Nadolazeći termini</string>
     <string name="upcoming_past_sessions">Pregled svih termina</string>
     <string name="update">Ažuriraj</string>
-    <string name="update_available_message">Verzija %s aplikacije Apex Performance dostupna je u App Storeu. Ažurirajte aplikaciju za najnovije mogućnosti i ispravke.</string>
-    <string name="update_available_message_play">Nova verzija aplikacije Apex Performance dostupna je na Google Playu. Ažurirajte aplikaciju za najnovije mogućnosti i ispravke.</string>
+    <string name="update_available_message">Verzija %s aplikacije Apex Performance dostupna je u App Storeu. Ažuriraj aplikaciju za najnovije mogućnosti i ispravke.</string>
+    <string name="update_available_message_play">Nova verzija aplikacije Apex Performance dostupna je na Google Playu. Ažuriraj aplikaciju za najnovije mogućnosti i ispravke.</string>
     <string name="update_available_title">Dostupna je nova verzija</string>
     <string name="updated_on">Ažurirano %s</string>
     <string name="upload_profile_picture">Dodaj profilnu sliku</string>
@@ -605,7 +606,7 @@
     <string name="use_previous_sets_from">Kopiraj serije od %s</string>
     <string name="username">Korisničko ime</string>
     <string name="username_cannot_be_empty">Korisničko ime ne može biti prazno.</string>
-    <string name="username_changed_successfully">Korisničko ime je uspješno izmjenjeno</string>
+    <string name="username_changed_successfully">Korisničko ime je uspješno izmijenjeno</string>
     <string name="video_url">Poveznica na video (YouTube)</string>
     <string name="volume">Volumen</string>
     <string name="volume_per_training">Volumen po treningu (kg)</string>
@@ -622,12 +623,12 @@
     <string name="workout_types">Vrste vježbi</string>
     <string name="workout_updated_successfully">Vježba je uspješno ažurirana.</string>
     <string name="workouts">Vježbe</string>
-    <string name="workouts_import_started">Uvoz je pokrenut. Rezultat ćete dobiti e-poštom.</string>
+    <string name="workouts_import_started">Uvoz je pokrenut. Rezultat ćeš dobiti e-poštom.</string>
     <string name="workouts_subtitle">Pregled svih vježbi</string>
-    <string name="write_comment_for_cancelation">Molimo upišite razlog otkazivanja u nastavku:</string>
+    <string name="write_comment_for_cancelation">Upiši razlog otkazivanja u nastavku:</string>
     <string name="x_test">X test</string>
     <string name="year">Godina</string>
-    <string name="you_will_be_signed_out">Bit ćete odjavljeni.</string>
+    <string name="you_will_be_signed_out">Odjavit ćeš se iz svog računa.</string>
     <string name="show_more_text">Prikaži više</string>
     <string name="show_less">Prikaži manje</string>
     <string name="countdown_minutes">za %d min</string>
@@ -668,7 +669,7 @@
     <string name="offline_banner">Nema veze – spremit ću čim se veza vrati</string>
     <string name="offline_will_save">Nema veze. Trening je spremljen na mobitelu i spremit će se čim se veza vrati.</string>
     <string name="offline_synced">Spremljeno</string>
-    <string name="offline_save_rejected">Trening \"%1$s\" nije spremljen</string>
+    <string name="offline_save_rejected">Trening „%1$s” nije spremljen</string>
     <string name="repeat_last_training">Ponovi zadnji trening</string>
     <string name="repeat_last_training_hint">Popunjava vježbe i serije iz klijentovog zadnjeg treninga (zadnjeg s ovim nazivom, ako postoji).</string>
     <string name="repeated_from_training">Iz treninga %1$s · %2$s</string>
@@ -698,7 +699,7 @@
     <string name="add_measurement">Dodaj mjerenje</string>
     <string name="no_measurements_yet">Još nema mjerenja. Trener ih dodaje nakon mjerenja.</string>
     <string name="no_templates_yet">Još nemaš predložaka. Kreiraj novi ili spremi trening kao predložak.</string>
-    <string name="no_staff_trainings">Još nema treninga. Kreni s \"Novi trening\".</string>
+    <string name="no_staff_trainings">Još nema treninga. Kreni s „Novi trening”.</string>
     <string name="no_clients_found">Nijedan klijent ne odgovara pretrazi.</string>
     <string name="no_clients_yet">Još nemaš klijenata.</string>
     <string name="add_client">Dodaj klijenta</string>

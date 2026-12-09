@@ -201,6 +201,7 @@
     <string name="err_1302">E-Mail existiert bereits.</string>
     <string name="err_1400">Fehler beim Speichern.</string>
     <string name="err_1401">Fehler beim Senden der E-Mail.</string>
+    <string name="err_1500">Zu viele Versuche. Warte kurz und versuche es erneut.</string>
     <string name="error">Fehler</string>
     <string name="error_generic">Etwas ist schiefgelaufen.</string>
     <string name="error_network">Netzwerkfehler. Bitte versuche es erneut.</string>
