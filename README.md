@@ -7,6 +7,7 @@ screens, roles and API calls as `apex-performance-ios`.
 - **Min Android:** 8.0 (API 26), **target:** API 36
 - **API:** debug builds use `https://test.apex-performance.fit/api`, release builds `https://apex-performance.fit/api`
 - **Languages:** English, Croatian, Italian (generated from the iOS `Localizable.xcstrings`)
+- **Docs (Croatian):** [technical documentation](docs/TEHNICKA_DOKUMENTACIJA.md), [user manual](docs/KORISNICKI_PRIRUCNIK.md)
 
 ## Requirements
 

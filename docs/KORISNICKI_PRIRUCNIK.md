@@ -1,0 +1,224 @@
+# Apex Performance – korisnički priručnik (Android)
+
+Priručnik za korisnike Android aplikacije Apex Performance. Nazivi gumba i izbornika napisani su **podebljano**, točno kako ih aplikacija prikazuje na hrvatskom.
+
+## Sadržaj
+
+1. [O aplikaciji](#1-o-aplikaciji)
+2. [Prvi koraci](#2-prvi-koraci)
+3. [Za klijente](#3-za-klijente)
+4. [Za trenere](#4-za-trenere)
+5. [Za administratore](#5-za-administratore)
+6. [Česta pitanja i rješavanje problema](#6-česta-pitanja-i-rješavanje-problema)
+
+---
+
+## 1. O aplikaciji
+
+Apex Performance je aplikacija studija za personalne treninge. Klijenti u njoj rezerviraju termine, prate paket, treninge, mjere i napredak te se dopisuju s trenerom. Treneri vode termine, klijente, treninge i vježbe.
+
+- **Gdje je naći:** Google Play, aplikacija „Apex Performance” (zasad na testiranju; poveznicu za testere šalje studio). Potreban je Android 8.0 ili noviji.
+- **Račun:** račun otvara studio; u aplikaciji se nije moguće samostalno registrirati.
+- **Uloge:** klijent, trener i administrator. Što vidiš ovisi o ulozi s kojom je račun otvoren.
+
+## 2. Prvi koraci
+
+### Prijava
+
+1. Otvori aplikaciju.
+2. Upiši **Korisničko ime** i **Lozinka**.
+3. Dodirni **Prijava**.
+
+Jezik možeš promijeniti već na zaslonu prijave (izbornik **Jezik**).
+
+> Slika: zaslon prijave s poljima Korisničko ime i Lozinka.
+
+Ako je sesija istekla, aplikacija te vraća na prijavu s porukom **Sesija je istekla. Prijavi se ponovno.**
+
+### Zaboravljena lozinka
+
+1. Na zaslonu prijave dodirni **Zaboravljena lozinka?**
+2. Upiši e-mail svog računa.
+3. Dodirni **Pošalji poveznicu**. Ako račun postoji, na e-mail stiže poveznica za novu lozinku.
+
+### Obavijesti
+
+Pri prvom pokretanju aplikacija traži dopuštenje za obavijesti. Dopusti ih kako bi dobio podsjetnike za termine, nove treninge, poruke i odobrenja. Dodir na obavijest otvara pripadni zaslon (npr. termin, trening ili razgovor).
+
+Zvono u gornjoj traci otvara popis **Obavijesti**. U izborniku **Opcije obavijesti** su **Označi sve kao pročitano** i **Obriši pročitane**.
+
+### Profil, jezik i izgled
+
+Tab **Profil** (**Moj profil**):
+
+- **Uredi profil** – ime, prezime, mobitel, e-mail i profilna slika (**Dodaj profilnu sliku**, **Promijeni profilnu sliku**, **Ukloni profilnu sliku**; slika najviše 2 MB).
+- **Promjeni korisničko ime** i **Promjeni lozinku**.
+- **Jezik** – **Jezik uređaja**, Hrvatski, English, Italiano, Deutsch.
+- **Izgled** – **Sustav**, **Svijetli**, **Tamni**.
+- **Odjava**.
+
+### Widget
+
+Na početni zaslon telefona možeš dodati widget Apex Performance. Klijentu prikazuje sljedeći trening i paket, treneru današnje termine i zahtjeve na čekanju. Dodir otvara aplikaciju na terminima.
+
+---
+
+## 3. Za klijente
+
+Klijent ima tabove **Početna**, **Termini** (ili **Zahtjevi**), **Treninzi** i **Profil**, a poruke treneru otvara gumbom u gornjoj traci.
+
+### Pravila suradnje
+
+Klijenti na individualnim treninzima prije korištenja aplikacije moraju prihvatiti **Pravila suradnje**.
+
+1. Dodirni **Otvori pravila (PDF)** i pročitaj ih.
+2. Označi **Pročitao/la sam i prihvaćam Pravila suradnje…** (za maloljetne klijente roditelj ili skrbnik označava **Prihvaćam kao roditelj/skrbnik maloljetnog klijenta** i upisuje ime).
+3. Dodirni **Prihvaćam**.
+
+Kad se pravila promijene, aplikacija ponovno traži prihvaćanje nove verzije. Umjesto prihvaćanja možeš se samo odjaviti.
+
+### Početna
+
+- **Sljedeći trening** – datum, vrijeme i koliko je još do njega; ako trener još nije potvrdio, piše **Sljedeći trening · čeka potvrdu**. Bez termina vidiš **Rezerviraj termin**.
+- **Moj paket** – koliko je treninga odrađeno i koliko ih je preostalo. Dodir otvara detalje paketa (**Aktivan paket**, **Odrađeno (mjesec)**, **Rezervirano**, **Za rezervaciju**, **Nadolazeći termini**).
+- **Moj cilj i plan** – cilj, aktualni blok, fokus i sljedeća procjena koje upisuje trener.
+- Prečaci: **Moji treninzi**, **Napredak** te **Biblioteka vježbi** (online coaching) ili **Mobilnost i istezanje** (private coaching).
+- Kartica Health Connecta (ako je povezan): **San**, **Koraci**, **Aktivna energija**, **Puls u mirovanju**. Ti podaci vide se samo na tvom telefonu i ne šalju se treneru.
+
+> Slika: početni zaslon klijenta.
+
+### Rezervacija termina
+
+1. Na **Početna** ili u tabu **Termini** dodirni **Rezerviraj termin**.
+2. **Odaberite dan** (od sutra nadalje).
+3. **Odaberite trenera**.
+4. U **Vrijeme termina** odaberi slobodno vrijeme. Zauzeto vrijeme prikazuje tko je već u terminu; možeš zatražiti **Pridruži se terminu**.
+5. Dodirni **Potvrdi rezervaciju**.
+
+Termin čeka potvrdu trenera (**Čeka potvrdu trenera**). Kad ga trener potvrdi ili odbije, stiže obavijest. Dva sata prije potvrđenog termina stiže podsjetnik.
+
+### Otkazivanje termina
+
+1. U tabu **Termini** otvori termin.
+2. Dodirni **Pošalji zahtjev za otkazivanje**.
+3. Upiši razlog i dodirni **Pošalji zahtjev**.
+
+Trener odlučuje o zahtjevu. Status svojih zahtjeva vidiš preko ikone **Zahtjevi termina** (**Na čekanju**, **Odobren**, **Odbijen**, **Otkazan**). Uvjeti otkazivanja su prema dogovoru sa studijem.
+
+### Treninzi
+
+Tab **Treninzi** (**Moji treninzi**):
+
+- **Treninzi u tijeku** i **Odrađeni treninzi** – trening postaje vidljiv kad ga trener započne ili označi kao odrađen.
+- Filtri **Svi** i **Ostale aktivnosti** (aktivnosti s drugih uređaja); **Pretraži treninge**.
+- Detalj treninga prikazuje vježbe, serije, težine, bilješke, vrijeme treninga i puls.
+
+**Puls tijekom treninga:** ako sat ili narukvica zapisuje u Health Connect, u detalju treninga dodirni **Učitaj puls iz Health Connecta** i dopusti čitanje. Aplikacija treneru šalje samo najniži, najviši i prosječni puls za vrijeme treninga; kasnije ga za nove treninge dodaje sama kad otvoriš treninge.
+
+**Aktivnosti s drugih uređaja:** dodirni **Poveži aktivnosti** pa će se treninzi iz npr. Garmin Connecta, Mi Fitnessa ili Strave (zadnjih 30 dana) prikazati tebi i treneru. Pojedinu aktivnost možeš maknuti s **Ukloni iz Apexa** (u Health Connectu ostaje).
+
+### Napredak
+
+**Početna → Napredak**:
+
+- **Tjelesne mjere** – zadnje mjerenje, **Napredak u težini**, **Opsezi tijela**, **Povijest mjerenja**. Mjerenja upisuje trener.
+- **Trenažni napredak** – volumen, ponavljanja, treninzi po tjednu, raspodjela po mišićnim skupinama.
+- **Osobni rekordi** – računaju se automatski iz odrađenih treninga.
+- **Mjesečni osvrt trenera**.
+
+### Biblioteka vježbi
+
+Ovisno o planu, na početnoj su **Biblioteka vježbi** (sve vježbe) ili **Mobilnost i istezanje**. Vježbe možeš pretraživati, pogledati video (**Pokreni video**) i označiti kao favorite (**Dodaj u favorite**).
+
+### Poruke
+
+1. Dodirni ikonu poruka u gornjoj traci.
+2. **Novi razgovor** → **Odaberi trenera**.
+3. Napiši poruku (**Napiši poruku...**) i dodirni **Pošalji**. Preko **Priloži** šalješ sliku ili GIF (najviše 10 MB).
+
+U izborniku **Opcije razgovora** su **Blokiraj razgovor** i **Prijavi razgovor**. Blokirani razgovor odblokiraš istim izbornikom (**Odblokiraj razgovor**).
+
+---
+
+## 4. Za trenere
+
+Trener ima tabove **Termini** (ili **Zahtjevi**), **Treninzi**, **Vježbe**, **Klijenti** i **Profil**, a poruke i obavijesti u gornjoj traci.
+
+### Termini
+
+Tab **Termini** prikazuje **Današnji termini**, **Treninzi u tijeku**, **Zahtjevi na čekanju** i kalendar.
+
+- **Novi termin:** dodirni **Novi termin**, odaberi dan, trenera, vrijeme, **Odaberite vrstu termina** i klijente, zatim **Potvrdi rezervaciju**. Ako je vrijeme već zauzeto, klijenti se dodaju u postojeći termin.
+- **Novi termini klijenata:** kod termina koji čeka dodirni **Prihvati** ili **Odbij**.
+- **Zahtjevi** (otkazivanje, pridruživanje): ikona **Zahtjevi termina** → otvori zahtjev → **Prihvati izmjenu** ili **Odbij izmjenu**.
+- **Otkazivanje:** otvori termin → **Otkaži termin** → potvrdi.
+- **Raspored za sljedeći tjedan:** ikona **Generiraj raspored za slijedeći tjedan.** stvara ponavljajuće termine.
+
+### Klijenti
+
+Tab **Klijenti** (**Upravljaj klijentima**): pretraživanje, filtar po planu, oznaka **Nema sredstava**.
+
+- **Novi klijent:** ime, prezime, kontakt, **Sredstva**, **Plan** → **Spremi** (kvačica u gornjoj traci).
+- **Detalj klijenta:** osobni podaci (dodir na e-mail ili mobitel kopira ga), plan i sredstva (mogu se mijenjati), **Tjelesne mjere** (**Dodaj mjerenje**), **FMS** (**Novi FMS**), **Cilj i plan** (**Uredi cilj i plan**), **Mjesečni review** (**Novi mjesečni review**), **Treninzi** (**Novi trening**), **Aktivnosti s drugih uređaja**, **Trenažni napredak**, **Osobni rekordi** i **Poruke** klijentu.
+
+### Treninzi
+
+Tab **Treninzi** prikazuje treninge svih klijenata s filtrima **Svi**, **Planiran**, **Odrađen** i **Filtriraj po klijentu**.
+
+**Novi trening:**
+
+1. Dodirni **Novi trening** (ili u detalju klijenta).
+2. Po želji **Iz predloška** ili **Ponovi zadnji trening**.
+3. Upiši **Naziv**; trening tada počinje i mjeri mu se vrijeme. Ako ga želiš pokrenuti kasnije, označi ga kao **Planiran**.
+4. **Dodaj vježbu** → odaberi vježbu (ili **Dodaj novu vježbu**).
+5. **Dodaj seriju**, upiši **Ponavljanja** i težinu; **Dodaj drop set**, **Super serija s prethodnom**, **Ponovi seriju**, brzi gumbi **+1 pon.** i **+2,5 kg**.
+6. Dodirni **Spremi** (kvačica u gornjoj traci).
+
+Bez interneta trening se sprema na telefonu (**Nema veze – spremit ću čim se veza vrati**) i šalje sam kad se veza vrati.
+
+**Zajednički termin:** u treningu dodirni **Dodaj klijenta** pa svaki klijent ima svoj trening u istom vremenu.
+
+**Vrijeme treninga i puls:** u detalju treninga **Započni trening** / **Završi trening**. Nakon kraja klijentov telefon dodaje puls. Sat nakon početka stiže podsjetnik s gumbom **Završi trening**.
+
+**Radnje treninga:** **Uredi trening**, **Kopiraj trening**, **Spremi kao predložak**, **Označi kao odrađen** / **Vrati u planirane**, **Obriši trening**.
+
+**Predlošci treninga:** **Novi predložak**, uređivanje te **Dodijeli klijentima** (odabir klijenata i datuma).
+
+**Osobni rekordi:** po klijentu i vježbi (**Maksimalna težina**, **Procijenjeni 1RM**, **Najduže trajanje**, **Najveća udaljenost**, **Najbrži pace**).
+
+### Vježbe
+
+Tab **Vježbe**: pretraživanje, favoriti, **Nova vježba** (naziv i opis na hrvatskom i engleskom, YouTube video, mišići, kategorija, **Vježba na vrijeme**, **Udaljenost i pace**), **Uredi vježbu**, **Obriši vježbu**, **Uvezi** (iz predloška; rezultat stiže e-poštom).
+
+### Poruke
+
+Ikona poruka → **Novi razgovor** → **Odaberi klijenta**. U **Opcije razgovora** trener može uključiti ili isključiti chat za klijenta, prijaviti razgovor ili podijeliti vježbu (**Podijeli vježbu**).
+
+---
+
+## 5. Za administratore
+
+Administrator ima iste tabove kao trener (**Termini**, **Treninzi**, **Vježbe**, **Klijenti**, **Profil**) i iste radnje, uz ove razlike:
+
+- pri kreiranju klijenta bira i trenera (**Odaberite trenera**);
+- u predlošcima vidi predloške više trenera;
+- nema poruka (chat je samo između trenera i klijenata) ni gumba za generiranje rasporeda za sljedeći tjedan.
+
+Što administrator smije u konačnici određuju dozvole na serveru.
+
+---
+
+## 6. Česta pitanja i rješavanje problema
+
+| Problem | Rješenje |
+| --- | --- |
+| **Pogrešno korisničko ime ili lozinka.** | Provjeri podatke ili koristi **Zaboravljena lozinka?** |
+| Poruka „1500” pri prijavi | Previše pokušaja u kratkom vremenu; pričekaj pa pokušaj ponovno. |
+| **Nema internetske veze.** | Provjeri Wi-Fi ili mobilne podatke. Treninzi koje trener spremi bez veze šalju se kasnije. |
+| **Sesija je istekla. Prijavi se ponovno.** | Ponovno se prijavi. |
+| Ne stižu obavijesti | U postavkama Androida dopusti obavijesti za Apex Performance. |
+| Termin ne mogu rezervirati za danas | Klijenti rezerviraju od sutra; za danas se javi treneru. |
+| Ne vidim trening | Trening se klijentu prikazuje kad ga trener započne ili označi kao odrađen. |
+| Nema pulsa ili dnevnog pregleda | Instaliraj ili ažuriraj Health Connect (**Instaliraj Health Connect**) i dopusti čitanje u Health Connect → Dopuštenja aplikacija → Apex Performance. |
+| Slika se ne šalje u poruci | Slika smije imati najviše 10 MB. |
+| Ponuđena nova verzija | Dodirni **Ažuriraj**; Google Play preuzima i instalira novu verziju. |
