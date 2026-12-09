@@ -17,6 +17,9 @@ class StringResourcesTest {
     // Unit tests run in the module folder; the project folder works too.
     private val resDir: File = listOf(File("src/main/res"), File("app/src/main/res")).first { it.isDirectory }
 
+    // Keys of texts that aren't translated (e.g. app_name); a language may still repeat them.
+    private val untranslatable = mutableSetOf<String>()
+
     private fun load(folder: String): Map<String, Entry> {
         val document = DocumentBuilderFactory.newInstance().newDocumentBuilder()
             .parse(File(resDir, "$folder/strings.xml"))
@@ -25,7 +28,10 @@ class StringResourcesTest {
         for (index in 0 until nodes.length) {
             val element = nodes.item(index) as? Element ?: continue
             if (element.tagName !in setOf("string", "plurals", "string-array")) continue
-            if (element.getAttribute("translatable") == "false") continue
+            if (element.getAttribute("translatable") == "false") {
+                untranslatable += element.getAttribute("name")
+                continue
+            }
             val items = element.getElementsByTagName("item")
             val quantities = (0 until items.length).mapNotNull { (items.item(it) as Element).getAttribute("quantity").ifEmpty { null } }.toSet()
             entries[element.getAttribute("name")] = Entry(element.textContent, quantities)
@@ -34,7 +40,8 @@ class StringResourcesTest {
     }
 
     private val base = load("values")
-    private val translations = listOf("values-hr", "values-it", "values-de").associateWith { load(it) }
+    private val translations = listOf("values-hr", "values-it", "values-de")
+        .associateWith { folder -> load(folder) - untranslatable }
 
     private val placeholder = Regex("""%(\d+[$])?[-#+ 0,(]*\d*(\.\d+)?[sdfx]""")
 
