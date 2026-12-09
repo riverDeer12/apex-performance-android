@@ -202,6 +202,7 @@
     <string name="err_1302">Email already exists.</string>
     <string name="err_1400">Saving error.</string>
     <string name="err_1401">Error sending email.</string>
+    <string name="err_1500">Too many attempts. Please wait a moment and try again.</string>
     <string name="error">Error</string>
     <string name="error_generic">Something went wrong.</string>
     <string name="error_network">Network error. Please try again.</string>

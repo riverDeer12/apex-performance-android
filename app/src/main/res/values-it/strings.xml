@@ -201,6 +201,7 @@
     <string name="err_1302">L’email esiste già.</string>
     <string name="err_1400">Errore durante il salvataggio.</string>
     <string name="err_1401">Errore durante l’invio dell’email.</string>
+    <string name="err_1500">Troppi tentativi. Attendi un momento e riprova.</string>
     <string name="error">Errore</string>
     <string name="error_generic">Qualcosa è andato storto.</string>
     <string name="error_network">Errore di rete. Riprova.</string>
