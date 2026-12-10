@@ -68,7 +68,8 @@ class PackageSummaryTest {
         assertFalse(Roles.canApproveAppointments(""))
         assertTrue(Roles.canApproveAppointments(Roles.COACH))
         assertTrue(Roles.canApproveAppointments(Roles.ADMINISTRATOR))
-        // The API has only Client, Coach and Administrator; a new role isn't staff by default.
-        assertFalse(Roles.canApproveAppointments("SuperAdmin"))
+        // The API's SuperAdmin is staff; an unknown role isn't.
+        assertTrue(Roles.canApproveAppointments(Roles.SUPER_ADMIN))
+        assertFalse(Roles.canApproveAppointments("ReadOnly"))
     }
 }
