@@ -2,7 +2,9 @@ package software.rdd.apexperformance
 
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
+import org.junit.After
 import org.junit.Assert.assertNull
+import org.junit.Before
 import org.junit.Test
 import software.rdd.apexperformance.model.PaceType
 import software.rdd.apexperformance.model.PersonalRecord
@@ -12,9 +14,30 @@ import software.rdd.apexperformance.model.distanceSetParts
 import software.rdd.apexperformance.model.formatDistance
 import software.rdd.apexperformance.model.formatPace
 import software.rdd.apexperformance.model.formatSpeed
+import java.util.Locale
 
 // Same results as the web's formatDistance, formatPace, formatSpeed and describeSet.
 class DistanceFormatTest {
+
+    // Numbers follow the app's language (the default locale); these expect Croatian.
+    private val defaultLocale = Locale.getDefault()
+
+    @Before
+    fun croatian() = Locale.setDefault(Locale.forLanguageTag("hr-HR"))
+
+    @After
+    fun restoreLocale() = Locale.setDefault(defaultLocale)
+
+    @Test
+    fun decimalsFollowTheAppLanguage() {
+        assertEquals("5.25 km", formatDistance(5250, Locale.ENGLISH))
+        assertEquals("24.5 km/h", formatSpeed(PaceType.KMH, 24500 / 60.0, Locale.ENGLISH))
+        assertEquals("24,5 km/h", formatPace(PaceType.KMH, 24500, 3600, Locale.ITALIAN))
+        assertEquals("5,25 km", formatDistance(5250, Locale.GERMAN))
+        // The default is the app's language.
+        Locale.setDefault(Locale.ENGLISH)
+        assertEquals("1.5 km", formatDistance(1500))
+    }
 
     private val json = Json {
         ignoreUnknownKeys = true

@@ -98,7 +98,6 @@ import software.rdd.apexperformance.core.network.SaveFailure
 import software.rdd.apexperformance.core.network.SendResult
 import software.rdd.apexperformance.core.network.mapError
 import software.rdd.apexperformance.core.util.DateFormats
-import software.rdd.apexperformance.core.util.Roles
 import software.rdd.apexperformance.core.util.ToastManager
 import software.rdd.apexperformance.core.util.ToastType
 import software.rdd.apexperformance.model.LocalizedText
@@ -1131,7 +1130,7 @@ class TrainingFormScreen private constructor(
     // a pace. Sets that already have a distance keep it shown (also when the
     // workout was changed since), like the web.
     // Like the Workouts tab: everyone but clients can add workouts.
-    private val canCreateWorkouts: Boolean get() = !AuthManager.hasRole(Roles.CLIENT)
+    private val canCreateWorkouts: Boolean get() = AuthManager.isStaff
 
     // A workout added from the picker goes into the list at its place,
     // so its exercise shows its name and the next pickers have it.

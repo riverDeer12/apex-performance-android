@@ -238,7 +238,7 @@ class TrainingDetailScreen(
 
     @Composable
     private fun TimesCard() {
-        val isStaff = !AuthManager.hasRole(Roles.CLIENT)
+        val isStaff = AuthManager.isStaff
         val startedAt = training.startedAt
         val endedAt = training.endedAt
         val heartRate = training.heartRate

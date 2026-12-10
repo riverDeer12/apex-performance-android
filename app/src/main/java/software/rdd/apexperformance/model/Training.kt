@@ -3,8 +3,7 @@ package software.rdd.apexperformance.model
 import kotlinx.serialization.Serializable
 import software.rdd.apexperformance.core.network.ApiClient
 import software.rdd.apexperformance.core.network.HttpMethod
-import java.math.RoundingMode
-import java.text.NumberFormat
+import software.rdd.apexperformance.core.util.AppNumber
 import java.util.Locale
 
 // Training a coach prepared for a client (GET trainings). Clients get
@@ -228,32 +227,24 @@ object PaceType {
     const val KMH = "Kmh"
 }
 
-// Croatian number format with up to the given decimals, like the web: "5,25".
-private fun croatianNumber(value: Double, maxFractionDigits: Int): String =
-    NumberFormat.getNumberInstance(Locale.forLanguageTag("hr-HR")).apply {
-        minimumFractionDigits = 0
-        maximumFractionDigits = maxFractionDigits
-        isGroupingUsed = false
-        roundingMode = RoundingMode.HALF_UP
-    }.format(value)
-
-// Distance as metres below a kilometre, otherwise kilometres: "800 m", "2 km", "5,25 km".
-fun formatDistance(meters: Int?): String {
+// Distance as metres below a kilometre, otherwise kilometres, with the decimal
+// separator of the app's language: "800 m", "2 km", "5,25 km" ("5.25 km" in English).
+fun formatDistance(meters: Int?, locale: Locale = Locale.getDefault()): String {
     if (meters == null || meters == 0) return ""
-    return if (meters < 1000) "$meters m" else "${croatianNumber(meters / 1000.0, 2)} km"
+    return if (meters < 1000) "$meters m" else "${AppNumber.text(meters / 1000.0, 2, locale = locale)} km"
 }
 
 // Pace of a set from its distance and duration: "5:30 /km", "1:52 /500 m" or "24,5 km/h".
-fun formatPace(paceType: String?, meters: Int?, seconds: Int?): String {
+fun formatPace(paceType: String?, meters: Int?, seconds: Int?, locale: Locale = Locale.getDefault()): String {
     if (meters == null || seconds == null || meters <= 0 || seconds <= 0) return ""
-    return formatSpeed(paceType, meters * 60.0 / seconds)
+    return formatSpeed(paceType, meters * 60.0 / seconds, locale)
 }
 
 // Pace from a speed in metres per minute, as the fastest pace record is kept.
-fun formatSpeed(paceType: String?, metersPerMinute: Double): String {
+fun formatSpeed(paceType: String?, metersPerMinute: Double, locale: Locale = Locale.getDefault()): String {
     if (metersPerMinute <= 0 || metersPerMinute.isNaN() || metersPerMinute.isInfinite()) return ""
 
-    if (paceType == PaceType.KMH) return "${croatianNumber(metersPerMinute * 60 / 1000, 1)} km/h"
+    if (paceType == PaceType.KMH) return "${AppNumber.text(metersPerMinute * 60 / 1000, 1, locale = locale)} km/h"
 
     val per = if (paceType == PaceType.PER_500M) 500 else 1000
     val seconds = Math.round(per / metersPerMinute * 60).toInt()

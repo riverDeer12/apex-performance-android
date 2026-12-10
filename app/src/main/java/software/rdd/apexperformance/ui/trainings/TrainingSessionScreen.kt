@@ -60,7 +60,6 @@ import software.rdd.apexperformance.core.navigation.launch
 import software.rdd.apexperformance.core.navigation.showError
 import software.rdd.apexperformance.core.network.OfflineTrainingQueue
 import software.rdd.apexperformance.core.auth.AuthManager
-import software.rdd.apexperformance.core.util.Roles
 import software.rdd.apexperformance.core.util.ToastManager
 import software.rdd.apexperformance.core.util.ToastType
 import software.rdd.apexperformance.model.Client
@@ -666,7 +665,7 @@ suspend fun trainingEditScreen(training: Training, history: List<Training>, onSa
 // For staff, the session screen of a training of a session (two or more
 // trainings); null for a training on its own, a client or an API without sessions.
 suspend fun sessionScreenOrNull(training: Training, history: List<Training>, onSaved: ((Training) -> Unit)?): Screen? {
-    val isStaff = !AuthManager.hasRole(Roles.CLIENT)
+    val isStaff = AuthManager.isStaff
     if (isStaff && TrainingSession.mayHaveSession(training.sessionId, training.startedAt)) {
         val session = try {
             Training.loadSession(training.id)

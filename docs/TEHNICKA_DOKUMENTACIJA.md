@@ -93,7 +93,9 @@ scripts/           generiranje prijevoda iz iOS-a, snimanje zaslona na emulatoru
 - Svaki zahtjev nosi `Accept: application/json` i, ako postoji, `Authorization: Bearer <JWT>`.
 - JSON: `ignoreUnknownKeys`, `explicitNulls = false`, `coerceInputValues`, `encodeDefaults`. Datumi se čitaju s pomakom, s razlomcima sekundi ili bez pomaka (tada UTC) – `InstantSerializer`. Prevedeni nazivi (`LocalizedText`) dolaze kao `{"translations": {...}}` ili kao JSON string unutar treninga.
 - Odgovor 401: sesija se prekida (`AuthManager.expireSession()`) i korisnik se vraća na prijavu s porukom. Ostale greške postaju `ApiException.Validation` (tijelo `ApiErrorResponse` sa šiframa grešaka) ili `ApiException.Server`.
-- `mapError` (`NetworkErrorHandler.kt`) pretvara greške u tekst: mrežne greške u poruke o vezi, a šifre API-ja (npr. `1102`) u prijevod iz resursa `err_1102` (`resourceName` + `localizedKey`). Isti mehanizam prevodi vrste termina i zahtjeva koje šalje API.
+- `mapError` (`NetworkErrorHandler.kt`) pretvara greške u tekst: mrežne greške u poruke o vezi, a šifre API-ja (npr. `1102`) u prijevod iz resursa `err_1102` (`resourceName` + `localizedKey`); 429 bez tijela odgovora prikazuje se kao `1500` (previše pokušaja). Isti mehanizam prevodi vrste termina i zahtjeva koje šalje API. Tekstove dobiva preko `StringProvider` (zadano `AppStrings`), pa se testira bez Android okruženja.
+- Prijava koristi `loginErrorMessage`: pogrešna lozinka (`1102`), nepostojeće korisničko ime (`1202`) i 401 prikazuju se isto, „Pogrešno korisničko ime ili lozinka” (ne kao greška mreže ni istek sesije).
+- Brojevi (`core/util/AppNumber.kt`, `formatNumber`, `formatDistance`, `formatSpeed`) pišu se s decimalnim zarezom ili točkom prema jeziku aplikacije (`AppLanguage.wrap` postavlja zadani `Locale`): „5,25 km” na hrvatskom, talijanskom i njemačkom, „5.25 km” na engleskom.
 - Debug build dodaje `DemoAPI.DemoInterceptor` (`app/src/debug`), koji odgovara izmišljenim podacima samo kad ga uključi test snimki zaslona; release build ga nema.
 
 **Glavni endpointi koje aplikacija koristi** (relativno na `/api`):
@@ -114,10 +116,10 @@ scripts/           generiranje prijevoda iz iOS-a, snimanje zaslona na emulatoru
 
 - Prijava: `POST authentication/login` vraća JWT. `TokenStorage` ga sprema šifriranog (AES/GCM, ključ u Android Keystoreu, alias `software.rdd.jwt`) u `SharedPreferences` `auth`; ako se ključ izgubi (npr. vraćanje podataka na drugi uređaj), token se briše i traži se nova prijava.
 - `JwtDecoder` čita `name`, `sub`, `role` i `permissions` (string ili niz) te `exp`. Token se provjerava pri pokretanju i pri svakom povratku aplikacije u prvi plan.
-- Uloge u kodu (`core/util/Constants.kt`): `Client` i `Coach`; sve ostale uloge (npr. `Administrator`) aplikacija tretira kao osoblje (`!hasRole(CLIENT)`).
+- Uloge u kodu (`core/util/Constants.kt`, `Roles`): `Client`, `Coach` i `Administrator` (iste kao `UserRoles` na API-ju). Osoblje su samo trener i administrator (`Roles.isStaff`, `AuthManager.isStaff`); nova, nepoznata uloga ne dobiva ekrane osoblja dok se ne doda. Samo za administratora: odabir trenera pri kreiranju klijenta (`Roles.canSelectCoachesOfNewClient`). API i dalje sam provjerava ovlasti.
 - Dozvole iz tokena: `CanGetClients`, `CanGetAppointments`, `CanCreateAppointment`, `CanGetAppointmentRequests`.
 
-| Tab / funkcija | Klijent | Trener | Administrator (ostalo osoblje) |
+| Tab / funkcija | Klijent | Trener | Administrator |
 | --- | --- | --- | --- |
 | **Početna** | da | – | – |
 | **Termini** / **Zahtjevi** | **Termini** uz `CanGetAppointments`, inače **Zahtjevi** | **Termini** uz `CanGetAppointments`, inače **Zahtjevi** uz `CanGetAppointmentRequests` | kao trener |
@@ -136,7 +138,7 @@ Ovlasti na podacima u konačnici provjerava API; aplikacija samo skriva ono što
 
 - `AppLanguage`: Sustav, hrvatski, engleski, talijanski, njemački. Odabir se sprema u `SharedPreferences` `settings` (`appLanguage`) i na Androidu 13+ usklađuje s jezikom aplikacije u postavkama sustava (zadnja promjena vrijedi). Nakon promjene ponovno se registrira FCM token kako bi push stizao na novom jeziku.
 - `AppearanceSettings`: Sustav / Svijetli / Tamni (`appAppearance`).
-- Prijevodi su u `res/values*/strings.xml` (engleski zadani, `hr`, `it`, `de`), generirani iz iOS kataloga skriptom `scripts/generate_strings.py`. `res/raw/keep.xml` čuva sve stringove pri smanjivanju resursa jer se šifre API-ja traže po imenu u vremenu izvođenja.
+- Prijevodi su u `res/values*/strings.xml` (engleski zadani, `hr`, `it`, `de`), s istim ključevima kao iOS katalog. `scripts/generate_strings.py <Localizable.xcstrings> app/src/main/res [--check]` ažurira tekstove ključeva koje imaju obje aplikacije (i plurale), čuva komentare i stringove samo za Android, a iOS ključ dodaje samo ako ga Android kod koristi (ili je šifra greške API-ja). `--check` samo ispisuje razlike. Tekstovi koji se namjerno razlikuju od iOS-a (Health Connect umjesto Apple Healtha i sl.) popisani su u `scripts/android_string_overrides.json`; skripta ih ne mijenja i upozori kad se iOS tekst promijeni. `res/raw/keep.xml` čuva sve stringove pri smanjivanju resursa jer se šifre API-ja traže po imenu u vremenu izvođenja.
 
 ## 3. Podatkovni model
 
@@ -263,11 +265,12 @@ Grana `production` je glavna. Svaka objava traži novi `versionCode` (i `version
 | `OfflineTrainingSyncTest` | klasifikacija grešaka, red čekanja, trening se ne stvara dvaput |
 | `TrainingEndReminderTest` | čitanje podsjetnika za kraj treninga |
 | `TrainingSessionTest`, `TrainingFormDraftsTest`, `TrainingHistoryTest`, `TrainingRulesTest` | zajednički termin, poništavanje u obrascu, rekordi i ponavljanje, brojevi serija, oznake super serija, tijelo spremanja i predloška |
-| `PackageSummaryTest` | izračun paketa, odobravanje samo za osoblje |
+| `PackageSummaryTest` | izračun paketa, odobravanje samo za osoblje (trener, administrator) |
 | `HealthMathTest`, `ExternalActivityTest`, `DistanceFormatTest` | san, puls, aktivnosti s drugih uređaja, formati udaljenosti i tempa |
 | `ModelRulesTest` | biblioteka vježbi po planu, kategorije i pretraga vježbi, krediti, profil, aktivni/odrađeni termini, zahtjevi, chat |
 | `SerializersTest` | datumi API-ja, `LocalizedText` u svim oblicima, greške API-ja |
-| `FormatsAndEnvironmentTest` | formati brojeva i datuma, imena resursa za šifre API-ja, adresa API-ja |
+| `FormatsAndEnvironmentTest` | formati brojeva (decimalni separator po jeziku) i datuma, imena resursa za šifre API-ja, adresa API-ja |
+| `LocalizedLogicTest` | `LocalizedText.localized` i `ExerciseRecords.group` po jeziku, `mapError` i poruke prijave (`1102`, `1202`, 401, 429), uloge (`Roles`) |
 | `StringResourcesTest` | sva četiri jezika imaju iste ključeve i iste parametre (`%s`, `%1$d`…), nema praznih tekstova, plurali imaju `other`, ključevi su u obliku koji traži `resourceName` |
 | `UserPictureTest`, `DemoAPITest` | poveznica slike; svaki demo odgovor se dekodira u modele |
 
@@ -275,12 +278,16 @@ Unit testovi ne zovu pravi API ni vanjske servise; koriste izmišljene podatke.
 
 ## 9. Poznata ograničenja i nalazi
 
-| # | Što | Gdje | Zašto je važno | Prijedlog |
-| --- | --- | --- | --- | --- |
-| 1 | Nema prijevoda za šifru greške `1500` (previše zahtjeva). | `res/values*/strings.xml`; backend `RateLimiting.cs` vraća 429 s `generalErrors: ["1500"]` za prijavu, zaboravljenu lozinku i chat poruke. | Korisnik vidi samo „1500” umjesto poruke. | Dodati `err_1500` u sva četiri jezika (i u iOS katalog, iz kojeg se generira). |
-| 2 | Hrvatski tekstovi miješaju „ti” i „Vi”. | `values-hr/strings.xml`, npr. `already_in_appointment`, `err_1100`, `error_unauthorized`, `error_network`, `my_requests_subtitle`, `no_templates`, `select_*`, `you_will_be_signed_out`, `update_available_message_play`, `logout_question`. | Nedosljedan ton; dogovoren je neformalni „ti”. | Prepraviti u „ti” (u iOS katalogu pa ponovno generirati). |
-| 3 | Pravopisne greške u hrvatskom. | `values-hr/strings.xml`: `change_password` „Promjeni lozinku”, `change_username` „Promjeni korisničko ime” (→ Promijeni), `approve_request_question` „odoriti” (→ odobriti), `password_changed_successfully` / `username_changed_successfully` „izmjenjen/a” (→ izmijenjen/a), `generate_recurring_appointments` „slijedeći” (→ sljedeći). | Vidljivo korisnicima. | Ispraviti u izvoru prijevoda. |
-| 4 | `README.md` je zastario. | `README.md` | Navodi samo engleski, hrvatski i talijanski (postoji i njemački) i samo tri vrste push obavijesti. | Ažurirati README ili uputiti na ovaj dokument. |
-| 5 | Administrator nema svoju konstantu uloge. | `core/util/Constants.kt` | Sve što nije `Client` smatra se osobljem, pa bi nova uloga (npr. samo za čitanje) dobila prava osoblja u sučelju. API i dalje provjerava ovlasti. | Dodati `ADMINISTRATOR` i eksplicitne provjere ako se uvedu nove uloge. |
-| 6 | Dio logike nije testabilan na JVM-u. | `LocalizedText.localized`, `ExerciseRecords.group`, `mapError` | Koriste `ApexApp.appContext`, pa ih unit testovi ne mogu pozvati bez Android okruženja. | Jezik/`Context` prosljeđivati kao parametar. |
-| 7 | Komentar u kodu navodi tri jezika pusha. | `PushTokenService.FcmTokenRequest.language` | Šalje se i `de`; komentar je zastario. | Ažurirati komentar. |
+| # | Što | Gdje | Zašto je važno | Prijedlog | Status |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Nema prijevoda za šifru greške `1500` (previše zahtjeva). | `res/values*/strings.xml`; backend `RateLimiting.cs` vraća 429 s `generalErrors: ["1500"]` za prijavu, zaboravljenu lozinku i chat poruke. | Korisnik vidi samo „1500” umjesto poruke. | Dodati `err_1500` u sva četiri jezika (i u iOS katalog, iz kojeg se generira). | Ispravljeno (2026-12-09) |
+| 2 | Hrvatski tekstovi miješaju „ti” i „Vi”. | `values-hr/strings.xml`, npr. `already_in_appointment`, `err_1100`, `error_unauthorized`, `error_network`, `my_requests_subtitle`, `no_templates`, `select_*`, `you_will_be_signed_out`, `update_available_message_play`, `logout_question`. | Nedosljedan ton; dogovoren je neformalni „ti”. | Prepraviti u „ti” (u iOS katalogu pa ponovno generirati). | Ispravljeno (2026-12-09) |
+| 3 | Pravopisne greške u hrvatskom. | `values-hr/strings.xml`: `change_password` „Promjeni lozinku”, `change_username` „Promjeni korisničko ime” (→ Promijeni), `approve_request_question` „odoriti” (→ odobriti), `password_changed_successfully` / `username_changed_successfully` „izmjenjen/a” (→ izmijenjen/a), `generate_recurring_appointments` „slijedeći” (→ sljedeći). | Vidljivo korisnicima. | Ispraviti u izvoru prijevoda. | Ispravljeno (2026-12-09) |
+| 4 | `README.md` je zastario. | `README.md` | Navodi samo engleski, hrvatski i talijanski (postoji i njemački) i samo tri vrste push obavijesti. | Ažurirati README ili uputiti na ovaj dokument. | Ispravljeno (2026-12-10): jezici, sve vrste push obavijesti i upute za prijevode |
+| 5 | Administrator nema svoju konstantu uloge. | `core/util/Constants.kt` | Sve što nije `Client` smatra se osobljem, pa bi nova uloga (npr. samo za čitanje) dobila prava osoblja u sučelju. API i dalje provjerava ovlasti. | Dodati `ADMINISTRATOR` i eksplicitne provjere ako se uvedu nove uloge. | Ispravljeno (2026-12-10): `Roles.ADMINISTRATOR`, `isStaff`, `isAdministrator`; nepoznata uloga nije osoblje |
+| 6 | Dio logike nije testabilan na JVM-u. | `LocalizedText.localized`, `ExerciseRecords.group`, `mapError` | Koriste `ApexApp.appContext`, pa ih unit testovi ne mogu pozvati bez Android okruženja. | Jezik/`Context` prosljeđivati kao parametar. | Ispravljeno (2026-12-10): `StringProvider` / jezik kao parametar, `LocalizedLogicTest` |
+| 7 | Komentar u kodu navodi tri jezika pusha. | `PushTokenService.FcmTokenRequest.language` | Šalje se i `de`; komentar je zastario. | Ažurirati komentar. | Ispravljeno (2026-12-10) |
+| 8 | `scripts/generate_strings.py` je brisao plurale i stringove samo za Android (s komentarima) i dodavao ~28 neiskorištenih iOS ključeva. | `scripts/generate_strings.py` | Ponovno generiranje bi pokvarilo build i tekstove. | Način spajanja i `--check`. | Ispravljeno (2026-12-10): mijenja samo tekstove zajedničkih ključeva, čuva sve ostalo, `android_string_overrides.json` za namjerne razlike |
+| 9 | Pogrešna prijava (401) prikazivala se kao „Sesija je istekla”, nepostojeći korisnik kao „Korisnik nije pronađen”, a 429 bez tijela kao greška poslužitelja. | `LoginScreen`, `mapError` | Zbunjujuće poruke pri prijavi. | Kao na iOS-u. | Ispravljeno (2026-12-10): `loginErrorMessage` |
+| 10 | Udaljenost i tempo uvijek s hrvatskim zarezom, a težine na grafu uvijek s točkom, bez obzira na jezik aplikacije. | `model/Training.kt`, `formatNumber` | Na engleskom „5,25 km”, na hrvatskom „80.4 kg”. | Decimalni separator po jeziku. | Ispravljeno (2026-12-10): `AppNumber` |
+| 11 | „Sredstva” / „Credits / Crediti / Guthaben” za preostale termine; „Leđa” za ključ `back` (na Androidu se ne prikazuje, gumb koristi `back_button`). | `values*/strings.xml` (`back`, `credits`, `credits_remaining`, `out_of_credits`, `remaining_includes_reserved`, `unknown_coach`) | Pogrešan ili nejasan tekst. | Isti tekstovi kao na iOS-u. | Ispravljeno (2026-12-10) |

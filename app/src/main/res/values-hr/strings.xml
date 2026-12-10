@@ -40,7 +40,7 @@
     <string name="assign_template_hint">Svaki odabrani klijent dobiva planirani trening s vježbama i serijama iz ovog predloška. Klijent ga vidi tek kad se označi kao odrađen.</string>
     <string name="assign_to_clients">Dodijeli klijentima</string>
     <string name="average_reps_per_set">Prosječno ponavljanja po seriji</string>
-    <string name="back">Leđa</string>
+    <string name="back">Natrag</string>
     <string name="back_button">Natrag</string>
     <string name="body_circumferences">Opsezi tijela</string>
     <string name="body_mass">Tjelesna masa</string>
@@ -136,8 +136,8 @@
     <string name="copy">Kopiraj</string>
     <string name="copy_training">Kopiraj trening</string>
     <string name="created_at">Vrijeme kreiranja</string>
-    <string name="credits">Sredstva</string>
-    <string name="credits_remaining">Preostalo je %d sredstava</string>
+    <string name="credits">Preostali termini</string>
+    <string name="credits_remaining">Preostalih termina: %d</string>
     <string name="croatian">Hrvatski</string>
     <string name="current_block">Aktualni blok (ovaj mjesec)</string>
     <string name="current_block_line">Aktualni blok • %s</string>
@@ -411,7 +411,7 @@
     <string name="notify_client">Obavijesti klijenta</string>
     <string name="notify_coach_about_cancelation">Obavijesti trenera o otkazivanju termina.</string>
     <string name="other">Ostalo</string>
-    <string name="out_of_credits">Nema sredstava</string>
+    <string name="out_of_credits">Nema preostalih termina</string>
     <string name="pace_kmh">Brzina (km/h) – bicikl, air-bike</string>
     <string name="pace_none">Bez udaljenosti</string>
     <string name="pace_per_500m">Pace na 500 m – row-erg, ski-erg</string>
@@ -591,7 +591,7 @@
     <string name="trainings_in_progress">Treninzi u tijeku</string>
     <string name="trainings_per_week">Treninzi po tjednu</string>
     <string name="trunk_stability_push_up">Stabilnost trupa - sklek</string>
-    <string name="unknown_coach">Nepoznati trener</string>
+    <string name="unknown_coach">Nepoznat trener</string>
     <string name="unknown_value">Nepoznata vrijednost</string>
     <string name="unread">Nepročitano</string>
     <string name="upcoming_appointments">Nadolazeći termini</string>

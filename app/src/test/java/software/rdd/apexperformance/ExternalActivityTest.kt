@@ -2,20 +2,32 @@ package software.rdd.apexperformance
 
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import kotlinx.serialization.json.Json
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import software.rdd.apexperformance.core.health.HealthConnectWorkouts
 import software.rdd.apexperformance.model.ExternalActivity
 import software.rdd.apexperformance.model.ExternalActivityType
 import java.time.Instant
 import java.time.ZoneOffset
+import java.util.Locale
 
 // Workouts from other apps: which are the Apex training itself, how they are
 // named and summed for the month.
 class ExternalActivityTest {
+
+    // Distances use the app's language (the default locale); these expect Croatian.
+    private val defaultLocale = Locale.getDefault()
+
+    @Before
+    fun croatian() = Locale.setDefault(Locale.forLanguageTag("hr-HR"))
+
+    @After
+    fun restoreLocale() = Locale.setDefault(defaultLocale)
 
     private val json = Json {
         ignoreUnknownKeys = true

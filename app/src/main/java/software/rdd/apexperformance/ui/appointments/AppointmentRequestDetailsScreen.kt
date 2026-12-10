@@ -32,7 +32,6 @@ import software.rdd.apexperformance.core.navigation.launch
 import software.rdd.apexperformance.core.navigation.showError
 import software.rdd.apexperformance.core.network.ApiClient
 import software.rdd.apexperformance.core.util.DateFormats
-import software.rdd.apexperformance.core.util.Roles
 import software.rdd.apexperformance.core.util.ToastManager
 import software.rdd.apexperformance.core.util.ToastType
 import software.rdd.apexperformance.core.util.localized
@@ -91,7 +90,7 @@ class AppointmentRequestDetailsScreen(private val request: AppointmentRequest) :
                 )
             }
 
-            if (!AuthManager.hasRole(Roles.CLIENT)) {
+            if (AuthManager.isStaff) {
                 CardView(modifier = Modifier.padding(horizontal = 20.dp), title = stringResource(R.string.actions)) {
                     Column {
                         SettingsRow(

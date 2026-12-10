@@ -64,7 +64,10 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import software.rdd.apexperformance.R
 import software.rdd.apexperformance.core.auth.AuthManager
-import software.rdd.apexperformance.core.navigation.showError
+import software.rdd.apexperformance.core.network.isCancellation
+import software.rdd.apexperformance.core.network.loginErrorMessage
+import software.rdd.apexperformance.core.util.ToastManager
+import software.rdd.apexperformance.core.util.ToastType
 import software.rdd.apexperformance.core.network.PushTokenService
 import software.rdd.apexperformance.ui.components.PlainTextField
 import software.rdd.apexperformance.ui.profile.LanguageMenu
@@ -93,7 +96,7 @@ fun LoginScreen() {
                 AuthManager.login(response.token)
                 PushTokenService.registerCurrentToken()
             } catch (e: Exception) {
-                showError(e)
+                if (!e.isCancellation) ToastManager.show(loginErrorMessage(e), ToastType.ERROR)
             } finally {
                 isLoading = false
             }

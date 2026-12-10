@@ -1,0 +1,107 @@
+{
+  "about": "Android texts that differ from iOS on purpose (Health Connect instead of Apple Health, Android-only wording). generate_strings.py keeps them and warns when the iOS text below changes. Add one with --record-override NAME.",
+  "keys": {
+    "external_activities_connect_hint": {
+      "de": "Erlaube Apex, Workouts aus Apple Health zu lesen, damit du und dein Coach sie hier seht.",
+      "en": "Allow Apex to read workouts from Apple Health so you and your coach can see them here.",
+      "hr": "Dopusti Apexu da čita treninge iz Apple Healtha pa ćete ih ti i tvoj trener vidjeti ovdje.",
+      "it": "Consenti ad Apex di leggere gli allenamenti da Apple Salute, così tu e il tuo coach li vedrete qui."
+    },
+    "external_activities_empty": {
+      "de": "Aktivitäten aus Garmin Connect, Apple Watch, Strava… erscheinen hier, sobald die App sie in Apple Health speichert.",
+      "en": "Activities from Garmin Connect, Apple Watch, Strava… appear here once the app writes them to Apple Health.",
+      "hr": "Aktivnosti iz Garmin Connecta, Apple Watcha, Strave… pojavljuju se ovdje kad ih aplikacija zapiše u Zdravlje (Apple Health).",
+      "it": "Le attività di Garmin Connect, Apple Watch, Strava… compaiono qui quando l\\'app le registra in Apple Salute."
+    },
+    "external_activity_remove_hint": {
+      "de": "Das Workout bleibt in Apple Health und in der App, die es aufgezeichnet hat.",
+      "en": "The workout stays in Apple Health and in the app that recorded it.",
+      "hr": "Trening ostaje u Apple Healthu i u aplikaciji koja ga je zapisala.",
+      "it": "L\\'allenamento resta in Apple Salute e nell\\'app che lo ha registrato."
+    },
+    "health_daily_connect_hint": {
+      "de": "Zeige Schlaf, Schritte, verbrannte Kalorien und Ruhepuls aus Apple Health. Sie werden nur dir angezeigt und nicht an deinen Coach gesendet.",
+      "en": "Show your sleep, steps, burned calories and resting heart rate from Apple Health. They are shown only to you and not sent to your coach.",
+      "hr": "Prikaži san, korake, potrošene kalorije i puls u mirovanju iz Apple Healtha. Ti se podaci prikazuju samo tebi i ne šalju se treneru.",
+      "it": "Mostra sonno, passi, calorie bruciate e frequenza a riposo da Apple Salute. Sono visibili solo a te e non vengono inviati al coach."
+    },
+    "health_no_data": {
+      "de": "Apple Health hat für heute noch keine Daten. Schlaf, Schritte und Energie werden von iPhone und Apple Watch erfasst.",
+      "en": "Apple Health has no data for today yet. Sleep, steps and energy are recorded by the iPhone and Apple Watch.",
+      "hr": "Apple Health još nema podataka za danas. San, korake i energiju bilježe iPhone i Apple Watch.",
+      "it": "Apple Salute non ha ancora dati per oggi. Sonno, passi ed energia vengono registrati da iPhone e Apple Watch."
+    },
+    "hello_name": {
+      "de": "Hallo, %s",
+      "en": "Hi, %s",
+      "hr": "Bok, %s",
+      "it": "Ciao, %s"
+    },
+    "no_appointments_today": {
+      "de": "Heute keine Termine.",
+      "en": "No appointments today.",
+      "hr": "Danas nemaš termina.",
+      "it": "Nessun appuntamento oggi."
+    },
+    "no_clients_found": {
+      "de": "Kein Kunde passt zur Suche.",
+      "en": "No client matches your search.",
+      "hr": "Nijedan klijent ne odgovara pretrazi.",
+      "it": "Nessun cliente corrisponde alla ricerca."
+    },
+    "no_clients_yet": {
+      "de": "Noch keine Kunden. Füge den ersten hinzu.",
+      "en": "No clients yet. Add your first one.",
+      "hr": "Još nemaš klijenata. Dodaj prvog.",
+      "it": "Ancora nessun cliente. Aggiungi il primo."
+    },
+    "no_heart_rate_measurements": {
+      "de": "Apple Health hat keine Herzfrequenzmessungen während dieses Trainings.",
+      "en": "Apple Health has no heart rate measurements during this training.",
+      "hr": "Apple Health nema mjerenja pulsa za vrijeme ovog treninga.",
+      "it": "Apple Salute non ha misurazioni della frequenza cardiaca durante questo allenamento."
+    },
+    "no_pending_requests": {
+      "de": "Keine Anfragen warten auf eine Antwort.",
+      "en": "No requests waiting for an answer.",
+      "hr": "Nema zahtjeva koji čekaju odgovor.",
+      "it": "Nessuna richiesta in attesa di risposta."
+    },
+    "no_trainings_in_progress": {
+      "de": "Gerade läuft kein Training.",
+      "en": "No training is in progress right now.",
+      "hr": "Nijedan trening trenutno nije u tijeku.",
+      "it": "Nessun allenamento in corso al momento."
+    },
+    "offline_will_save": {
+      "de": "Keine Verbindung – ich speichere, sobald sie wieder da ist",
+      "en": "No connection – I\\'ll save it as soon as it\\'s back",
+      "hr": "Nema veze – spremit ću čim se veza vrati",
+      "it": "Nessuna connessione – salverò appena torna"
+    },
+    "package_done_of_total": {
+      "de": "%1$d von %2$d Trainings erledigt",
+      "en": "%1$d of %2$d trainings done",
+      "hr": "Odrađeno %1$d od %2$d treninga",
+      "it": "%1$d di %2$d allenamenti completati"
+    },
+    "show_more": {
+      "hr": "Prikaži više",
+      "en": "Show more",
+      "it": "Mostra di più",
+      "de": "Mehr anzeigen"
+    },
+    "widget_log_in": {
+      "de": "Bei Apex anmelden",
+      "en": "Log in to Apex",
+      "hr": "Prijavi se u Apex",
+      "it": "Accedi ad Apex"
+    },
+    "widget_no_appointment": {
+      "de": "Keine Termine gebucht",
+      "en": "No appointments booked",
+      "hr": "Nema zakazanih termina",
+      "it": "Nessun appuntamento prenotato"
+    }
+  }
+}

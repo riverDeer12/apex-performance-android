@@ -40,7 +40,7 @@
     <string name="assign_template_hint">Ogni cliente selezionato riceve un allenamento pianificato con gli esercizi e le serie di questo modello. Il cliente lo vede solo dopo che è segnato come completato.</string>
     <string name="assign_to_clients">Assegna ai clienti</string>
     <string name="average_reps_per_set">Ripetizioni medie per serie</string>
-    <string name="back">Schiena</string>
+    <string name="back">Indietro</string>
     <string name="back_button">Indietro</string>
     <string name="body_circumferences">Circonferenze corporee</string>
     <string name="body_mass">Massa corporea</string>
@@ -136,8 +136,8 @@
     <string name="copy">Copia</string>
     <string name="copy_training">Copia allenamento</string>
     <string name="created_at">Creato a</string>
-    <string name="credits">Crediti</string>
-    <string name="credits_remaining">%d crediti rimasti.</string>
+    <string name="credits">Appuntamenti rimanenti</string>
+    <string name="credits_remaining">Appuntamenti rimanenti: %d</string>
     <string name="croatian">Croata</string>
     <string name="current_block">Blocco attuale (questo mese)</string>
     <string name="current_block_line">Blocco attuale • %s</string>
@@ -411,7 +411,7 @@
     <string name="notify_client">Avvisa il cliente</string>
     <string name="notify_coach_about_cancelation">Avvisare l\'allenatore della cancellazione.</string>
     <string name="other">Altro</string>
-    <string name="out_of_credits">Crediti esauriti</string>
+    <string name="out_of_credits">Nessun appuntamento rimanente</string>
     <string name="pace_kmh">Velocità (km/h) – bici, air-bike</string>
     <string name="pace_none">Senza distanza</string>
     <string name="pace_per_500m">Passo per 500 m – vogatore, ski-erg</string>
@@ -467,7 +467,7 @@
     <string name="reject_request_info">Rifiuto della richiesta del cliente.</string>
     <string name="reject_request_question">Vuoi rifiutare questa richiesta?</string>
     <string name="related_appointment">Appuntamento</string>
-    <string name="remaining_includes_reserved">%1$d sessioni rimanenti includono %2$d prenotate</string>
+    <string name="remaining_includes_reserved">%1$d appuntamenti rimanenti includono %2$d prenotati</string>
     <string name="remove_exercise">Rimuovi esercizio</string>
     <string name="remove_profile_picture">Rimuovi foto profilo</string>
     <string name="remove_profile_picture_question">Rimuovere la foto profilo?</string>
@@ -591,7 +591,7 @@
     <string name="trainings_in_progress">Allenamenti in corso</string>
     <string name="trainings_per_week">Allenamenti per settimana</string>
     <string name="trunk_stability_push_up">Piegamento per la stabilità del tronco</string>
-    <string name="unknown_coach">Allenatore sconosciuto</string>
+    <string name="unknown_coach">Coach sconosciuto</string>
     <string name="unknown_value">Valore sconosciuto</string>
     <string name="unread">Non letta</string>
     <string name="upcoming_appointments">Prossimi appuntamenti</string>

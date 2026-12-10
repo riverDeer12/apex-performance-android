@@ -41,8 +41,9 @@ object DateFormats {
         runCatching { LocalDateTime.of(day, LocalTime.parse(time)).atZone(zone).toInstant() }.getOrNull()
 }
 
-// Measurements are shown with at most one decimal, e.g. "80.4" or "81".
-fun formatNumber(value: Double): String {
+// Measurements are shown with at most one decimal in the app's language,
+// e.g. "80,4" ("80.4" in English) or "81".
+fun formatNumber(value: Double, locale: Locale = Locale.getDefault()): String {
     val rounded = Math.round(value * 10) / 10.0
-    return if (rounded == Math.floor(rounded)) rounded.toLong().toString() else rounded.toString()
+    return AppNumber.text(rounded, maxFractionDigits = 1, locale = locale)
 }
