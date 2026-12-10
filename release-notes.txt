@@ -1,3 +1,6 @@
 Novosti:
-- Treninzi iz Garmin Connecta, Mi Fitnessa, Strave i drugih aplikacija iz Health Connecta sada se vide u Treninzima, u napretku i kod trenera.
+- Jasna poruka kod pogrešnog korisničkog imena ili lozinke i kod previše pokušaja prijave.
+- Nova lozinka mora imati najmanje 8 znakova.
+- „Preostali termini” umjesto „Sredstva”, ispravljeni hrvatski tekstovi (oslovljavanje s „ti”, tipfeleri).
+- Brojevi s decimalnim zarezom ili točkom prema jeziku aplikacije.
 - Manja poboljšanja i ispravci.
