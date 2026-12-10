@@ -188,6 +188,7 @@
     <string name="err_1000">Obavezno polje.</string>
     <string name="err_1001">Nije ispravno.</string>
     <string name="err_1002">Duplicirani unosi nisu dopušteni.</string>
+    <string name="err_1003">Lozinka mora imati najmanje 8 znakova.</string>
     <string name="err_1100">Nemaš ovlaštenje.</string>
     <string name="err_1101">Nedopuštena radnja.</string>
     <string name="err_1102">Pogrešno korisničko ime ili lozinka.</string>

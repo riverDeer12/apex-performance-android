@@ -189,6 +189,7 @@
     <string name="err_1000">Required.</string>
     <string name="err_1001">Not valid.</string>
     <string name="err_1002">Duplicate entries are not allowed.</string>
+    <string name="err_1003">The password must be at least 8 characters long.</string>
     <string name="err_1100">Not authorized.</string>
     <string name="err_1101">Unauthorized action.</string>
     <string name="err_1102">Wrong username or password.</string>
