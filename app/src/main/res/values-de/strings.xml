@@ -40,7 +40,7 @@
     <string name="assign_template_hint">Jeder ausgewählte Kunde erhält ein geplantes Training mit den Übungen und Sätzen dieser Vorlage. Kunden sehen es erst, wenn es als abgeschlossen markiert ist.</string>
     <string name="assign_to_clients">Kunden zuweisen</string>
     <string name="average_reps_per_set">Ø Wiederholungen pro Satz</string>
-    <string name="back">Rücken</string>
+    <string name="back">Zurück</string>
     <string name="back_button">Zurück</string>
     <string name="body_circumferences">Körperumfänge</string>
     <string name="body_mass">Körpergewicht</string>
@@ -136,8 +136,8 @@
     <string name="copy">Kopieren</string>
     <string name="copy_training">Training kopieren</string>
     <string name="created_at">Erstellt am</string>
-    <string name="credits">Guthaben</string>
-    <string name="credits_remaining">%d Guthaben übrig.</string>
+    <string name="credits">Verbleibende Termine</string>
+    <string name="credits_remaining">Verbleibende Termine: %d</string>
     <string name="croatian">Kroatisch</string>
     <string name="current_block">Aktueller Block (dieser Monat)</string>
     <string name="current_block_line">Aktueller Block • %s</string>
@@ -411,7 +411,7 @@
     <string name="notify_client">Kunden benachrichtigen</string>
     <string name="notify_coach_about_cancelation">Coach über die Absage benachrichtigen.</string>
     <string name="other">Sonstiges</string>
-    <string name="out_of_credits">Kein Guthaben</string>
+    <string name="out_of_credits">Keine Termine übrig</string>
     <string name="pace_kmh">Geschwindigkeit (km/h) – Rad, Air-Bike</string>
     <string name="pace_none">Keine Distanz</string>
     <string name="pace_per_500m">Tempo pro 500 m – Rudergerät, Ski-Erg</string>
@@ -467,7 +467,7 @@
     <string name="reject_request_info">Anfrage des Kunden ablehnen.</string>
     <string name="reject_request_question">Möchtest du diesen Termin ablehnen?</string>
     <string name="related_appointment">Termin</string>
-    <string name="remaining_includes_reserved">%1$d verbleibende Einheiten, davon %2$d gebucht</string>
+    <string name="remaining_includes_reserved">%1$d verbleibende Termine, davon %2$d gebucht</string>
     <string name="remove_exercise">Übung entfernen</string>
     <string name="remove_profile_picture">Profilbild entfernen</string>
     <string name="remove_profile_picture_question">Profilbild entfernen?</string>

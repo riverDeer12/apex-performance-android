@@ -77,7 +77,6 @@ import software.rdd.apexperformance.core.navigation.launch
 import software.rdd.apexperformance.core.navigation.showError
 import software.rdd.apexperformance.core.network.ApiClient
 import software.rdd.apexperformance.core.network.HttpMethod
-import software.rdd.apexperformance.core.util.Roles
 import software.rdd.apexperformance.core.util.ToastManager
 import software.rdd.apexperformance.core.util.ToastType
 import software.rdd.apexperformance.model.ImportWorkoutsResponse
@@ -120,7 +119,7 @@ class WorkoutsScreen(
     private var workoutToDelete by mutableStateOf<Workout?>(null)
 
     // Same audience as the web: coaches and administrators manage workouts.
-    private val canManageWorkouts: Boolean get() = !AuthManager.hasRole(Roles.CLIENT)
+    private val canManageWorkouts: Boolean get() = AuthManager.isStaff
 
     // Workouts the user may see, before the category and search.
     private val visibleWorkouts: List<Workout>

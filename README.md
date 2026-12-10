@@ -6,7 +6,8 @@ screens, roles and API calls as `apex-performance-ios`.
 - **Package name:** `software.rdd.apexperformance` (can't be changed after the first Play upload)
 - **Min Android:** 8.0 (API 26), **target:** API 36
 - **API:** debug builds use `https://test.apex-performance.fit/api`, release builds `https://apex-performance.fit/api`
-- **Languages:** English, Croatian, Italian (generated from the iOS `Localizable.xcstrings`)
+- **Languages:** English (default), Croatian, Italian and German, picked in the app or in the system
+  settings; texts come from the iOS `Localizable.xcstrings` (see [Strings](#strings))
 - **Docs (Croatian):** [technical documentation](docs/TEHNICKA_DOKUMENTACIJA.md), [user manual](docs/KORISNICKI_PRIRUCNIK.md)
 
 ## Requirements
@@ -38,9 +39,37 @@ The app uses the same Firebase project as iOS (`apex-performance-e9a76`).
 2. Download `google-services.json` into `app/`.
 
 Without that file the app builds and works, just without push. The backend needs no changes:
-the app registers its token on `POST fcm-tokens` with `platform: "android"`, and a tapped
-notification opens the tab from its `type` (`appointment_request`, `appointment_updated`,
-`body_measurement`), as on iOS.
+the app registers its token on `POST fcm-tokens` with `platform: "android"` and the app's
+language (`hr`, `en`, `it` or `de`, the language pushes are sent in). A tapped notification
+opens what its `type` points to (`core/util/NotificationRouter.kt`), as on iOS:
+
+| `type` | Opens |
+| --- | --- |
+| `appointment_request` | Appointment requests |
+| `appointment_updated` | Appointments |
+| `appointment_reminder` | The appointment (two hours before it) |
+| `training`, `training_end_reminder` | The training |
+| `chat_message` | The chat conversation |
+| `body_measurement` | Body measurements |
+| `client_goal`, `monthly_review` | Home |
+| `monthly_review_reminder` | Clients (coach) |
+| `package_reminder` | My package on home |
+
+## Strings
+
+`res/values*/strings.xml` (English by default, `values-hr`, `values-it`, `values-de`) use the iOS
+catalog's keys. After texts change on iOS, update them with:
+
+```bash
+python3 scripts/generate_strings.py ../apex-performance-ios/ApexPerformance/Resources/Localizable.xcstrings app/src/main/res --check   # only show differences
+python3 scripts/generate_strings.py ../apex-performance-ios/ApexPerformance/Resources/Localizable.xcstrings app/src/main/res           # write them
+```
+
+It only changes the texts of keys both apps have, keeps plurals, comments and Android-only
+strings, and adds an iOS key only when the Android code uses it (or it's an API error code).
+Texts that differ from iOS on purpose (Health Connect instead of Apple Health…) are listed in
+`scripts/android_string_overrides.json` and kept; the script warns when iOS changes one of them.
+`StringResourcesTest` checks that all four languages have the same keys and placeholders.
 
 ## Release signing
 

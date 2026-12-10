@@ -282,7 +282,7 @@ class HomeState {
                     add(AppTab.HOME)
                     add(if (canGetAppointments) AppTab.APPOINTMENTS else AppTab.APPOINTMENT_REQUESTS)
                     add(AppTab.TRAININGS)
-                } else {
+                } else if (AuthManager.isStaff) {
                     // Five tabs fit the tab bar, so requests open from appointments
                     // when there are both, as for clients.
                     if (canGetAppointments) {

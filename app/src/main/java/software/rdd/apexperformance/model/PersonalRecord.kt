@@ -2,6 +2,7 @@ package software.rdd.apexperformance.model
 
 import kotlinx.serialization.Serializable
 import software.rdd.apexperformance.core.network.ApiClient
+import software.rdd.apexperformance.core.util.AppStrings
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 
@@ -66,14 +67,15 @@ data class ExerciseRecords(
         // Records set in this many days are marked as new, like the web.
         const val RECENT_DAYS = 14L
 
-        // Records grouped by exercise, the latest records first.
-        fun group(records: List<PersonalRecord>): List<ExerciseRecords> =
+        // Records grouped by exercise, the latest records first; names in the
+        // given app language (the app's by default).
+        fun group(records: List<PersonalRecord>, language: String = AppStrings.languageCode): List<ExerciseRecords> =
             records.groupBy { it.workoutId }
                 .map { (workoutId, grouped) ->
                     val history = grouped.sortedByDescending { it.achievedAt }
                     ExerciseRecords(
                         workoutId = workoutId,
-                        name = history.first().workoutName.localized,
+                        name = history.first().workoutName.localized(language),
                         // History is newest first, so the first record of a type is the current one.
                         maxWeight = history.firstOrNull { it.isMaxWeight },
                         oneRepMax = history.firstOrNull { it.isOneRepMax },

@@ -18,7 +18,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
-import software.rdd.apexperformance.ApexApp
+import software.rdd.apexperformance.core.util.AppStrings
 import software.rdd.apexperformance.R
 import software.rdd.apexperformance.core.network.ApiClient
 import software.rdd.apexperformance.core.network.HttpMethod
@@ -238,7 +238,7 @@ data class Coach(
     // Profile picture link ("users/{id}/picture?v=..."), null when there is none.
     val pictureUrl: String? = null
 ) {
-    // Null when the coach has no name, shown as "Unknown Coach".
+    // Null when the coach has no name, shown as R.string.unknown_coach.
     val fullName: String?
         get() = "${firstName.orEmpty()} ${lastName.orEmpty()}".trim().ifEmpty { null }
 }
@@ -505,16 +505,17 @@ data class LocalizedText(val translations: Map<String, String> = emptyMap()) {
 
     // Uses the same language the app's own strings are shown in.
     val localized: String
-        get() {
-            val language = ApexApp.appContext.getString(R.string.app_language_code)
-            // Names are written in Croatian and English (e.g. not in German): English
-            // for other languages, Croatian for Croatian.
-            return value(language)
-                ?: value(if (language == "hr") "HR" else "EN")
-                ?: value("HR")
-                ?: translations.values.firstOrNull { it.isNotEmpty() }
-                ?: ""
-        }
+        get() = localized(AppStrings.languageCode)
+
+    // Text in the given app language ("hr", "en", "it", "de"). Names are written
+    // in Croatian and English (e.g. not in German): English for other
+    // languages, Croatian for Croatian.
+    fun localized(language: String): String =
+        value(language)
+            ?: value(if (language == "hr") "HR" else "EN")
+            ?: value("HR")
+            ?: translations.values.firstOrNull { it.isNotEmpty() }
+            ?: ""
 
     val allValues: List<String> get() = translations.values.toList()
 }

@@ -6,21 +6,34 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import software.rdd.apexperformance.core.AppEnvironment
+import software.rdd.apexperformance.core.util.AppNumber
 import software.rdd.apexperformance.core.util.DateFormats
 import software.rdd.apexperformance.core.util.formatNumber
 import software.rdd.apexperformance.core.util.resourceName
 import java.time.LocalDate
+import java.util.Locale
 
 // Number and date formats, string resource names for API values and the API address.
 class FormatsAndEnvironmentTest {
 
     @Test
     fun measurementsHaveAtMostOneDecimal() {
-        assertEquals("80.4", formatNumber(80.44))
-        assertEquals("81", formatNumber(81.0))
-        assertEquals("81", formatNumber(80.96))
-        assertEquals("0.1", formatNumber(0.05))
-        assertEquals("0", formatNumber(0.0))
+        assertEquals("80.4", formatNumber(80.44, Locale.ENGLISH))
+        assertEquals("81", formatNumber(81.0, Locale.ENGLISH))
+        assertEquals("81", formatNumber(80.96, Locale.ENGLISH))
+        assertEquals("0.1", formatNumber(0.05, Locale.ENGLISH))
+        assertEquals("0", formatNumber(0.0, Locale.ENGLISH))
+        assertEquals("-1.5", formatNumber(-1.5, Locale.ENGLISH))
+    }
+
+    @Test
+    fun measurementsUseTheDecimalSeparatorOfTheAppLanguage() {
+        assertEquals("80,4", formatNumber(80.44, Locale.forLanguageTag("hr-HR")))
+        assertEquals("80,4", formatNumber(80.44, Locale.ITALIAN))
+        assertEquals("80,4", formatNumber(80.44, Locale.GERMAN))
+        assertEquals("1200,5", formatNumber(1200.5, Locale.GERMAN))
+        assertEquals("72,5", AppNumber.text(72.5, maxFractionDigits = 2, locale = Locale.forLanguageTag("hr")))
+        assertEquals("72.50", AppNumber.text(72.5, maxFractionDigits = 2, minFractionDigits = 2, locale = Locale.ENGLISH))
     }
 
     @Test

@@ -137,8 +137,8 @@
     <string name="copy">Copy</string>
     <string name="copy_training">Copy training</string>
     <string name="created_at">Created at</string>
-    <string name="credits">Credits</string>
-    <string name="credits_remaining">%d credits remaining.</string>
+    <string name="credits">Appointments Left</string>
+    <string name="credits_remaining">Appointments left: %d</string>
     <string name="croatian">Croatian</string>
     <string name="current_block">Current block (this month)</string>
     <string name="current_block_line">Current block • %s</string>
@@ -412,7 +412,7 @@
     <string name="notify_client">Notify the client</string>
     <string name="notify_coach_about_cancelation">Notify coach about cancelation.</string>
     <string name="other">Other</string>
-    <string name="out_of_credits">Out of Credits</string>
+    <string name="out_of_credits">No appointments left</string>
     <string name="pace_kmh">Speed (km/h) – bike, air-bike</string>
     <string name="pace_none">No distance</string>
     <string name="pace_per_500m">Pace per 500 m – row-erg, ski-erg</string>
@@ -468,7 +468,7 @@
     <string name="reject_request_info">Reject the client’s request.</string>
     <string name="reject_request_question">Do you want to reject this appointment?</string>
     <string name="related_appointment">Appointment</string>
-    <string name="remaining_includes_reserved">%1$d remaining sessions include %2$d booked</string>
+    <string name="remaining_includes_reserved">%1$d appointments left include %2$d booked</string>
     <string name="remove_exercise">Remove exercise</string>
     <string name="remove_profile_picture">Remove profile picture</string>
     <string name="remove_profile_picture_question">Remove profile picture?</string>
@@ -592,7 +592,7 @@
     <string name="trainings_in_progress">Trainings in progress</string>
     <string name="trainings_per_week">Trainings per week</string>
     <string name="trunk_stability_push_up">Trunk Stability Push-Up</string>
-    <string name="unknown_coach">Unknown Coach</string>
+    <string name="unknown_coach">Unknown coach</string>
     <string name="unknown_value">Unknown value</string>
     <string name="unread">Unread</string>
     <string name="upcoming_appointments">Upcoming appointments</string>

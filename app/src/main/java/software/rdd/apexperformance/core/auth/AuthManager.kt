@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import software.rdd.apexperformance.core.network.ApiClient
 import software.rdd.apexperformance.core.widget.ApexWidget
 import software.rdd.apexperformance.core.network.HttpMethod
+import software.rdd.apexperformance.core.util.Roles
 import software.rdd.apexperformance.model.LoginRequest
 import software.rdd.apexperformance.model.LoginResponse
 
@@ -91,6 +92,9 @@ object AuthManager {
     fun hasPermission(permission: String): Boolean = userPermissions.contains(permission)
 
     fun hasRole(role: String): Boolean = userRole == role
+
+    // Coach or administrator (Roles.isStaff).
+    val isStaff: Boolean get() = Roles.isStaff(userRole)
 
     suspend fun sendLoginRequest(username: String, password: String): LoginResponse =
         ApiClient.request("authentication/login", HttpMethod.POST, LoginRequest(username, password))

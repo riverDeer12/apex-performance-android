@@ -66,7 +66,7 @@ class CreateClientScreen : Screen() {
 
     // API always adds the coach who creates the client as
     // the client's coach, so a coach doesn't pick coaches.
-    private val canSelectCoaches: Boolean get() = !AuthManager.hasRole(Roles.COACH)
+    private val canSelectCoaches: Boolean get() = Roles.canSelectCoachesOfNewClient(AuthManager.userRole)
 
     private val isValid: Boolean get() = firstName.isNotBlank() && lastName.isNotBlank()
 
