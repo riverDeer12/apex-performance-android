@@ -13,12 +13,14 @@ object Roles {
     const val CLIENT = "Client"
     const val COACH = "Coach"
     const val ADMINISTRATOR = "Administrator"
+    const val SUPER_ADMIN = "SuperAdmin"
 
     // Coaches and administrators. Only the known staff roles: a new role
     // (e.g. read-only) doesn't get the staff screens until it's added here.
-    fun isStaff(role: String): Boolean = role == COACH || role == ADMINISTRATOR
+    fun isStaff(role: String): Boolean = role == COACH || isAdministrator(role)
 
-    fun isAdministrator(role: String): Boolean = role == ADMINISTRATOR
+    // The API's SuperAdmin has every administrator permission and more.
+    fun isAdministrator(role: String): Boolean = role == ADMINISTRATOR || role == SUPER_ADMIN
 
     // Approving or rejecting appointments and requests is for staff only; a
     // client sees their own bookings waiting for the coach, without the buttons.

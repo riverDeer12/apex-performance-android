@@ -163,6 +163,8 @@ class LocalizedLogicTest {
     @Test
     fun adminOnlyDecisions() {
         assertTrue(Roles.isAdministrator(Roles.ADMINISTRATOR))
+        assertTrue(Roles.isAdministrator(Roles.SUPER_ADMIN))
+        assertTrue(Roles.isStaff(Roles.SUPER_ADMIN))
         assertFalse(Roles.isAdministrator(Roles.COACH))
         assertTrue(Roles.canSelectCoachesOfNewClient(Roles.ADMINISTRATOR))
         assertFalse(Roles.canSelectCoachesOfNewClient(Roles.COACH))
