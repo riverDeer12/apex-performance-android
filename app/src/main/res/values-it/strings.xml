@@ -188,6 +188,7 @@
     <string name="err_1000">Campo obbligatorio.</string>
     <string name="err_1001">Non valido.</string>
     <string name="err_1002">Le voci duplicate non sono consentite.</string>
+    <string name="err_1003">La password deve contenere almeno 8 caratteri.</string>
     <string name="err_1100">Non autorizzato.</string>
     <string name="err_1101">Azione non autorizzata.</string>
     <string name="err_1102">Nome utente o password errati.</string>
