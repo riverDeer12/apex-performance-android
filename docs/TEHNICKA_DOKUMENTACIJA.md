@@ -276,6 +276,14 @@ Grana `production` je glavna. Svaka objava traži novi `versionCode` (i `version
 
 Unit testovi ne zovu pravi API ni vanjske servise; koriste izmišljene podatke.
 
+### GET ne mijenja podatke
+
+Radnje koje mijenjaju podatke (odobri/odbij/otkaži termin, odobri/odbij zahtjev, pridruživanje,
+generiranje rasporeda za idući tjedan) šalju se `HttpMethod.POST` (prazno tijelo, `Content-Length: 0`).
+API još neko vrijeme prima i GET za starije verzije aplikacije. `ApiRequestConventionsTest` provjerava
+da nijedan takav poziv u kodu ne ide GET-om, a `DemoAPITest.actionsThatChangeDataArePosts` da ih demo
+API prima POST-om.
+
 ## 9. Poznata ograničenja i nalazi
 
 | # | Što | Gdje | Zašto je važno | Prijedlog | Status |

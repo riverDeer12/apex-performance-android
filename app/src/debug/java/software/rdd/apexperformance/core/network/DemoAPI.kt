@@ -1817,12 +1817,12 @@ private class Fixtures(private val role: DemoAPI.Role, private val language: Str
         if (route("GET", "appointment-requests") != null) return ok(if (isCoach) emptyList() else anaSentRequests)
         if (route("GET", "appointment-requests/pending") != null) return ok(if (isCoach) pendingRequests else emptyList())
         if (route("GET", "appointment-types") != null) return ok(appointmentTypes)
-        if (route("GET", "recurring-appointments/generate-next-week") != null) {
+        if (route("POST", "recurring-appointments/generate-next-week") != null) {
             // Number of appointments created.
             return DemoAPI.Reply(body = "3".toByteArray())
         }
-        // Approving, declining, canceling and joining are GET requests.
-        if (route("GET", "appointments/*/*") != null || route("GET", "appointment-requests/*/*") != null) return statusReply
+        // Approving, declining, canceling and joining are POST requests without data.
+        if (route("POST", "appointments/*/*") != null || route("POST", "appointment-requests/*/*") != null) return statusReply
         if (route("POST", "time-slots/available") != null) return ok(timeSlots(input.string("day")))
 
         // Notifications

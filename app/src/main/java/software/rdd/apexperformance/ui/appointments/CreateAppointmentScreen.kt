@@ -561,6 +561,6 @@ class CreateAppointmentScreen : Screen() {
 
     private suspend fun joinExistingAppointment() {
         val appointmentId = selectedSlot?.appointmentId ?: throw IllegalArgumentException("Invalid or missing appointment ID")
-        ApiClient.requestData("appointment-requests/join/$appointmentId")
+        ApiClient.requestData("appointment-requests/join/$appointmentId", method = HttpMethod.POST)
     }
 }

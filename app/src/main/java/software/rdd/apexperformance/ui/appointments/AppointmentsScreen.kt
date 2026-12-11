@@ -53,6 +53,7 @@ import software.rdd.apexperformance.core.navigation.Screen
 import software.rdd.apexperformance.core.navigation.launch
 import software.rdd.apexperformance.core.navigation.showError
 import software.rdd.apexperformance.core.network.ApiClient
+import software.rdd.apexperformance.core.network.HttpMethod
 import software.rdd.apexperformance.core.util.DateFormats
 import software.rdd.apexperformance.core.util.NotificationRouter
 import software.rdd.apexperformance.core.util.Permissions
@@ -514,7 +515,7 @@ class AppointmentsScreen : Screen() {
     private suspend fun processRequest(request: AppointmentRequest, action: String) {
         processingRequestId = request.id
         try {
-            ApiClient.requestData("appointment-requests/$action/${request.id}")
+            ApiClient.requestData("appointment-requests/$action/${request.id}", method = HttpMethod.POST)
             ToastManager.show(
                 if (action == "approve") R.string.request_approved_successfully else R.string.request_rejected_successfully,
                 ToastType.SUCCESS
@@ -531,7 +532,7 @@ class AppointmentsScreen : Screen() {
     private suspend fun updateAppointment(appointment: Appointment, action: String, successMessage: Int) {
         processingAppointmentId = appointment.id
         try {
-            ApiClient.requestData("appointments/$action/${appointment.id}")
+            ApiClient.requestData("appointments/$action/${appointment.id}", method = HttpMethod.POST)
             ToastManager.show(successMessage, ToastType.SUCCESS)
             loadData(showInitialSpinner = false)
         } catch (e: Exception) {
@@ -544,7 +545,7 @@ class AppointmentsScreen : Screen() {
     private suspend fun generateRecurringAppointments() {
         isGeneratingRecurring = true
         try {
-            ApiClient.requestData("recurring-appointments/generate-next-week")
+            ApiClient.requestData("recurring-appointments/generate-next-week", method = HttpMethod.POST)
             ToastManager.show(R.string.recurring_appointments_generated_successfully, ToastType.SUCCESS)
             loadData(showInitialSpinner = false)
         } catch (e: Exception) {

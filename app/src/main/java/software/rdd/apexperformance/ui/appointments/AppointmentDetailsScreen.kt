@@ -184,7 +184,7 @@ class AppointmentDetailsScreen(private val appointment: Appointment) : Screen() 
 
     private suspend fun cancelAppointment(navigator: Navigator) {
         try {
-            ApiClient.requestData("appointments/cancel/${appointment.id}")
+            ApiClient.requestData("appointments/cancel/${appointment.id}", method = HttpMethod.POST)
             ToastManager.show(R.string.successfully_canceled_appointment, ToastType.SUCCESS)
             navigator.pop()
         } catch (e: Exception) {

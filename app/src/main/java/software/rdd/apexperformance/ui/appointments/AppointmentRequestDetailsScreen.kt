@@ -31,6 +31,7 @@ import software.rdd.apexperformance.core.navigation.Screen
 import software.rdd.apexperformance.core.navigation.launch
 import software.rdd.apexperformance.core.navigation.showError
 import software.rdd.apexperformance.core.network.ApiClient
+import software.rdd.apexperformance.core.network.HttpMethod
 import software.rdd.apexperformance.core.util.DateFormats
 import software.rdd.apexperformance.core.util.ToastManager
 import software.rdd.apexperformance.core.util.ToastType
@@ -157,7 +158,7 @@ class AppointmentRequestDetailsScreen(private val request: AppointmentRequest) :
     private suspend fun process(action: String, successMessage: Int, navigator: Navigator) {
         isProcessing = true
         try {
-            ApiClient.requestData("appointment-requests/$action/${request.id}")
+            ApiClient.requestData("appointment-requests/$action/${request.id}", method = HttpMethod.POST)
             ToastManager.show(successMessage, ToastType.SUCCESS)
             delay(500)
             navigator.pop()

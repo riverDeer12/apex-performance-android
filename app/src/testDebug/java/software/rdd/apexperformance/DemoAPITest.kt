@@ -169,6 +169,22 @@ class DemoAPITest {
     }
 
     @Test
+    fun actionsThatChangeDataArePosts() {
+        // As in the API: approving, declining, canceling, joining and generating go by POST.
+        val id = DemoAPI.anaClientId
+        for ((path, role) in listOf(
+            "appointments/approve/$id" to Role.COACH,
+            "appointments/decline/$id" to Role.COACH,
+            "appointments/cancel/$id" to Role.CLIENT,
+            "appointment-requests/approve/$id" to Role.COACH,
+            "appointment-requests/join/$id" to Role.CLIENT,
+            "recurring-appointments/generate-next-week" to Role.COACH,
+        )) {
+            assertEquals("POST $path", 200, DemoAPI.fixture("POST", path, role).status)
+        }
+    }
+
+    @Test
     fun favoriteWorkoutsArePerUserAndToggle() {
         fun favorites(role: Role): Set<String> {
             val workouts = decode<List<Workout>>("workouts", role, "en")
