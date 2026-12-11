@@ -9,15 +9,14 @@
 - **Zadnje ažurirano:** 2026-12-11
 
 ## Zadnje isporučeno
-- 2026-12-11 1.49 (48) pripremljena: obavijest za chat otvara razgovor samo s ispravnim ID-jem; odobravanje, odbijanje, otkazivanje, pridruživanje i generiranje rasporeda idu POST-om
+- 2026-12-11 1.49 (48) na internom i zatvorenom testiranju: obavijest za chat otvara razgovor samo s ispravnim ID-jem; odobravanje, odbijanje, otkazivanje, pridruživanje i generiranje rasporeda idu POST-om
 - 2026-12-10 1.48 na zatvorenom testiranju: jasne poruke kod prijave, lozinka od najmanje 8 znakova, ispravljeni tekstovi
 - 2026-12-10 Preostali nalazi: poruke pri prijavi, decimalni zarez/točka po jeziku, „Preostali termini” umjesto „Sredstva”, uloga Administrator, skripta za prijevode s --check
 - 2026-12-09 Hrvatski tekstovi: ispravljeni tipfeleri, svuda „ti” umjesto „Vi”; poruka za previše pokušaja (1500)
 - 2026-12-09 Tehnička dokumentacija, korisnički priručnik i unit testovi
 
 ## Čeka
-- 1.49 (48): pokrenuti workflow Publish to Google Play nakon spajanja PR-a (na vlasniku).
-- 1.48 je na zatvorenom testiranju; za objavu u produkciji treba dovoljno testera (na vlasniku).
+- 1.49 je na zatvorenom testiranju na Google Playu; za objavu u produkciji treba dovoljno testera (na vlasniku).
 
 ## Klijent
 - Aplikacija je u stvarnoj upotrebi (termini, krediti i prijave klijenata).
