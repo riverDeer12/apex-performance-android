@@ -54,9 +54,34 @@ class NotificationRouterTest {
 
     @Test
     fun chatPushOpensItsConversation() {
-        NotificationRouter.handle("chat_message", conversationId = "conversation-3")
+        NotificationRouter.handle("chat_message", conversationId = "3f2b8c1e-9a4d-4e7f-b0c2-5d6e7f8a9b0c")
 
-        assertEquals("conversation-3", NotificationRouter.pendingConversationId)
+        assertEquals("3f2b8c1e-9a4d-4e7f-b0c2-5d6e7f8a9b0c", NotificationRouter.pendingConversationId)
+        assertEquals(AppTab.CHAT, NotificationRouter.pendingTab)
+    }
+
+    @Test
+    fun chatPushWithAnIdThatIsNotAGuidOnlyOpensTheChatTab() {
+        listOf(
+            "../../appointments/cancel/3f2b8c1e-9a4d-4e7f-b0c2-5d6e7f8a9b0c?",
+            "3f2b8c1e-9a4d-4e7f-b0c2-5d6e7f8a9b0c/../x",
+            "3f2b8c1e-9a4d-4e7f-b0c2-5d6e7f8a9b0c\n",
+            "1-1-1-1-1",
+            ""
+        ).forEach { id ->
+            NotificationRouter.pendingTab = null
+            NotificationRouter.handle("chat_message", conversationId = id)
+
+            assertNull(id, NotificationRouter.pendingConversationId)
+            assertEquals(AppTab.CHAT, NotificationRouter.pendingTab)
+        }
+    }
+
+    @Test
+    fun guidsAreRecognizedInEitherCase() {
+        assertTrue(NotificationRouter.isGuid("DE300000-0008-4000-8000-000000000001"))
+        assertTrue(NotificationRouter.isGuid("de300000-0008-4000-8000-000000000001"))
+        assertFalse(NotificationRouter.isGuid("de300000000840008000000000000001"))
     }
 
     @Test

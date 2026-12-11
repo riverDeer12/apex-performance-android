@@ -9,12 +9,12 @@
 - **Zadnje ažurirano:** 2026-12-11
 
 ## Zadnje isporučeno
+- 2026-12-11 Sigurnost: obavijest za chat otvara razgovor samo s ispravnim ID-jem (GUID), ulazi u sljedeći build
 - 2026-12-11 Odobravanje, odbijanje, otkazivanje, pridruživanje i generiranje rasporeda idu POST-om (ulazi u sljedeći build)
 - 2026-12-10 1.48 na zatvorenom testiranju: jasne poruke kod prijave, lozinka od najmanje 8 znakova, ispravljeni tekstovi
 - 2026-12-10 Preostali nalazi: poruke pri prijavi, decimalni zarez/točka po jeziku, „Preostali termini” umjesto „Sredstva”, uloga Administrator, skripta za prijevode s --check
 - 2026-12-09 Hrvatski tekstovi: ispravljeni tipfeleri, svuda „ti” umjesto „Vi”; poruka za previše pokušaja (1500)
 - 2026-12-09 Tehnička dokumentacija, korisnički priručnik i unit testovi
-- 2026-12-03 1.47 na zatvorenom testiranju: aktivnosti s drugih uređaja iz Health Connecta
 
 ## Čeka
 - 1.48 je na zatvorenom testiranju na Google Playu; za objavu u produkciji treba dovoljno testera (na vlasniku).

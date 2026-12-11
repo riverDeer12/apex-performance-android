@@ -52,7 +52,9 @@ object NotificationRouter {
                 pendingTab = AppTab.TRAININGS
             }
             "chat_message" -> {
-                pendingConversationId = conversationId
+                // The ID goes into API paths and MainActivity takes it from any app's
+                // intent: only a GUID opens a conversation, anything else just the chat tab.
+                pendingConversationId = conversationId?.takeIf(::isGuid)
                 pendingTab = AppTab.CHAT
             }
             "appointment_request" -> pendingTab = AppTab.APPOINTMENT_REQUESTS
@@ -72,4 +74,10 @@ object NotificationRouter {
             else -> if (BuildConfig.DEBUG) Log.w("NotificationRouter", "Unknown notification type: $notificationType")
         }
     }
+
+    private val guidPattern =
+        Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+
+    // The backend's IDs are GUIDs (8-4-4-4-12 hex digits).
+    fun isGuid(value: String): Boolean = guidPattern.matches(value)
 }
