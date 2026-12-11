@@ -1,6 +1,4 @@
 Novosti:
-- Jasna poruka kod pogrešnog korisničkog imena ili lozinke i kod previše pokušaja prijave.
-- Nova lozinka mora imati najmanje 8 znakova.
-- „Preostali termini” umjesto „Sredstva”, ispravljeni hrvatski tekstovi (oslovljavanje s „ti”, tipfeleri).
-- Brojevi s decimalnim zarezom ili točkom prema jeziku aplikacije.
+- Sigurnije otvaranje razgovora iz obavijesti o novoj poruci.
+- Pouzdanije odobravanje, odbijanje i otkazivanje termina te pridruživanje terminu.
 - Manja poboljšanja i ispravci.
