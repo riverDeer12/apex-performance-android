@@ -186,7 +186,9 @@ class ManualScreenshots {
 
     private fun waitForText(@StringRes id: Int) = text(id).let { waitFor(it, textOrDescription(it)) }
 
-    private fun textOrDescription(value: String) = hasText(value) or hasContentDescription(value)
+    // Section titles are shown in capitals.
+    private fun textOrDescription(value: String) =
+        hasText(value, ignoreCase = true) or hasContentDescription(value, ignoreCase = true)
 
     private fun node(tag: String): SemanticsNodeInteraction {
         waitForTag(tag)
