@@ -156,7 +156,6 @@ class ManualScreenshots {
                 if (role != null) waitForTag("tab-${if (role == DemoAPI.Role.CLIENT) "home" else "profile"}")
                 steps()
                 Thread.sleep(SETTLE_MILLIS * 2)
-                cleanStatusBar()
                 capture(number, name)
             } catch (e: Throwable) {
                 // What was on screen, while the app is still open.
@@ -227,25 +226,6 @@ class ManualScreenshots {
         clickNode(matching(matcher)[0])
     }
 
-    // Clean status bar: 9:41, full battery and signal (system UI demo mode, allowed by the workflow).
-    private fun cleanStatusBar() {
-        val commands = listOf(
-            "enter",
-            "clock -e hhmm 0941",
-            "battery -e level 100 -e plugged false",
-            "network -e wifi hide",
-            "network -e mobile show -e datatype none -e level 4 -e fully true",
-            "notifications -e visible false"
-        )
-        for (command in commands) {
-            runCatching {
-                instrumentation.uiAutomation
-                    .executeShellCommand("am broadcast -a com.android.systemui.demo -e command $command")
-                    .let { descriptor -> android.os.ParcelFileDescriptor.AutoCloseInputStream(descriptor).use { it.readBytes() } }
-            }
-        }
-    }
-
     private fun capture(number: Int, name: String) {
         compose.waitForIdle()
         instrumentation.waitForIdleSync()
@@ -259,10 +239,20 @@ class ManualScreenshots {
             attempt++
         }
         if (bitmap == null || (bitmap.isBlank() && number > 0)) throw AssertionError("blank screenshot for $name")
+        val picture = bitmap.forManual()
         val directory = File(context.getExternalFilesDir(null), "manual-screenshots/$language").apply { mkdirs() }
         val file = File(directory, String.format(Locale.ROOT, "%02d_%s.png", number, name))
-        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        Log.i(TAG, "Saved ${file.absolutePath} (${bitmap.width}×${bitmap.height})")
+        file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        Log.i(TAG, "Saved ${file.absolutePath} (${picture.width}×${picture.height})")
+    }
+
+    // Without the status bar (the emulator's clock, icons and notifications
+    // aren't the app's) and half size, enough for the manual and lighter in git.
+    private fun Bitmap.forManual(): Bitmap {
+        val id = context.resources.getIdentifier("status_bar_height", "dimen", "android")
+        val top = if (id > 0) context.resources.getDimensionPixelSize(id) else 0
+        val cropped = Bitmap.createBitmap(this, 0, top, width, height - top)
+        return Bitmap.createScaledBitmap(cropped, width / 2, cropped.height / 2, true)
     }
 
     private fun Bitmap.isBlank(): Boolean {
