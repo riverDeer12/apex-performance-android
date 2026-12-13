@@ -1,5 +1,10 @@
 # Notes for Claude
 
+## Workflow
+1. Before starting any work, `git checkout production && git pull origin production --ff-only`
+   so the change is made on the latest code (no need for the user to ask). Then make the change
+   starting from `production`.
+
 ## Release notes (`release-notes.txt`)
 - Written in Croatian, for the testers on Google Play: the Play Store shows it as What's New
   (at most 500 characters).

@@ -18,6 +18,7 @@
 
 ## Čeka
 - 1.49 je na zatvorenom testiranju na Google Playu; za objavu u produkciji treba dovoljno testera (na vlasniku).
+- PR #80: korisnički priručnik s 25 snimki zaslona (demo podaci), provjere prošle; čeka pregled i merge (na vlasniku).
 
 ## Klijent
 - Aplikacija je u stvarnoj upotrebi (termini, krediti i prijave klijenata).
