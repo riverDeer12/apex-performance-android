@@ -243,6 +243,7 @@ Samo nazivi i namjena; vrijednosti tajni nisu u repozitoriju.
 | `build.yml` (**Build**) | svaki push, ručno | `assembleDebug testDebugUnitTest`, zatim `assembleRelease` |
 | `google-play.yml` (**Publish to Google Play**) | ručno | potpisani AAB s bilješkama iz `release-notes.txt` na interno i/ili zatvoreno testiranje (`tracks`, `status`, `upload`) |
 | `play-screenshots.yml` (**Google Play screenshots**) | ručno ili push na `feature/play-screenshots` | prvo `DemoAPITest`, zatim snimke zaslona na emulatoru s demo podacima, na granu `play-screenshots` |
+| `manual-screenshots.yml` (**User manual screenshots**) | ručno ili push na `docs/manual-screenshots` | slike zaslona za korisnički priručnik (`ManualScreenshots`, hrvatski, demo podaci, bez statusne trake, 540 px) kao artefakt; ručno se kopiraju u `docs/images/prirucnik` |
 | `store-status.yml` (**Store status**) | svaki dan 04:20 UTC, ručno | stanje na Google Playu u `store-status.json` na grani `store-status` (za dashboard) |
 
 Grana `production` je glavna. Svaka objava traži novi `versionCode` (i `versionName`) u `app/build.gradle.kts` te tekst u `release-notes.txt` (hrvatski, najviše 500 znakova). Detalji jednokratnog postavljanja Google Playa su u `README.md`.
@@ -253,7 +254,7 @@ Grana `production` je glavna. Svaka objava traži novi `versionCode` (i `version
 | --- | --- | --- |
 | JVM unit testovi (JUnit 4) | `app/src/test/java/software/rdd/apexperformance/` | `./gradlew testDebugUnitTest` (CI **Build** na svaki push) |
 | Test demo podataka (samo debug) | `app/src/testDebug/…/DemoAPITest.kt` | dio `testDebugUnitTest` |
-| Instrumentirani (emulator) | `app/src/androidTest/…` (`PlayStoreScreenshots`, `LanguageSwitchTest`, `WebPlayerFullscreenTest`) | `./gradlew connectedDebugAndroidTest` ili workflow snimki zaslona |
+| Instrumentirani (emulator) | `app/src/androidTest/…` (`PlayStoreScreenshots`, `ManualScreenshots`, `LanguageSwitchTest`, `WebPlayerFullscreenTest`) | `./gradlew connectedDebugAndroidTest` ili workflow snimki zaslona |
 
 **Pokrivenost unit testova**
 

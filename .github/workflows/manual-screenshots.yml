@@ -1,0 +1,66 @@
+name: User manual screenshots
+
+# Runs ManualScreenshots (app/src/androidTest) on an emulator: the screens of
+# the Croatian user manual (docs/KORISNICKI_PRIRUCNIK.md) with the invented demo
+# data (DemoAPI, debug builds only), so no server, accounts or real people.
+# The PNGs are kept as the manual-screenshots artifact (a ZIP on the run's
+# page) and copied to docs/images/prirucnik by hand. Screens that couldn't be
+# taken are there as 00_failed_<name>.png, and the run fails naming them.
+# Started by hand (Actions -> User manual screenshots -> Run workflow).
+on:
+  workflow_dispatch:
+  push:
+    branches: [docs/manual-screenshots]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manual-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the app and the screenshot test
+        run: ./gradlew assembleDebug assembleDebugAndroidTest
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Take screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          SCREENSHOTS: manual-screenshots
+          TEST_CLASS: ManualScreenshots
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: ./scripts/play-screenshots.sh
+
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-screenshots
+          path: |
+            manual-screenshots
+            logcat.txt
+          if-no-files-found: ignore

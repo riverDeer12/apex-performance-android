@@ -8,7 +8,11 @@
 set -uo pipefail
 
 package=software.rdd.apexperformance
-device_dir=/sdcard/Android/data/$package/files/play-screenshots
+# SCREENSHOTS (default play-screenshots) and TEST_CLASS (default PlayStoreScreenshots)
+# let the user manual screenshots (manual-screenshots, ManualScreenshots) use this too.
+screenshots=${SCREENSHOTS:-play-screenshots}
+test_class=${TEST_CLASS:-PlayStoreScreenshots}
+device_dir=/sdcard/Android/data/$package/files/$screenshots
 
 adb wait-for-device
 adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 1; done'
@@ -36,14 +40,14 @@ adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell rm -rf "$device_dir"
 adb logcat -c
 
-arguments=(-e class "$package.PlayStoreScreenshots")
+arguments=(-e class "$package.$test_class")
 if [ -n "${LANGUAGES:-}" ]; then arguments+=(-e languages "$LANGUAGES"); fi
 adb shell am instrument -w -r "${arguments[@]}" "$package.test/androidx.test.runner.AndroidJUnitRunner" | tee instrument.log
 
 demo exit
 
-rm -rf play-screenshots
-adb pull "$device_dir" play-screenshots || true
+rm -rf "$screenshots"
+adb pull "$device_dir" "$screenshots" || true
 adb logcat -d > logcat.txt || true
 
 grep "Demo mode" logcat.txt | head -12 || true
@@ -52,6 +56,6 @@ grep "Demo mode" logcat.txt | head -12 || true
 if ! grep -q "^OK (" instrument.log; then
   echo "::error::Screenshot test failed, see the instrumentation output above."
   # The test's own log, with the screen's semantics tree when a wait timed out.
-  grep -E "PlayStoreScreenshots|DemoAPI|AndroidRuntime|ApiClient" logcat.txt | tail -400 || true
+  grep -E "$test_class|DemoAPI|AndroidRuntime|ApiClient" logcat.txt | tail -400 || true
   exit 1
 fi
