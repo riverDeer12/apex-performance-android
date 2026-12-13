@@ -2,6 +2,8 @@
 
 Priručnik za korisnike Android aplikacije Apex Performance. Nazivi gumba i izbornika napisani su **podebljano**, točno kako ih aplikacija prikazuje na hrvatskom.
 
+Slike zaslona snimljene su s izmišljenim pokaznim podacima (klijentica Ana Kovač, trener Luka Marić), pa se imena, datumi i brojke razlikuju od onih u tvojoj aplikaciji.
+
 ## Sadržaj
 
 1. [O aplikaciji](#1-o-aplikaciji)
@@ -31,7 +33,10 @@ Apex Performance je aplikacija studija za personalne treninge. Klijenti u njoj r
 
 Jezik možeš promijeniti već na zaslonu prijave (izbornik **Jezik**).
 
-> Slika: zaslon prijave s poljima Korisničko ime i Lozinka.
+<p>
+  <img src="images/prirucnik/01_login.png" width="260" alt="Zaslon prijave s poljima Korisničko ime i Lozinka">
+  <img src="images/prirucnik/02_forgot_password.png" width="260" alt="Zaboravljena lozinka">
+</p>
 
 Ako je sesija istekla, aplikacija te vraća na prijavu s porukom **Sesija je istekla. Prijavi se ponovno.**
 
@@ -47,6 +52,8 @@ Pri prvom pokretanju aplikacija traži dopuštenje za obavijesti. Dopusti ih kak
 
 Zvono u gornjoj traci otvara popis **Obavijesti**. U izborniku **Opcije obavijesti** su **Označi sve kao pročitano** i **Obriši pročitane**.
 
+<img src="images/prirucnik/21_notifications.png" width="260" alt="Popis obavijesti">
+
 ### Profil, jezik i izgled
 
 Tab **Profil** (**Moj profil**):
@@ -56,6 +63,8 @@ Tab **Profil** (**Moj profil**):
 - **Jezik** – **Jezik uređaja**, Hrvatski, English, Italiano, Deutsch.
 - **Izgled** – **Sustav**, **Svijetli**, **Tamni**.
 - **Odjava**.
+
+<img src="images/prirucnik/22_profile.png" width="260" alt="Moj profil">
 
 ### Widget
 
@@ -85,7 +94,10 @@ Kad se pravila promijene, aplikacija ponovno traži prihvaćanje nove verzije. U
 - Prečaci: **Moji treninzi**, **Napredak** te **Biblioteka vježbi** (online coaching) ili **Mobilnost i istezanje** (private coaching).
 - Kartica Health Connecta (ako je povezan): **San**, **Koraci**, **Aktivna energija**, **Puls u mirovanju**. Ti podaci vide se samo na tvom telefonu i ne šalju se treneru.
 
-> Slika: početni zaslon klijenta.
+<p>
+  <img src="images/prirucnik/10_client_home.png" width="260" alt="Početni zaslon klijenta">
+  <img src="images/prirucnik/11_my_package.png" width="260" alt="Moj paket">
+</p>
 
 ### Rezervacija termina
 
@@ -96,6 +108,11 @@ Kad se pravila promijene, aplikacija ponovno traži prihvaćanje nove verzije. U
 5. Dodirni **Potvrdi rezervaciju**.
 
 Termin čeka potvrdu trenera (**Čeka potvrdu trenera**). Kad ga trener potvrdi ili odbije, stiže obavijest. Dva sata prije potvrđenog termina stiže podsjetnik.
+
+<p>
+  <img src="images/prirucnik/12_book_appointment.png" width="260" alt="Rezervacija termina">
+  <img src="images/prirucnik/13_client_appointments.png" width="260" alt="Termini klijenta">
+</p>
 
 ### Otkazivanje termina
 
@@ -113,6 +130,11 @@ Tab **Treninzi** (**Moji treninzi**):
 - Filtri **Svi** i **Ostale aktivnosti** (aktivnosti s drugih uređaja); **Pretraži treninge**.
 - Detalj treninga prikazuje vježbe, serije, težine, bilješke, vrijeme treninga i puls.
 
+<p>
+  <img src="images/prirucnik/14_client_trainings.png" width="260" alt="Moji treninzi">
+  <img src="images/prirucnik/15_training_details.png" width="260" alt="Detalj treninga">
+</p>
+
 **Puls tijekom treninga:** ako sat ili narukvica zapisuje u Health Connect, u detalju treninga dodirni **Učitaj puls iz Health Connecta** i dopusti čitanje. Aplikacija treneru šalje samo najniži, najviši i prosječni puls za vrijeme treninga; kasnije ga za nove treninge dodaje sama kad otvoriš treninge.
 
 **Aktivnosti s drugih uređaja:** dodirni **Poveži aktivnosti** pa će se treninzi iz npr. Garmin Connecta, Mi Fitnessa ili Strave (zadnjih 30 dana) prikazati tebi i treneru. Pojedinu aktivnost možeš maknuti s **Ukloni iz Apexa** (u Health Connectu ostaje).
@@ -126,9 +148,16 @@ Tab **Treninzi** (**Moji treninzi**):
 - **Osobni rekordi** – računaju se automatski iz odrađenih treninga.
 - **Mjesečni osvrt trenera**.
 
+<p>
+  <img src="images/prirucnik/16_body_progress.png" width="260" alt="Napredak: tjelesne mjere">
+  <img src="images/prirucnik/17_training_progress.png" width="260" alt="Trenažni napredak">
+</p>
+
 ### Biblioteka vježbi
 
 Ovisno o planu, na početnoj su **Biblioteka vježbi** (sve vježbe) ili **Mobilnost i istezanje**. Vježbe možeš pretraživati, pogledati video (**Pokreni video**) i označiti kao favorite (**Dodaj u favorite**).
+
+<img src="images/prirucnik/18_exercise_library.png" width="260" alt="Mobilnost i istezanje">
 
 ### Poruke
 
@@ -137,6 +166,11 @@ Ovisno o planu, na početnoj su **Biblioteka vježbi** (sve vježbe) ili **Mobil
 3. Napiši poruku (**Napiši poruku...**) i dodirni **Pošalji**. Preko **Priloži** šalješ sliku ili GIF (najviše 10 MB).
 
 U izborniku **Opcije razgovora** su **Blokiraj razgovor** i **Prijavi razgovor**. Blokirani razgovor odblokiraš istim izbornikom (**Odblokiraj razgovor**).
+
+<p>
+  <img src="images/prirucnik/19_chats.png" width="260" alt="Popis razgovora">
+  <img src="images/prirucnik/20_chat.png" width="260" alt="Razgovor s trenerom">
+</p>
 
 ---
 
@@ -154,6 +188,12 @@ Tab **Termini** prikazuje **Današnji termini**, **Treninzi u tijeku**, **Zahtje
 - **Otkazivanje:** otvori termin → **Otkaži termin** → potvrdi.
 - **Raspored za sljedeći tjedan:** ikona **Generiraj raspored za sljedeći tjedan.** stvara ponavljajuće termine.
 
+<p>
+  <img src="images/prirucnik/30_coach_appointments.png" width="260" alt="Termini trenera">
+  <img src="images/prirucnik/31_appointment_requests.png" width="260" alt="Zahtjevi termina">
+  <img src="images/prirucnik/32_new_appointment.png" width="260" alt="Novi termin">
+</p>
+
 ### Klijenti
 
 Tab **Klijenti** (**Upravljaj klijentima**): pretraživanje, filtar po planu, oznaka **Nema preostalih termina**.
@@ -161,9 +201,21 @@ Tab **Klijenti** (**Upravljaj klijentima**): pretraživanje, filtar po planu, oz
 - **Novi klijent:** ime, prezime, kontakt, **Preostali termini**, **Plan** → **Spremi** (kvačica u gornjoj traci).
 - **Detalj klijenta:** osobni podaci (dodir na e-mail ili mobitel kopira ga), plan i preostali termini (mogu se mijenjati), **Tjelesne mjere** (**Dodaj mjerenje**), **FMS** (**Novi FMS**), **Cilj i plan** (**Uredi cilj i plan**), **Mjesečni review** (**Novi mjesečni review**), **Treninzi** (**Novi trening**), **Aktivnosti s drugih uređaja**, **Trenažni napredak**, **Osobni rekordi** i **Poruke** klijentu.
 
+<p>
+  <img src="images/prirucnik/37_clients.png" width="260" alt="Upravljaj klijentima">
+  <img src="images/prirucnik/38_client_details.png" width="260" alt="Detalj klijenta">
+  <img src="images/prirucnik/39_new_client.png" width="260" alt="Novi klijent">
+</p>
+
 ### Treninzi
 
 Tab **Treninzi** prikazuje treninge svih klijenata s filtrima **Svi**, **Planiran**, **Odrađen** i **Filtriraj po klijentu**.
+
+<p>
+  <img src="images/prirucnik/33_coach_trainings.png" width="260" alt="Treninzi svih klijenata">
+  <img src="images/prirucnik/34_new_training.png" width="260" alt="Novi trening">
+  <img src="images/prirucnik/35_training_templates.png" width="260" alt="Predlošci treninga">
+</p>
 
 **Novi trening:**
 
@@ -189,6 +241,8 @@ Bez interneta trening se sprema na telefonu (**Nema veze – spremit ću čim se
 ### Vježbe
 
 Tab **Vježbe**: pretraživanje, favoriti, **Nova vježba** (naziv i opis na hrvatskom i engleskom, YouTube video, mišići, kategorija, **Vježba na vrijeme**, **Udaljenost i pace**), **Uredi vježbu**, **Obriši vježbu**, **Uvezi** (iz predloška; rezultat stiže e-poštom).
+
+<img src="images/prirucnik/36_workouts.png" width="260" alt="Vježbe">
 
 ### Poruke
 
