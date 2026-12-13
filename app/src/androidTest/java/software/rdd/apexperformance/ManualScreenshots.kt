@@ -82,6 +82,9 @@ class ManualScreenshots {
         }
         screen(17, "training_progress", client) {
             click("progress-row")
+            // Progress hands its loaded trainings on: opened before they are there, it has none.
+            waitForTag("body-mass-value")
+            waitForTag("monthly-review")
             node("training-progress-row").performScrollTo().performClick()
             waitForTag("muscle-groups-chart")
         }
