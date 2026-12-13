@@ -52,7 +52,7 @@ Zvono u gornjoj traci otvara popis **Obavijesti**. U izborniku **Opcije obavijes
 Tab **Profil** (**Moj profil**):
 
 - **Uredi profil** – ime, prezime, mobitel, e-mail i profilna slika (**Dodaj profilnu sliku**, **Promijeni profilnu sliku**, **Ukloni profilnu sliku**; slika najviše 2 MB).
-- **Promjeni korisničko ime** i **Promjeni lozinku**.
+- **Promijeni korisničko ime** i **Promijeni lozinku**.
 - **Jezik** – **Jezik uređaja**, Hrvatski, English, Italiano, Deutsch.
 - **Izgled** – **Sustav**, **Svijetli**, **Tamni**.
 - **Odjava**.
@@ -152,14 +152,14 @@ Tab **Termini** prikazuje **Današnji termini**, **Treninzi u tijeku**, **Zahtje
 - **Novi termini klijenata:** kod termina koji čeka dodirni **Prihvati** ili **Odbij**.
 - **Zahtjevi** (otkazivanje, pridruživanje): ikona **Zahtjevi termina** → otvori zahtjev → **Prihvati izmjenu** ili **Odbij izmjenu**.
 - **Otkazivanje:** otvori termin → **Otkaži termin** → potvrdi.
-- **Raspored za sljedeći tjedan:** ikona **Generiraj raspored za slijedeći tjedan.** stvara ponavljajuće termine.
+- **Raspored za sljedeći tjedan:** ikona **Generiraj raspored za sljedeći tjedan.** stvara ponavljajuće termine.
 
 ### Klijenti
 
-Tab **Klijenti** (**Upravljaj klijentima**): pretraživanje, filtar po planu, oznaka **Nema sredstava**.
+Tab **Klijenti** (**Upravljaj klijentima**): pretraživanje, filtar po planu, oznaka **Nema preostalih termina**.
 
-- **Novi klijent:** ime, prezime, kontakt, **Sredstva**, **Plan** → **Spremi** (kvačica u gornjoj traci).
-- **Detalj klijenta:** osobni podaci (dodir na e-mail ili mobitel kopira ga), plan i sredstva (mogu se mijenjati), **Tjelesne mjere** (**Dodaj mjerenje**), **FMS** (**Novi FMS**), **Cilj i plan** (**Uredi cilj i plan**), **Mjesečni review** (**Novi mjesečni review**), **Treninzi** (**Novi trening**), **Aktivnosti s drugih uređaja**, **Trenažni napredak**, **Osobni rekordi** i **Poruke** klijentu.
+- **Novi klijent:** ime, prezime, kontakt, **Preostali termini**, **Plan** → **Spremi** (kvačica u gornjoj traci).
+- **Detalj klijenta:** osobni podaci (dodir na e-mail ili mobitel kopira ga), plan i preostali termini (mogu se mijenjati), **Tjelesne mjere** (**Dodaj mjerenje**), **FMS** (**Novi FMS**), **Cilj i plan** (**Uredi cilj i plan**), **Mjesečni review** (**Novi mjesečni review**), **Treninzi** (**Novi trening**), **Aktivnosti s drugih uređaja**, **Trenažni napredak**, **Osobni rekordi** i **Poruke** klijentu.
 
 ### Treninzi
 

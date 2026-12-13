@@ -26,6 +26,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import software.rdd.apexperformance.core.auth.AuthManager
 import software.rdd.apexperformance.core.network.DemoAPI
+import software.rdd.apexperformance.core.util.AppLanguage
 import java.io.File
 import java.util.Locale
 
@@ -102,7 +103,7 @@ class ManualScreenshots {
         screen(30, "coach_appointments", coach) { waitForTag("appointment-request-row") }
         screen(31, "appointment_requests", coach) { clickText(R.string.appointment_requests) }
         screen(32, "new_appointment", coach) { clickText(R.string.new_appointment) }
-        screen(33, "coach_trainings", coach) { click("tab-trainings"); waitForTag("training-row") }
+        screen(33, "coach_trainings", coach) { click("tab-trainings"); waitForText(R.string.training_templates) }
         screen(34, "new_training", coach) {
             click("tab-trainings")
             clickText(R.string.new_training)
@@ -144,8 +145,8 @@ class ManualScreenshots {
             AuthManager.logout()
             if (role != null) AuthManager.login(DemoAPI.token(role))
         }
-        try {
-            ActivityScenario.launch(MainActivity::class.java).use {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            try {
                 compose.waitUntil(TIMEOUT) {
                     compose.onAllNodes(hasTestTag("splash"), useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
                 }
@@ -154,17 +155,21 @@ class ManualScreenshots {
                 Thread.sleep(SETTLE_MILLIS * 2)
                 cleanStatusBar()
                 capture(number, name)
+            } catch (e: Throwable) {
+                // What was on screen, while the app is still open.
+                Log.e(TAG, "$name failed", e)
+                runCatching { capture(0, "failed_$name") }
+                runCatching {
+                    val roots = compose.onAllNodes(isRoot(), useUnmergedTree = true)
+                    for (index in roots.fetchSemanticsNodes().indices) roots[index].printToLog(TAG)
+                }
+                failed += name
             }
-        } catch (e: Throwable) {
-            Log.e(TAG, "$name failed", e)
-            runCatching { capture(0, "failed_$name") }
-            runCatching {
-                val roots = compose.onAllNodes(isRoot(), useUnmergedTree = true)
-                for (index in roots.fetchSemanticsNodes().indices) roots[index].printToLog(TAG)
-            }
-            failed += name
         }
     }
+
+    // In the app's language (the test's own context has the device's).
+    private fun text(@StringRes id: Int): String = AppLanguage.wrap(context).getString(id)
 
     private fun matching(matcher: SemanticsMatcher) =
         compose.onAllNodes(matcher, useUnmergedTree = true)
@@ -179,7 +184,7 @@ class ManualScreenshots {
 
     private fun waitForTag(tag: String) = waitFor(tag, hasTestTag(tag))
 
-    private fun waitForText(@StringRes id: Int) = context.getString(id).let { waitFor(it, textOrDescription(it)) }
+    private fun waitForText(@StringRes id: Int) = text(id).let { waitFor(it, textOrDescription(it)) }
 
     private fun textOrDescription(value: String) = hasText(value) or hasContentDescription(value)
 
@@ -198,7 +203,7 @@ class ManualScreenshots {
 
     // The first of the texts that is shown: a label, a button or an icon's description.
     private fun clickText(@StringRes vararg ids: Int) {
-        val values = ids.map { context.getString(it) }
+        val values = ids.map { text(it) }
         val matcher = values.map(::textOrDescription).reduce { a, b -> a or b }
         waitFor(values.joinToString(" / "), matcher)
         clickNode(matching(matcher)[0])
