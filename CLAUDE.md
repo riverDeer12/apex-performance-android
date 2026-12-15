@@ -5,6 +5,15 @@
    so the change is made on the latest code (no need for the user to ask). Then make the change
    starting from `production`.
 
+## Branches cleanup
+- Always delete branches that are already merged into `production` or no longer needed,
+  locally and on GitHub, without being asked (after merging a PR, delete its branch).
+- Never delete `production`.
+- A merged branch (`git branch -r --merged origin/production`) is safe to delete; an unmerged
+  one only when it is clearly obsolete. If unsure, or it may still be in use (e.g. the
+  `store-status` branch the store-status workflow writes to), ask first.
+- Report which branches were deleted.
+
 ## Release notes (`release-notes.txt`)
 - Written in Croatian, for the testers on Google Play: the Play Store shows it as What's New
   (at most 500 characters).
