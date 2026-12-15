@@ -6,7 +6,7 @@
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
 - **Verzija:** 1.49 (48)
-- **Zadnje ažurirano:** 2026-12-13
+- **Zadnje ažurirano:** 2026-12-15
 
 ## Zadnje isporučeno
 - 2026-12-13 Korisnički priručnik sa 25 slika zaslona (pokazni podaci) i workflow koji ih snima; ažurirani nazivi u priručniku
