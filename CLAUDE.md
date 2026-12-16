@@ -5,6 +5,11 @@
    so the change is made on the latest code (no need for the user to ask). Then make the change
    starting from `production`.
 
+2. Push every change as soon as it is done: commit it (with `STATUS.md`), push the branch, open a PR
+   into `production` and merge it once its checks pass, without asking. Don't leave a change only in the
+   local checkout and don't hold it back to batch with later work. A change that doesn't build or fails tests
+   isn't done: fix it first. Google Play releases still run only when asked.
+
 ## Release notes (`release-notes.txt`)
 - Written in Croatian, for the testers on Google Play: the Play Store shows it as What's New
   (at most 500 characters).
