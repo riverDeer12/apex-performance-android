@@ -714,6 +714,10 @@
     <string name="remove_client_info">%1$s\'s training and the sets entered will be removed.</string>
     <string name="training_session_no_sets">%1$s: no sets yet</string>
     <string name="training_session_last_set">%1$s: last set %2$s (%3$s)</string>
+    <string name="exercises_copied_from">Exercises copied from %1$s – change what is different</string>
+    <string name="training_missing_name">%1$s: write the training\'s name</string>
+    <string name="training_missing_exercise">%1$s: pick the exercise or remove the empty one</string>
+    <string name="training_invalid_values">%1$s: check the values entered</string>
     <string name="time_just_now">just now</string>
     <string name="time_minutes_ago">%1$d min ago</string>
     <string name="time_hours_ago">%1$d h ago</string>

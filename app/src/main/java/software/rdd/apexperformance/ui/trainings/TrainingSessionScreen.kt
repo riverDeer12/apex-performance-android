@@ -167,7 +167,8 @@ class TrainingSessionScreen private constructor(
             startedAt = { session.startedAt },
             isShared = { session.isShared },
             onStart = { session = session.starting(Instant.now()) },
-            sessionId = { if (session.isShared) sessionKey else null }
+            sessionId = { if (session.isShared) sessionKey else null },
+            onExercises = { list -> session = session.notingExercises(list, participant.id) }
         )
         return form
     }
@@ -201,6 +202,9 @@ class TrainingSessionScreen private constructor(
             onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
         }
 
+        // The shown client's new training gets the exercises the others have.
+        LaunchedEffect(session.activeId) { copyExercises(session.activeId) }
+
         ScrollScreen(
             topBar = {
                 Column(modifier = Modifier.background(ApexColors.groupedBackground)) {
@@ -213,7 +217,8 @@ class TrainingSessionScreen private constructor(
                             }
                         )
                     ) {
-                        SaveAction(enabled = canSave, isSaving = isSaving) { launch { saveAll(navigator) } }
+                        // Not greyed out: a tap on an unfinished training tells what is missing.
+                        SaveAction(enabled = !isSaving, isSaving = isSaving) { launch { saveAll(navigator) } }
                     }
                     Header(navigator)
                 }
@@ -599,12 +604,54 @@ class TrainingSessionScreen private constructor(
         form.onDispose()
     }
 
+    // MARK: - Copying exercises
+
+    // Clients training together mostly do the same exercises: the shown
+    // client's new training gets those entered for the others, with their
+    // sets, and the coach changes the reps or weights that differ.
+    private fun copyExercises(into: String) {
+        if (isSaving) return
+        // Every form's exercises as they are now (the owners noted earlier stay).
+        var current = session
+        for (participant in current.participants) {
+            val form = forms[participant.id] ?: continue
+            current = current.notingExercises(form.sessionExercises, participant.id)
+        }
+        val (updated, copy) = current.takingExercisesToCopy(
+            into = into,
+            isNew = existing[into] == null,
+            trainingNames = forms.mapValues { it.value.trainingName }
+        )
+        session = updated
+        if (copy != null) forms[into]?.applyCopy(copy)
+    }
+
     // MARK: - Save
+
+    // "Marko: write the training's name".
+    private fun problemMessage(problem: TrainingSession.TrainingProblem, name: String): String =
+        ApexApp.appContext.getString(
+            when (problem) {
+                TrainingSession.TrainingProblem.MISSING_NAME -> R.string.training_missing_name
+                TrainingSession.TrainingProblem.EXERCISE_NOT_PICKED -> R.string.training_missing_exercise
+                TrainingSession.TrainingProblem.INVALID_VALUES -> R.string.training_invalid_values
+            },
+            name
+        )
 
     // Saves every training (again, also those saved by an earlier try, so
     // later changes aren't lost). All saved: the form closes; otherwise the
     // first one not saved is shown with its error.
     private suspend fun saveAll(navigator: Navigator) {
+        if (isSaving) return
+        val incomplete = session.firstIncomplete(session.participants.associate { it.id to forms[it.id]?.problem })
+        if (incomplete != null) {
+            // The training that can't be saved yet is shown, with what it needs.
+            val (participant, problem) = incomplete
+            session = session.selecting(participant.id)
+            ToastManager.show(problemMessage(problem, participant.shortName), ToastType.ERROR)
+            return
+        }
         if (!canSave) return
         isSaving = true
         val starting = forms.values.any { it.startsWithSession }

@@ -713,6 +713,10 @@
     <string name="remove_client_info">Das Training von %1$s und die eingetragenen Sätze werden entfernt.</string>
     <string name="training_session_no_sets">%1$s: noch keine Sätze</string>
     <string name="training_session_last_set">%1$s: letzter Satz %2$s (%3$s)</string>
+    <string name="exercises_copied_from">Übungen von %1$s übernommen – ändere, was anders ist</string>
+    <string name="training_missing_name">%1$s: Gib den Namen des Trainings ein</string>
+    <string name="training_missing_exercise">%1$s: Wähle die Übung oder entferne die leere</string>
+    <string name="training_invalid_values">%1$s: Prüfe die eingegebenen Werte</string>
     <string name="time_just_now">gerade eben</string>
     <string name="time_minutes_ago">vor %1$d Min.</string>
     <string name="time_hours_ago">vor %1$d Std.</string>

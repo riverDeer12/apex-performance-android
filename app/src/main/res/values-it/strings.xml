@@ -717,6 +717,10 @@
     <string name="remove_client_info">L\'allenamento di %1$s e le serie inserite verranno rimossi.</string>
     <string name="training_session_no_sets">%1$s: ancora nessuna serie</string>
     <string name="training_session_last_set">%1$s: ultima serie %2$s (%3$s)</string>
+    <string name="exercises_copied_from">Esercizi copiati da %1$s – modifica ciò che è diverso</string>
+    <string name="training_missing_name">%1$s: scrivi il nome dell\'allenamento</string>
+    <string name="training_missing_exercise">%1$s: scegli l\'esercizio o rimuovi quello vuoto</string>
+    <string name="training_invalid_values">%1$s: controlla i valori inseriti</string>
     <string name="time_just_now">proprio ora</string>
     <string name="time_minutes_ago">%1$d min fa</string>
     <string name="time_hours_ago">%1$d h fa</string>
