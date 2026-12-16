@@ -65,6 +65,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -129,6 +130,8 @@ import software.rdd.apexperformance.ui.components.apexCard
 import software.rdd.apexperformance.ui.theme.ApexColors
 import software.rdd.apexperformance.ui.theme.ApexText
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import software.rdd.apexperformance.ApexApp
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
@@ -198,7 +201,9 @@ class TrainingFormScreen private constructor(
         // A name was written: the session's time starts.
         val onStart: () -> Unit,
         // The id linking the session's trainings, null while it has one client.
-        val sessionId: () -> String? = { null }
+        val sessionId: () -> String? = { null },
+        // The exercises changed, for copying them into the other clients' trainings.
+        val onExercises: (List<TrainingSession.SessionExercise>) -> Unit = {}
     )
 
     // The set entered last, shown in the other clients' trainings of a session.
@@ -258,6 +263,44 @@ class TrainingFormScreen private constructor(
     internal val trainingName: String get() = name.trim()
 
     internal val canBeSaved: Boolean get() = isValid
+
+    // What keeps the training from being saved, null when it can be.
+    internal val problem: TrainingSession.TrainingProblem?
+        get() = when {
+            name.isBlank() -> TrainingSession.TrainingProblem.MISSING_NAME
+            exercises.any { it.workoutId == null } -> TrainingSession.TrainingProblem.EXERCISE_NOT_PICKED
+            exercises.all { it.isValid } -> null
+            else -> TrainingSession.TrainingProblem.INVALID_VALUES
+        }
+
+    // Exercises with a workout picked, copied into the other clients' trainings.
+    internal val sessionExercises: List<TrainingSession.SessionExercise>
+        get() = exercises.mapNotNull { it.sessionExercise }
+
+    // Adds the exercises entered for another client, with their sets, after
+    // this training's own (and its name, when this one has none yet); the
+    // coach then changes what is different.
+    internal fun applyCopy(copy: TrainingSession.ExerciseCopy) {
+        val copiedName = copy.trainingName
+        if (name.isBlank() && copiedName != null) {
+            name = copiedName
+            startTimerIfNeeded()
+        }
+        val have = exercises.mapNotNull { it.workoutId }.toSet()
+        val new = copy.exercises.filter { it.workoutId !in have }
+        if (new.isEmpty()) return
+        val drafts = new.map { ExerciseDraft.copying(it) }.toMutableList()
+        // A new empty exercise at the end (no workout picked yet) stays last,
+        // unless it is in a superset with the one before it.
+        var position = exercises.size
+        val last = exercises.lastOrNull()
+        if (last != null && last.workoutId == null && !last.isSupersetWithPrevious && last.sets.all { it.request == null }) {
+            position -= 1
+        }
+        if (position == 0) drafts[0] = drafts[0].copy(isSupersetWithPrevious = false)
+        exercises = exercises.toMutableList().apply { addAll(position, drafts) }
+        ToastManager.show(ApexApp.appContext.getString(R.string.exercises_copied_from, copy.fromName), ToastType.INFO)
+    }
 
     // Sets with something entered (reps, weight, time or distance).
     internal val enteredSets: Int get() = exercises.sumOf { exercise -> exercise.sets.count { it.request != null } }
@@ -341,6 +384,11 @@ class TrainingFormScreen private constructor(
         // A copied training comes with its name.
         LaunchedEffect(Unit) { startTimerIfNeeded() }
         LaunchedEffect(Unit) { loadTemplates() }
+        // The session hears the exercises, to copy them into the other clients' trainings.
+        LaunchedEffect(Unit) {
+            val session = session ?: return@LaunchedEffect
+            snapshotFlow { sessionExercises }.distinctUntilChanged().collect { session.onExercises(it) }
+        }
 
         if (session != null && showDatePicker) TrainingDatePicker()
 
@@ -1570,8 +1618,33 @@ internal data class ExerciseDraft(
             )
         }
 
+    // The exercise for the session, once its workout is picked.
+    val sessionExercise: TrainingSession.SessionExercise?
+        get() {
+            val workoutId = workoutId ?: return null
+            return TrainingSession.SessionExercise(
+                workoutId = workoutId,
+                isSupersetWithPrevious = isSupersetWithPrevious,
+                paceType = paceType,
+                sets = sets.map {
+                    TrainingSession.SessionExercise.ExerciseSet(it.reps, it.weight, it.isDropSet, it.durationSeconds, it.distance)
+                }
+            )
+        }
+
     companion object {
         const val MAX_SETS = 50
+
+        // An exercise entered for another client of the session, with its
+        // sets; its note is that client's, so it isn't copied.
+        fun copying(exercise: TrainingSession.SessionExercise) = ExerciseDraft(
+            workoutId = exercise.workoutId,
+            isSupersetWithPrevious = exercise.isSupersetWithPrevious,
+            paceType = exercise.paceType,
+            sets = exercise.sets.map {
+                SetDraft(reps = it.reps, weight = it.weight, isDropSet = it.isDropSet, durationSeconds = it.durationSeconds, distance = it.distance)
+            }.ifEmpty { listOf(SetDraft()) }
+        )
 
         fun from(exercise: Training.Exercise) = ExerciseDraft(
             workoutId = exercise.workoutId,

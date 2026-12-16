@@ -157,4 +157,148 @@ class TrainingSessionTest {
         // An unknown active id falls back to the first client.
         assertEquals("p-ana", TrainingSession(listOf(ana, marko), activeId = "x").active.id)
     }
+
+    // MARK: - Copying exercises
+
+    private val squat = "w-squat"
+    private val bench = "w-bench"
+    private val row = "w-row"
+
+    private fun exercise(workoutId: String, weight: String = "60", superset: Boolean = false) =
+        TrainingSession.SessionExercise(
+            workoutId = workoutId,
+            isSupersetWithPrevious = superset,
+            sets = listOf(
+                TrainingSession.SessionExercise.ExerciseSet(reps = "10", weight = weight),
+                TrainingSession.SessionExercise.ExerciseSet(reps = "8", weight = weight)
+            )
+        )
+
+    private fun TrainingSession.copyInto(
+        participant: TrainingSession.Participant,
+        isNew: Boolean = true,
+        names: Map<String, String> = emptyMap()
+    ) = takingExercisesToCopy(participant.id, isNew, names)
+
+    @Test
+    fun otherClientGetsTheExercisesWithTheirSets() {
+        val session = session(ana, marko).notingExercises(listOf(exercise(squat), exercise(bench, weight = "40")), ana.id)
+        val copy = session.copyInto(marko).second!!
+        assertEquals("Ana", copy.fromName)
+        assertEquals(listOf(squat, bench), copy.exercises.map { it.workoutId })
+        assertEquals(listOf("40", "40"), copy.exercises[1].sets.map { it.weight })
+        assertEquals(listOf("10", "8"), copy.exercises[0].sets.map { it.reps })
+    }
+
+    @Test
+    fun exercisesAreCopiedOnce() {
+        var session = session(ana, marko).notingExercises(listOf(exercise(squat)), ana.id)
+        val (afterFirst, first) = session.copyInto(marko)
+        assertNotNull(first)
+        // The coach removed it for Marko: it doesn't come back.
+        session = afterFirst.notingExercises(emptyList(), marko.id)
+        val (afterSecond, second) = session.copyInto(marko)
+        assertNull(second)
+        // A new one of Ana's comes, alone.
+        session = afterSecond.notingExercises(listOf(exercise(squat), exercise(bench)), ana.id)
+        assertEquals(listOf(bench), session.copyInto(marko).second?.exercises?.map { it.workoutId })
+    }
+
+    @Test
+    fun anExerciseTheClientHasIsNotCopied() {
+        val session = session(ana, marko)
+            .notingExercises(listOf(exercise(squat)), ana.id)
+            .notingExercises(listOf(exercise(squat, weight = "50")), marko.id)
+        assertNull(session.copyInto(marko).second)
+    }
+
+    @Test
+    fun copiesComeFromTheClientTheExerciseWasEnteredForFirst() {
+        val session = session(ana, marko, ivan)
+            .notingExercises(listOf(exercise(squat, weight = "50")), marko.id)
+            .notingExercises(listOf(exercise(squat, weight = "70"), exercise(bench)), ana.id)
+        val copy = session.copyInto(ivan).second!!
+        assertEquals(listOf(bench, squat), copy.exercises.map { it.workoutId })
+        assertEquals("50", copy.exercises.first { it.workoutId == squat }.sets.first().weight)
+        assertEquals("Ana, Marko", copy.fromName)
+    }
+
+    @Test
+    fun exercisesGoBothWays() {
+        val session = session(ana, marko).notingExercises(listOf(exercise(squat)), ana.id)
+            .copyInto(marko).first
+            .notingExercises(listOf(exercise(squat), exercise(bench)), marko.id)
+        assertEquals(listOf(bench), session.copyInto(ana).second?.exercises?.map { it.workoutId })
+    }
+
+    @Test
+    fun supersetIsKeptOnlyAfterTheSameExercise() {
+        val session = session(ana, marko)
+            .notingExercises(listOf(exercise(squat), exercise(bench, superset = true), exercise(row, superset = true)), ana.id)
+            // Marko does the squat already: the superset goes on after it.
+            .notingExercises(listOf(exercise(squat)), marko.id)
+        assertEquals(listOf(true, true), session.copyInto(marko).second!!.exercises.map { it.isSupersetWithPrevious })
+
+        val other = this.session(ana, ivan)
+            .notingExercises(listOf(exercise(squat), exercise(bench, superset = true)), ana.id)
+            .notingExercises(listOf(exercise(row)), ivan.id)
+        // Ivan's last exercise is the row: the squat starts a new one, the bench follows it.
+        assertEquals(listOf(false, true), other.copyInto(ivan).second!!.exercises.map { it.isSupersetWithPrevious })
+    }
+
+    @Test
+    fun onlyNewTrainingsOfASessionGetCopies() {
+        val alone = session(ana).notingExercises(listOf(exercise(squat)), ana.id)
+        assertNull(alone.copyInto(ana).second)
+
+        val edited = session(ana, marko).notingExercises(listOf(exercise(squat)), ana.id)
+        // Marko's saved training opened to edit gets nothing.
+        assertNull(edited.copyInto(marko, isNew = false).second)
+        // A client added to the saved session gets them.
+        val added = edited.adding(ivan)!!
+        assertEquals(listOf(squat), added.copyInto(ivan).second?.exercises?.map { it.workoutId })
+    }
+
+    @Test
+    fun removedClientsExercisesAreNotCopied() {
+        val session = session(ana, marko, ivan)
+            .notingExercises(listOf(exercise(squat)), marko.id)
+            .removing(marko.id)!!
+        assertNull(session.copyInto(ivan).second)
+    }
+
+    @Test
+    fun trainingWithoutANameGetsTheOthersName() {
+        var session = session(ana, marko).notingExercises(listOf(exercise(squat)), ana.id)
+        val (after, copy) = session.copyInto(marko, names = mapOf(ana.id to "Noge", marko.id to ""))
+        assertEquals("Noge", copy!!.trainingName)
+
+        // Its own name is kept.
+        session = after.notingExercises(listOf(exercise(squat), exercise(bench)), ana.id)
+        assertNull(session.copyInto(marko, names = mapOf(ana.id to "Noge", marko.id to "Leđa")).second?.trainingName)
+
+        // Only the name, when there are no exercises to copy.
+        val nameOnly = this.session(ana, ivan).copyInto(ivan, names = mapOf(ana.id to " Noge ")).second!!
+        assertTrue(nameOnly.exercises.isEmpty())
+        assertEquals("Noge", nameOnly.trainingName)
+    }
+
+    // MARK: - What keeps Save from saving
+
+    @Test
+    fun saveShowsTheFirstIncompleteTraining() {
+        var session = session(ana, marko, ivan)
+        val problems = mapOf(
+            ana.id to null,
+            marko.id to TrainingSession.TrainingProblem.EXERCISE_NOT_PICKED,
+            ivan.id to TrainingSession.TrainingProblem.MISSING_NAME
+        )
+        // Ivan is shown (added last): his training is told first.
+        assertEquals(ivan.id to TrainingSession.TrainingProblem.MISSING_NAME, session.firstIncomplete(problems)?.let { it.first.id to it.second })
+
+        session = session.selecting(ana.id)
+        assertEquals(marko.id to TrainingSession.TrainingProblem.EXERCISE_NOT_PICKED, session.firstIncomplete(problems)?.let { it.first.id to it.second })
+
+        assertNull(session.firstIncomplete(mapOf(ana.id to null, marko.id to null, ivan.id to null)))
+    }
 }

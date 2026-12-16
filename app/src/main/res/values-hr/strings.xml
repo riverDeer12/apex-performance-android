@@ -717,6 +717,10 @@
     <string name="remove_client_info">Trening klijenta %1$s i unesene serije bit će uklonjeni.</string>
     <string name="training_session_no_sets">%1$s: još bez serija</string>
     <string name="training_session_last_set">%1$s: zadnja serija %2$s (%3$s)</string>
+    <string name="exercises_copied_from">Vježbe kopirane od: %1$s – promijeni što je drugačije</string>
+    <string name="training_missing_name">%1$s: upiši naziv treninga</string>
+    <string name="training_missing_exercise">%1$s: odaberi vježbu ili ukloni praznu</string>
+    <string name="training_invalid_values">%1$s: provjeri unesene vrijednosti</string>
     <string name="time_just_now">upravo</string>
     <string name="time_minutes_ago">prije %1$d min</string>
     <string name="time_hours_ago">prije %1$d h</string>

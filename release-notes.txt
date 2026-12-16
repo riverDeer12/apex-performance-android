@@ -1,4 +1,4 @@
 Novosti:
-- Sigurnije otvaranje razgovora iz obavijesti o novoj poruci.
-- Pouzdanije odobravanje, odbijanje i otkazivanje termina te pridruživanje terminu.
+- Zajednički termin: kad otvoriš karticu drugog klijenta, dobije vježbe sa serijama i naziv treninga koje si već unio ostalima, pa mijenjaš samo ono što je drugačije.
+- Spremi u zajedničkom terminu pokaže kojem klijentu nešto nedostaje i što (npr. naziv treninga).
 - Manja poboljšanja i ispravci.

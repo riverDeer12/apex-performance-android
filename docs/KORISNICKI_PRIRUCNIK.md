@@ -228,7 +228,7 @@ Tab **Treninzi** prikazuje treninge svih klijenata s filtrima **Svi**, **Planira
 
 Bez interneta trening se sprema na telefonu (**Nema veze – spremit ću čim se veza vrati**) i šalje sam kad se veza vrati.
 
-**Zajednički termin:** u treningu dodirni **Dodaj klijenta** pa svaki klijent ima svoj trening u istom vremenu.
+**Zajednički termin:** u treningu dodirni **Dodaj klijenta** pa svaki klijent ima svoj trening u istom vremenu. Kad otvoriš karticu drugog klijenta, njegov novi trening dobije vježbe koje si već unio ostalima, sa serijama, ponavljanjima i kilažama, od klijenta kojem je vježba prvo unesena (**Vježbe kopirane od: …**). Ako još nema naziv treninga, dobije i naziv. Promijeni samo ono što je drugačije. Vježba koju je klijent već imao ne kopira se ponovno, a ona koju si mu obrisao ne vraća se. U već spremljene treninge ništa se ne kopira. Ako nekom treningu nešto nedostaje, **Spremi** otvori karticu tog klijenta i napiše što treba (npr. **Marko: upiši naziv treninga**).
 
 **Vrijeme treninga i puls:** u detalju treninga **Započni trening** / **Završi trening**. Nakon kraja klijentov telefon dodaje puls. Sat nakon početka stiže podsjetnik s gumbom **Završi trening**.
 

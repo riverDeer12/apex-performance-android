@@ -180,7 +180,7 @@ Lokalno se čuvaju samo: šifrirani JWT, postavke (jezik, izgled), red offline s
 
 - Klijent rezervira termin od sutra, osoblje od danas; klijent može zatražiti pridruživanje zauzetom terminu.
 - Offline spremanje treninga (`OfflineTrainingQueue`, `OfflineTrainingSync`): bez veze se spremanje čuva u datoteci i šalje kad se veza vrati; nakon što trening nastane na serveru ažurira se, nikad se ne stvara ponovno. Greške se dijele na `OFFLINE`, `REJECTED` (4xx, čeka odluku trenera) i `RETRY_LATER`.
-- Zajednički termin (`TrainingSession`): više klijenata trenira u isto vrijeme, svaki ima svoj trening; spremaju se zajedno.
+- Zajednički termin (`TrainingSession`): više klijenata trenira u isto vrijeme, svaki ima svoj trening; spremaju se zajedno. Kartica drugog klijenta dobije kopije vježbi (i naziv) unesenih ostalima (`TrainingSession.takingExercisesToCopy`), a Spremi pokaže prvi nedovršeni trening i što mu nedostaje (`firstIncomplete`).
 - Rekordi i ponavljanje zadnjeg treninga računaju se u `TrainingHistory`; napredak (volumen, ponavljanja, mišićne skupine) u `TrainingProgress`.
 
 ## 5. Obavijesti, pozadinski poslovi i integracije

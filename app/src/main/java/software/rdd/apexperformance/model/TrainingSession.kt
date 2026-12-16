@@ -13,8 +13,51 @@ data class TrainingSession(
     val participants: List<Participant>,
     val activeId: String = participants.first().id,
     // The shared start: when the first training's name was written.
-    val startedAt: Instant? = null
+    val startedAt: Instant? = null,
+    // Exercises with a workout picked of every client's training (form id →
+    // exercises in the training's order), copied into the others' trainings.
+    val exercises: Map<String, List<SessionExercise>> = emptyMap(),
+    // The client each workout was entered for first (workout id → form id).
+    private val exerciseOwners: Map<String, String> = emptyMap(),
+    // Workouts already copied into a client's training, not copied again
+    // (also when the coach removed them there).
+    private val copied: Map<String, Set<String>> = emptyMap()
 ) {
+
+    // An exercise of a client's training as it is in the form, so it can be
+    // copied into the other clients' trainings.
+    data class SessionExercise(
+        val workoutId: String,
+        val isSupersetWithPrevious: Boolean = false,
+        val paceType: String? = null,
+        val sets: List<ExerciseSet> = emptyList()
+    ) {
+        data class ExerciseSet(
+            val reps: String = "",
+            val weight: String = "",
+            val isDropSet: Boolean = false,
+            val durationSeconds: Int? = null,
+            val distance: String = ""
+        )
+    }
+
+    // Exercises copied into a client's training.
+    data class ExerciseCopy(
+        // The clients they were entered for first: "Copied from Ana".
+        val fromName: String,
+        val exercises: List<SessionExercise>,
+        // The others' training name, for a training without one yet.
+        val trainingName: String? = null
+    )
+
+    // Why a client's training can't be saved yet, told when Save is tapped.
+    enum class TrainingProblem {
+        MISSING_NAME,
+        // An exercise without a workout picked.
+        EXERCISE_NOT_PICKED,
+        // A value out of its limits (reps, weight, distance, note, sets).
+        INVALID_VALUES
+    }
 
     // One client of the session.
     data class Participant(
@@ -93,11 +136,95 @@ data class TrainingSession(
         if (!canRemove(id) || index < 0) return null
         val left = participants.filter { it.id != id }
         val active = if (activeId == id) left[minOf(index, left.lastIndex)].id else activeId
-        return copy(participants = left, activeId = active)
+        return copy(participants = left, activeId = active, exercises = exercises - id, copied = copied - id)
     }
 
     fun selecting(id: String): TrainingSession =
         if (participant(id) == null) this else copy(activeId = id)
+
+    // MARK: - Copying exercises
+
+    // A client's form told its exercises: the workouts new in the session
+    // are remembered as entered for this client.
+    fun notingExercises(list: List<SessionExercise>, of: String): TrainingSession {
+        if (participant(of) == null) return this
+        val owners = exerciseOwners.toMutableMap()
+        for (exercise in list) {
+            val owner = owners[exercise.workoutId]
+            if (owner != null && participant(owner) != null) continue
+            owners[exercise.workoutId] = of
+        }
+        return copy(exercises = exercises + (of to list), exerciseOwners = owners)
+    }
+
+    // Clients training together mostly do the same exercises: the exercises
+    // entered for the other clients that this client's new training doesn't
+    // have yet, each from the client it was entered for first, with its sets
+    // (the coach changes the reps or weights that differ). Each workout is
+    // copied once, so one the coach removed doesn't come back. A saved
+    // training opened to edit (isNew false) gets nothing. A training without
+    // a name gets the others' name too (trainingNames: form id → name).
+    // The copy is null when there is nothing to copy.
+    fun takingExercisesToCopy(
+        into: String,
+        isNew: Boolean,
+        trainingNames: Map<String, String>
+    ): Pair<TrainingSession, ExerciseCopy?> {
+        if (!isShared || !isNew || participant(into) == null) return this to null
+        val own = exercises[into].orEmpty()
+        val done = copied[into].orEmpty().toMutableSet()
+        val have = own.map { it.workoutId }.toMutableSet()
+        done.addAll(have)
+        val result = mutableListOf<SessionExercise>()
+        val sources = mutableListOf<Participant>()
+        // The last workout of the training as it will be, for supersets.
+        var lastWorkout = own.lastOrNull()?.workoutId
+
+        for (source in participants.filter { it.id != into }) {
+            val list = exercises[source.id].orEmpty()
+            list.forEachIndexed { index, exercise ->
+                val workoutId = exercise.workoutId
+                if (workoutId in done || workoutId in have || owner(workoutId)?.id != source.id) return@forEachIndexed
+                // Still in a superset only when it follows the same exercise here too.
+                val previous = if (index > 0) list[index - 1].workoutId else null
+                result += exercise.copy(
+                    isSupersetWithPrevious = exercise.isSupersetWithPrevious && previous != null && previous == lastWorkout
+                )
+                have += workoutId
+                done += workoutId
+                lastWorkout = workoutId
+                if (sources.none { it.id == source.id }) sources += source
+            }
+        }
+        val updated = copy(copied = copied + (into to done))
+
+        // Trainings done together are usually called the same.
+        var trainingName: String? = null
+        if (trainingNames[into].orEmpty().isBlank()) {
+            trainingName = (sources + participants.filter { it.id != into })
+                .firstNotNullOfOrNull { trainingNames[it.id]?.trim()?.takeIf { name -> name.isNotEmpty() } }
+        }
+        if (result.isEmpty() && trainingName == null) return updated to null
+        return updated to ExerciseCopy(sources.joinToString(", ") { it.shortName }, result, trainingName)
+    }
+
+    // The client the workout was entered for first, or the first one who has it.
+    private fun owner(workoutId: String): Participant? {
+        val owner = exerciseOwners[workoutId]?.let { participant(it) }
+        if (owner != null && exercises[owner.id].orEmpty().any { it.workoutId == workoutId }) return owner
+        return participants.firstOrNull { participant -> exercises[participant.id].orEmpty().any { it.workoutId == workoutId } }
+    }
+
+    // The first training that can't be saved yet, the shown one first, and
+    // why (problems: form id → problem, none when it can be saved): Save
+    // shows it and tells what is missing.
+    fun firstIncomplete(problems: Map<String, TrainingProblem?>): Pair<Participant, TrainingProblem>? {
+        for (participant in listOf(active) + others) {
+            val problem = problems[participant.id] ?: continue
+            return participant to problem
+        }
+        return null
+    }
 
     // MARK: - Shared time
 
