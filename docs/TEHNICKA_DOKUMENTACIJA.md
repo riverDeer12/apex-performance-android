@@ -215,6 +215,7 @@ Lokalno se čuvaju samo: šifrirani JWT, postavke (jezik, izgled), red offline s
 | Ažuriranje aplikacije | `AppUpdateChecker` | Google Play In-App Updates, jednom po pokretanju (samo za instalacije s Google Playa). |
 | Crashlytics | `build.gradle.kts`, manifest | Izvještaji o rušenju samo iz release buildova. |
 | Pravila suradnje | `CooperationRulesGate` | Klijent na individualnim treninzima mora prihvatiti aktualnu verziju pravila (`rules`, `rules/accept`) prije korištenja aplikacije. |
+| Potrošen paket | `ClientLockGate` (`ui/home/ClientLock.kt`) | `isLocked` iz `clients/current-client` (pravilo je u API-ju): klijent ima samo tabove Početna (`ClientLockedScreen`, poruka i gumb na profil) i Profil, bez chata i zvonca. Provjera pri ulasku i u `onResume`; bez polja (stariji API) aplikacija ostaje otvorena. |
 
 ## 6. Konfiguracija
 

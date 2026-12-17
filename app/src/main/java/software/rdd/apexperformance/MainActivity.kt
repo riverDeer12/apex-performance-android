@@ -17,6 +17,7 @@ import software.rdd.apexperformance.core.network.PushTokenService
 import software.rdd.apexperformance.core.util.AppLanguage
 import software.rdd.apexperformance.core.util.AppUpdateChecker
 import software.rdd.apexperformance.core.util.NotificationRouter
+import software.rdd.apexperformance.ui.home.ClientLockGate
 import software.rdd.apexperformance.ui.home.CooperationRulesGate
 import software.rdd.apexperformance.ui.home.NotificationInbox
 import software.rdd.apexperformance.ui.AppRoot
@@ -72,6 +73,8 @@ class MainActivity : ComponentActivity() {
         NotificationInbox.refreshCountLater()
         // A new version of the cooperation rules can come any time.
         CooperationRulesGate.checkLater()
+        // The credits can be topped up or used up any time.
+        ClientLockGate.checkLater()
         // Newer version on Google Play.
         AppUpdateChecker.check(this, updateLauncher)
         // Training saves made without a connection.

@@ -496,6 +496,9 @@
     <string name="rules_message">To use the app, read and accept the Cooperation rules for individual trainings.</string>
     <string name="rules_new_version">The rules have changed, please read the new version.</string>
     <string name="rules_open_document">Open the rules (PDF)</string>
+    <string name="client_lock_title">Your package is used up</string>
+    <string name="client_lock_message">You have used all the trainings in your package. The rest of the app will be available again once your credits are topped up. Until then you can view and edit your profile.</string>
+    <string name="client_lock_open_profile">My profile</string>
     <string name="rules_title">Cooperation rules</string>
     <string name="save">Save</string>
     <string name="save_as_template">Save as template</string>
