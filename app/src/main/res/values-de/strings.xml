@@ -495,6 +495,9 @@
     <string name="rules_message">Um die App zu nutzen, lies und akzeptiere die Regeln der Zusammenarbeit für Einzeltrainings.</string>
     <string name="rules_new_version">Die Regeln haben sich geändert, bitte lies die neue Version.</string>
     <string name="rules_open_document">Regeln öffnen (PDF)</string>
+    <string name="client_lock_title">Dein Paket ist aufgebraucht</string>
+    <string name="client_lock_message">Du hast alle Trainings aus deinem Paket genutzt. Der Rest der App ist wieder verfügbar, sobald deine Credits aufgeladen sind. Bis dahin kannst du dein Profil ansehen und bearbeiten.</string>
+    <string name="client_lock_open_profile">Mein Profil</string>
     <string name="rules_title">Regeln der Zusammenarbeit</string>
     <string name="save">Speichern</string>
     <string name="save_as_template">Als Vorlage speichern</string>

@@ -71,6 +71,8 @@ import software.rdd.apexperformance.ui.chat.ChatTopBarButton
 import software.rdd.apexperformance.ui.components.LocalChatButton
 import software.rdd.apexperformance.ui.components.LocalNotificationBell
 import software.rdd.apexperformance.ui.home.NotificationBell
+import software.rdd.apexperformance.ui.home.ClientLockGate
+import software.rdd.apexperformance.ui.home.ClientLockedScreen
 import software.rdd.apexperformance.ui.home.CooperationRulesGate
 import software.rdd.apexperformance.ui.home.CooperationRulesPopup
 import software.rdd.apexperformance.ui.home.NotificationInbox
@@ -170,15 +172,25 @@ class HomeViewModel : ViewModel() {
 }
 
 class HomeState {
-    val tabs: List<AppTab> = availableTabs()
-    var selectedTab by mutableStateOf(tabs.first())
+    private val allTabs: List<AppTab> = availableTabs()
+
+    // A client whose package is used up (ClientLockGate) has only home,
+    // which says so, and the profile.
+    private val isLocked: Boolean
+        get() = ClientLockGate.isLocked && AuthManager.hasRole(Roles.CLIENT)
+
+    val tabs: List<AppTab>
+        get() = if (isLocked) listOf(AppTab.HOME, AppTab.PROFILE) else allTabs
+    var selectedTab by mutableStateOf(allTabs.first())
 
     // Chat is between coaches and their clients. It opens over the tabs
-    // from a button in the top bar, with its own stack.
-    val canChat: Boolean = AuthManager.hasRole(Roles.CLIENT) || AuthManager.hasRole(Roles.COACH)
+    // from a button in the top bar, with its own stack. A locked client has none.
+    val canChat: Boolean
+        get() = (AuthManager.hasRole(Roles.CLIENT) && !isLocked) || AuthManager.hasRole(Roles.COACH)
 
     // The bell is in the top bars of clients and of staff with appointments.
-    val showsNotificationBell: Boolean = AuthManager.hasRole(Roles.CLIENT) || AppTab.APPOINTMENTS in tabs
+    val showsNotificationBell: Boolean
+        get() = (AuthManager.hasRole(Roles.CLIENT) && !isLocked) || AppTab.APPOINTMENTS in tabs
     var showsChat by mutableStateOf(false)
     private var chatNavigatorOrNull: Navigator? = null
     val chatNavigator: Navigator
@@ -203,6 +215,18 @@ class HomeState {
             if (navigator.stack.none { it.hasUnsavedChanges }) navigator.popToRoot()
         }
         selectedTab = tab
+    }
+
+    // Home is the locked screen or the client's home: its stack starts again,
+    // chat closes and home opens.
+    fun onLockChanged() {
+        navigators.remove(AppTab.HOME)?.disposeAll()
+        if (isLocked) {
+            closeChat()
+            selectedTab = AppTab.HOME
+        } else if (selectedTab !in tabs) {
+            selectedTab = tabs.first()
+        }
     }
 
     fun openPendingTab() {
@@ -260,7 +284,8 @@ class HomeState {
     }
 
     private fun rootScreen(tab: AppTab): Screen = when (tab) {
-        AppTab.HOME -> ClientHomeScreen(openTab = ::select)
+        AppTab.HOME -> if (isLocked) ClientLockedScreen(openProfile = { select(AppTab.PROFILE) })
+            else ClientHomeScreen(openTab = ::select)
         AppTab.APPOINTMENTS -> AppointmentsScreen()
         AppTab.APPOINTMENT_REQUESTS -> AppointmentRequestsScreen()
         AppTab.WORKOUTS -> WorkoutsScreen()
@@ -311,6 +336,16 @@ private fun HomeView() {
         state.openPendingTab()
     }
 
+    // Package used up or credits topped up.
+    var lockSeen by androidx.compose.runtime.remember(state) { mutableStateOf(false) }
+    LaunchedEffect(state, ClientLockGate.isLocked) {
+        if (lockSeen || ClientLockGate.isLocked) {
+            state.onLockChanged()
+            if (ClientLockGate.isLocked) ChatStore.stop() else if (state.canChat) ChatStore.start()
+        }
+        lockSeen = true
+    }
+
     // Chat is between coaches and their clients; the hub keeps the
     // unread badge fresh while logged in.
     androidx.compose.runtime.DisposableEffect(state) {
@@ -319,12 +354,15 @@ private fun HomeView() {
             ChatStore.stop()
             NotificationInbox.reset()
             CooperationRulesGate.reset()
+            ClientLockGate.reset()
         }
     }
 
     // Clients on private coaching accept the cooperation rules first.
     LaunchedEffect(state) {
         CooperationRulesGate.checkLater()
+        // Package used up: only home (saying so) and the profile.
+        ClientLockGate.checkLater()
         // Training saves made offline, e.g. before the session expired.
         OfflineTrainingQueue.syncLater()
     }

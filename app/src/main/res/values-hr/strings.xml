@@ -495,6 +495,9 @@
     <string name="rules_message">Za korištenje aplikacije potrebno je pročitati i prihvatiti Pravila suradnje za individualne treninge.</string>
     <string name="rules_new_version">Pravila su u međuvremenu promijenjena, pročitaj novu verziju.</string>
     <string name="rules_open_document">Otvori pravila (PDF)</string>
+    <string name="client_lock_title">Tvoj paket je potrošen</string>
+    <string name="client_lock_message">Svi treninzi iz tvog paketa su iskorišteni. Ostatak aplikacije bit će ponovno dostupan nakon nadoplate kredita. Do tada možeš pregledati i urediti svoj profil.</string>
+    <string name="client_lock_open_profile">Moj profil</string>
     <string name="rules_title">Pravila suradnje</string>
     <string name="save">Spremi</string>
     <string name="save_as_template">Spremi kao predložak</string>

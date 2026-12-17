@@ -495,6 +495,9 @@
     <string name="rules_message">Per usare l\'app, leggi e accetta le Regole di collaborazione per gli allenamenti individuali.</string>
     <string name="rules_new_version">Le regole sono cambiate, leggi la nuova versione.</string>
     <string name="rules_open_document">Apri le regole (PDF)</string>
+    <string name="client_lock_title">Il tuo pacchetto è esaurito</string>
+    <string name="client_lock_message">Hai usato tutti gli allenamenti del tuo pacchetto. Il resto dell’app sarà di nuovo disponibile dopo la ricarica dei crediti. Fino ad allora puoi vedere e modificare il tuo profilo.</string>
+    <string name="client_lock_open_profile">Il mio profilo</string>
     <string name="rules_title">Regole di collaborazione</string>
     <string name="save">Salva</string>
     <string name="save_as_template">Salva come modello</string>
