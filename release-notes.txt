@@ -1,4 +1,3 @@
 Novosti:
-- Zajednički termin: kad otvoriš karticu drugog klijenta, dobije vježbe sa serijama i naziv treninga koje si već unio ostalima, pa mijenjaš samo ono što je drugačije.
-- Spremi u zajedničkom terminu pokaže kojem klijentu nešto nedostaje i što (npr. naziv treninga).
+- Kad je paket treninga potrošen (nema kredita ni odobrenog termina koji dolazi), aplikacija prikazuje samo Početnu s porukom i Profil. Ostalo je ponovno dostupno nakon nadoplate kredita.
 - Manja poboljšanja i ispravci.
