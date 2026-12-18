@@ -9,12 +9,12 @@
 - **Zadnje ažurirano:** 2026-12-18
 
 ## Zadnje isporučeno
+- 2026-12-18 Dodan dizajnerski skill Impeccable (.claude/skills/impeccable) za pregled i doradu sučelja
 - 2026-12-18 1.52 (51): trener pri prijavi bira Kao trener ili Kao klijent (moji treninzi); na internom i zatvorenom testiranju
 - 2026-12-18 Trener pri prijavi bira: Kao trener ili Kao klijent (moji treninzi), kao na webu; skripta za prijevode opet dodaje nove ključeve; mergeano, ide u sljedeće izdanje
 - 2026-12-17 1.51 (50): klijent s potrošenim paketom vidi samo Početnu s porukom o nadoplati kredita i Profil; na internom i zatvorenom testiranju
 - 2026-12-16 Radni tijek: svaka izmjena odmah ide u PR i merge u production, bez skupljanja
 - 2026-12-16 1.50 (49) na internom i zatvorenom testiranju: u zajedničkom terminu kartica drugog klijenta dobije vježbe sa serijama i naziv treninga unesene ostalima; Spremi kaže kojem klijentu što nedostaje
-- 2026-12-13 Korisnički priručnik sa 25 slika zaslona (pokazni podaci) i workflow koji ih snima; ažurirani nazivi u priručniku
 
 ## Čeka
 - 1.52 je na internom i zatvorenom testiranju na Google Playu; za objavu u produkciji treba dovoljno testera (na vlasniku).
