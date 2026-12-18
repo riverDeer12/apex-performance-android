@@ -28,10 +28,12 @@ import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -69,6 +71,7 @@ import software.rdd.apexperformance.core.network.loginErrorMessage
 import software.rdd.apexperformance.core.util.ToastManager
 import software.rdd.apexperformance.core.util.ToastType
 import software.rdd.apexperformance.core.network.PushTokenService
+import software.rdd.apexperformance.model.LoginResponse
 import software.rdd.apexperformance.ui.components.PlainTextField
 import software.rdd.apexperformance.ui.profile.LanguageMenu
 import software.rdd.apexperformance.ui.theme.ApexColors
@@ -86,6 +89,35 @@ fun LoginScreen() {
     val focusManager = LocalFocusManager.current
     val passwordFocus = remember { FocusRequester() }
 
+    // A coach's first login, kept while they choose how to log in.
+    var coachLogin by remember { mutableStateOf<LoginResponse?>(null) }
+
+    fun completeLogin(token: String) {
+        coachLogin = null
+        AuthManager.login(token)
+        PushTokenService.registerCurrentToken()
+    }
+
+    // The first login already uses the coach profile; another profile logs in
+    // again with it (which ends the first session).
+    fun chooseProfile(profile: String, login: LoginResponse) {
+        if (profile == (login.profile ?: LoginResponse.COACH_PROFILE)) {
+            completeLogin(login.token)
+            return
+        }
+        coachLogin = null
+        scope.launch {
+            isLoading = true
+            try {
+                completeLogin(AuthManager.sendLoginRequest(username, password, profile).token)
+            } catch (e: Exception) {
+                if (!e.isCancellation) ToastManager.show(loginErrorMessage(e), ToastType.ERROR)
+            } finally {
+                isLoading = false
+            }
+        }
+    }
+
     fun login() {
         if (isLoading) return
         focusManager.clearFocus()
@@ -93,8 +125,9 @@ fun LoginScreen() {
             isLoading = true
             try {
                 val response = AuthManager.sendLoginRequest(username, password)
-                AuthManager.login(response.token)
-                PushTokenService.registerCurrentToken()
+                // A coach chooses: as a coach or as a client.
+                if (response.needsProfileChoice) coachLogin = response
+                else completeLogin(response.token)
             } catch (e: Exception) {
                 if (!e.isCancellation) ToastManager.show(loginErrorMessage(e), ToastType.ERROR)
             } finally {
@@ -262,6 +295,40 @@ fun LoginScreen() {
     if (showForgotPassword) {
         ForgotPasswordSheet(onDismiss = { showForgotPassword = false })
     }
+    coachLogin?.let { login ->
+        ProfileChoiceDialog(
+            onCoach = { chooseProfile(LoginResponse.COACH_PROFILE, login) },
+            onClient = { chooseProfile(LoginResponse.CLIENT_PROFILE, login) },
+            onBack = { coachLogin = null }
+        )
+    }
+}
+
+// As on the web: a coach logs in as a coach, or as a client to see their own
+// trainings. Back stays on login.
+@Composable
+private fun ProfileChoiceDialog(onCoach: () -> Unit, onClient: () -> Unit, onBack: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onBack,
+        containerColor = ApexColors.background,
+        title = { Text(stringResource(R.string.login_choose_profile), style = ApexText.headline) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton(onClick = onCoach, modifier = Modifier.fillMaxWidth().testTag("login-profile-coach")) {
+                    Text(stringResource(R.string.login_profile_coach), color = ApexColors.main, fontWeight = FontWeight.SemiBold)
+                }
+                TextButton(onClick = onClient, modifier = Modifier.fillMaxWidth().testTag("login-profile-client")) {
+                    Text(stringResource(R.string.login_profile_client), color = ApexColors.main, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = {
+            TextButton(onClick = onBack) {
+                Text(stringResource(R.string.login_choose_profile_back), color = ApexColors.main, fontWeight = FontWeight.SemiBold)
+            }
+        }
+    )
 }
 
 @Composable

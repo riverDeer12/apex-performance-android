@@ -226,7 +226,8 @@ def main():
         return
     overrides = data['keys']
     warnings = []
-    used = used_names(os.path.dirname(os.path.dirname(os.path.abspath(args.res))))
+    # res is app/src/main/res; the code is under app/src.
+    used = used_names(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(args.res)))))
     base_names = set()
     for line in open(os.path.join(args.res, 'values', 'strings.xml'), encoding='utf-8'):
         m = STRING_RE.match(line) or PLURALS_START_RE.match(line)

@@ -27,10 +27,30 @@ import java.time.Instant
 // MARK: - Auth
 
 @Serializable
-data class LoginRequest(val username: String, val password: String)
+data class LoginRequest(
+    val username: String,
+    val password: String,
+    // A coach can log in as a client ("Client") to see their own trainings;
+    // null (left out) logs in with the user's usual profile.
+    val profile: String? = null
+)
 
 @Serializable
-data class LoginResponse(val token: String)
+data class LoginResponse(
+    val token: String,
+    // The profile this login uses ("Coach" or "Client").
+    val profile: String? = null,
+    // The profiles the user can log in with; a coach has "Coach" and "Client".
+    val profiles: List<String>? = null
+) {
+    // A coach chooses whether to log in as a coach or as a client, as on the web.
+    val needsProfileChoice: Boolean get() = (profiles?.size ?: 0) > 1
+
+    companion object {
+        const val COACH_PROFILE = "Coach"
+        const val CLIENT_PROFILE = "Client"
+    }
+}
 
 @Serializable
 data class ApiErrorResponse(

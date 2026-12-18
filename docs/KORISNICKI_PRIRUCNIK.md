@@ -31,6 +31,8 @@ Apex Performance je aplikacija studija za personalne treninge. Klijenti u njoj r
 2. Upiši **Korisničko ime** i **Lozinka**.
 3. Dodirni **Prijava**.
 
+Trener nakon prijave bira **Kako se želiš prijaviti?**: **Kao trener** (uobičajeni rad s klijentima) ili **Kao klijent (moji treninzi)** – tada aplikaciju vidi kao klijent i ima svoje treninge, napredak i pakete. **Natrag** ostaje na zaslonu prijave. Za promjenu se odjavi i ponovno prijavi.
+
 Jezik možeš promijeniti već na zaslonu prijave (izbornik **Jezik**).
 
 <p>
