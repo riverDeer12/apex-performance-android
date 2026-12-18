@@ -769,4 +769,8 @@
     <string name="external_type_team_sport">Sport di squadra</string>
     <string name="external_type_winter_sport">Sport invernale</string>
     <string name="external_type_other">Attività</string>
+    <string name="login_choose_profile">Come vuoi accedere?</string>
+    <string name="login_choose_profile_back">Indietro</string>
+    <string name="login_profile_client">Come cliente (i miei allenamenti)</string>
+    <string name="login_profile_coach">Come allenatore</string>
 </resources>

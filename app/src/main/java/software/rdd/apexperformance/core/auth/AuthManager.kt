@@ -96,6 +96,6 @@ object AuthManager {
     // Coach or administrator (Roles.isStaff).
     val isStaff: Boolean get() = Roles.isStaff(userRole)
 
-    suspend fun sendLoginRequest(username: String, password: String): LoginResponse =
-        ApiClient.request("authentication/login", HttpMethod.POST, LoginRequest(username, password))
+    suspend fun sendLoginRequest(username: String, password: String, profile: String? = null): LoginResponse =
+        ApiClient.request("authentication/login", HttpMethod.POST, LoginRequest(username, password, profile))
 }

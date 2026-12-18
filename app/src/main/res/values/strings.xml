@@ -766,4 +766,8 @@
     <string name="external_type_team_sport">Team sport</string>
     <string name="external_type_winter_sport">Winter sport</string>
     <string name="external_type_other">Activity</string>
+    <string name="login_choose_profile">How do you want to sign in?</string>
+    <string name="login_choose_profile_back">Back</string>
+    <string name="login_profile_client">As a client (my trainings)</string>
+    <string name="login_profile_coach">As a coach</string>
 </resources>

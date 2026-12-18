@@ -114,7 +114,7 @@ scripts/           generiranje prijevoda iz iOS-a, snimanje zaslona na emulatoru
 
 ### 2.4 Prijava, uloge i dozvole
 
-- Prijava: `POST authentication/login` vraća JWT. `TokenStorage` ga sprema šifriranog (AES/GCM, ključ u Android Keystoreu, alias `software.rdd.jwt`) u `SharedPreferences` `auth`; ako se ključ izgubi (npr. vraćanje podataka na drugi uređaj), token se briše i traži se nova prijava.
+- Prijava: `POST authentication/login` vraća JWT. Odgovor (`LoginResponse`) ima i `profile` i `profiles`: trener dobiva ["Coach","Client"] pa `LoginScreen` (`ProfileChoiceDialog`) pita „Kako se želiš prijaviti?”. Kao trener zadržava prvi token, Kao klijent šalje prijavu ponovno s `profile: "Client"` (token s ulogom Client i trenerovim vlastitim klijentskim profilom; nova prijava završava prvu sesiju), Natrag ništa ne sprema. Bez `profiles` (klijent, stariji API, demo) prijava ide odmah. `TokenStorage` ga sprema šifriranog (AES/GCM, ključ u Android Keystoreu, alias `software.rdd.jwt`) u `SharedPreferences` `auth`; ako se ključ izgubi (npr. vraćanje podataka na drugi uređaj), token se briše i traži se nova prijava.
 - `JwtDecoder` čita `name`, `sub`, `role` i `permissions` (string ili niz) te `exp`. Token se provjerava pri pokretanju i pri svakom povratku aplikacije u prvi plan.
 - Uloge u kodu (`core/util/Constants.kt`, `Roles`): `Client`, `Coach` i `Administrator` (iste kao `UserRoles` na API-ju). Osoblje su samo trener i administrator (`Roles.isStaff`, `AuthManager.isStaff`); nova, nepoznata uloga ne dobiva ekrane osoblja dok se ne doda. Samo za administratora: odabir trenera pri kreiranju klijenta (`Roles.canSelectCoachesOfNewClient`). API i dalje sam provjerava ovlasti.
 - Dozvole iz tokena: `CanGetClients`, `CanGetAppointments`, `CanCreateAppointment`, `CanGetAppointmentRequests`.
@@ -138,7 +138,7 @@ Ovlasti na podacima u konačnici provjerava API; aplikacija samo skriva ono što
 
 - `AppLanguage`: Sustav, hrvatski, engleski, talijanski, njemački. Odabir se sprema u `SharedPreferences` `settings` (`appLanguage`) i na Androidu 13+ usklađuje s jezikom aplikacije u postavkama sustava (zadnja promjena vrijedi). Nakon promjene ponovno se registrira FCM token kako bi push stizao na novom jeziku.
 - `AppearanceSettings`: Sustav / Svijetli / Tamni (`appAppearance`).
-- Prijevodi su u `res/values*/strings.xml` (engleski zadani, `hr`, `it`, `de`), s istim ključevima kao iOS katalog. `scripts/generate_strings.py <Localizable.xcstrings> app/src/main/res [--check]` ažurira tekstove ključeva koje imaju obje aplikacije (i plurale), čuva komentare i stringove samo za Android, a iOS ključ dodaje samo ako ga Android kod koristi (ili je šifra greške API-ja). `--check` samo ispisuje razlike. Tekstovi koji se namjerno razlikuju od iOS-a (Health Connect umjesto Apple Healtha i sl.) popisani su u `scripts/android_string_overrides.json`; skripta ih ne mijenja i upozori kad se iOS tekst promijeni. `res/raw/keep.xml` čuva sve stringove pri smanjivanju resursa jer se šifre API-ja traže po imenu u vremenu izvođenja.
+- Prijevodi su u `res/values*/strings.xml` (engleski zadani, `hr`, `it`, `de`), s istim ključevima kao iOS katalog. `scripts/generate_strings.py <Localizable.xcstrings> app/src/main/res [--check]` ažurira tekstove ključeva koje imaju obje aplikacije (i plurale), čuva komentare i stringove samo za Android, a iOS ključ dodaje samo ako ga Android kod koristi (traži `R.string.…` i `@string/…` u `app/src`) ili je šifra greške API-ja. `--check` samo ispisuje razlike. Tekstovi koji se namjerno razlikuju od iOS-a (Health Connect umjesto Apple Healtha i sl.) popisani su u `scripts/android_string_overrides.json`; skripta ih ne mijenja i upozori kad se iOS tekst promijeni. `res/raw/keep.xml` čuva sve stringove pri smanjivanju resursa jer se šifre API-ja traže po imenu u vremenu izvođenja.
 
 ## 3. Podatkovni model
 
@@ -164,7 +164,7 @@ Lokalno se čuvaju samo: šifrirani JWT, postavke (jezik, izgled), red offline s
 
 | Modul (`ui/…`) | Glavni zasloni | Tko koristi |
 | --- | --- | --- |
-| `login` | `LoginScreen`, `ForgotPasswordSheet` | svi |
+| `login` | `LoginScreen` (s izborom profila trenera), `ForgotPasswordSheet` | svi |
 | `home` | `ClientHomeScreen` (pozdrav, sljedeći trening, paket, cilj i plan, prečaci, Health Connect kartica), `MyPackageScreen`, `NotificationsScreen`, `CooperationRules` | klijent; obavijesti i osoblje |
 | `appointments` | `AppointmentsScreen` (kalendar, današnji pregled za osoblje, zahtjevi na čekanju), `CreateAppointmentScreen`, `AppointmentDetailsScreen`, `AppointmentRequestsScreen`, `AppointmentRequestDetailsScreen`, `TodayOverview` | svi, s razlikama po ulozi |
 | `clients` | `ClientsScreen`, `ClientDetailsScreen`, `CreateClientScreen`, `ClientGoalScreens` | osoblje |
@@ -271,6 +271,7 @@ Grana `production` je glavna. Svaka objava traži novi `versionCode` (i `version
 | `HealthMathTest`, `ExternalActivityTest`, `DistanceFormatTest` | san, puls, aktivnosti s drugih uređaja, formati udaljenosti i tempa |
 | `ModelRulesTest` | biblioteka vježbi po planu, kategorije i pretraga vježbi, krediti, profil, aktivni/odrađeni termini, zahtjevi, chat |
 | `SerializersTest` | datumi API-ja, `LocalizedText` u svim oblicima, greške API-ja |
+| `LoginProfileTest` | profil prijave: `profile` se šalje samo kad je izabran, izbor samo kad API vrati više profila |
 | `FormatsAndEnvironmentTest` | formati brojeva (decimalni separator po jeziku) i datuma, imena resursa za šifre API-ja, adresa API-ja |
 | `LocalizedLogicTest` | `LocalizedText.localized` i `ExerciseRecords.group` po jeziku, `mapError` i poruke prijave (`1102`, `1202`, 401, 429), uloge (`Roles`) |
 | `StringResourcesTest` | sva četiri jezika imaju iste ključeve i iste parametre (`%s`, `%1$d`…), nema praznih tekstova, plurali imaju `other`, ključevi su u obliku koji traži `resourceName` |

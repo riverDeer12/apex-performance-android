@@ -765,4 +765,8 @@
     <string name="external_type_team_sport">Mannschaftssport</string>
     <string name="external_type_winter_sport">Wintersport</string>
     <string name="external_type_other">Aktivität</string>
+    <string name="login_choose_profile">Wie möchtest du dich anmelden?</string>
+    <string name="login_choose_profile_back">Zurück</string>
+    <string name="login_profile_client">Als Kunde (meine Trainings)</string>
+    <string name="login_profile_coach">Als Trainer</string>
 </resources>
