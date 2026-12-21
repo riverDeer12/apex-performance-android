@@ -170,7 +170,7 @@ Lokalno se čuvaju samo: šifrirani JWT, postavke (jezik, izgled), red offline s
 | `clients` | `ClientsScreen`, `ClientDetailsScreen`, `CreateClientScreen`, `ClientGoalScreens` | osoblje |
 | `bodymeasurements` | `ClientProgressScreen`, `CreateBodyMeasurementScreen`, `BodyMeasurementDetailsScreen`, grafovi | klijent (pregled), osoblje (unos) |
 | `fms` | `FunctionalMovementScreenScreen` | osoblje |
-| `trainings` | `StaffTrainingsScreen`, `CompletedTrainingsScreen`, `TrainingFormScreen`, `TrainingSessionScreen`, `TrainingDetailScreen`, `TrainingTemplatesScreen`, `PersonalRecordsScreen`, `TrainingProgress`, `ExternalActivityViews` | osoblje (uređivanje), klijent (pregled) |
+| `trainings` | `StaffTrainingsScreen`, `CompletedTrainingsScreen`, `TrainingFormScreen`, `TrainingSessionScreen`, `TrainingDetailScreen`, `TrainingTemplatesScreen`, `PersonalRecordsScreen`, `TrainingProgress`, `ExternalActivityViews`, `TrainingsCalendar` (mjesečni kalendar i uvoz treninga trenera u klijentskom profilu: `POST trainings/import`, `GET trainings/import/template`; zastavica `isCoachInClientProfile` iz `GET profile`) | osoblje (uređivanje), klijent (pregled) |
 | `workouts` | `WorkoutsScreen`, `WorkoutDetailScreen`, `WorkoutEditScreen`, `MuscleMap` | osoblje; klijent čita prema planu |
 | `chat` | `ChatListScreen`, `ChatConversationScreen`, `ChatMedia` | klijent i trener |
 | `profile` | `UserProfileScreen`, `EditProfileScreen`, `ChangeCredentialsScreens`, jezik i izgled | svi |

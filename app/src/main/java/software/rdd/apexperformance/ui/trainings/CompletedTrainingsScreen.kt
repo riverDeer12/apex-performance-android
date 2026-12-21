@@ -55,6 +55,7 @@ import software.rdd.apexperformance.core.auth.AuthManager
 import software.rdd.apexperformance.core.health.HealthConnect
 import software.rdd.apexperformance.core.util.Roles
 import software.rdd.apexperformance.ui.components.ApexLabel
+import software.rdd.apexperformance.ui.components.ApexPrimaryButton
 import software.rdd.apexperformance.ui.components.ApexPictureBackground
 import software.rdd.apexperformance.ui.components.ApexScreenHeader
 import software.rdd.apexperformance.ui.components.CardView
@@ -72,6 +73,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import software.rdd.apexperformance.core.health.HealthConnectWorkouts
 import software.rdd.apexperformance.model.ExternalActivity
+import software.rdd.apexperformance.model.Profile
+import androidx.compose.material.icons.outlined.FileUpload
+import java.time.LocalDate
 
 // Client's tab with the trainings their coach marked as completed.
 class CompletedTrainingsScreen : Screen() {
@@ -85,10 +89,20 @@ class CompletedTrainingsScreen : Screen() {
     private var activities by mutableStateOf<List<ExternalActivity>>(emptyList())
     private var filter by mutableStateOf(Filter.ALL)
     private var selectedActivity by mutableStateOf<ExternalActivity?>(null)
+    // A coach in their own client profile also sees planned trainings, the calendar and the import.
+    private var isCoachInClientProfile by mutableStateOf(false)
+    private var selectedDay by mutableStateOf(LocalDate.now(DateFormats.zone))
+    private var showsImport by mutableStateOf(false)
+    private var hasChosenFilter = false
 
     private enum class Filter(val title: Int?) {
-        ALL(R.string.trainings_filter_all), APEX(null), OTHER(R.string.trainings_filter_other)
+        ALL(R.string.trainings_filter_all), APEX(null), OTHER(R.string.trainings_filter_other), CALENDAR(R.string.trainings_filter_calendar)
     }
+
+    private val filters: List<Filter>
+        get() = if (isCoachInClientProfile) Filter.entries else Filter.entries - Filter.CALENDAR
+
+    private fun planned(trainings: List<Training>) = trainings.filter { !it.isCompleted && !it.isInProgress }.sortedBy { it.date }
 
     // A training or an activity from another device, mixed by date in "All".
     private sealed class Entry(val date: java.time.Instant) {
@@ -98,7 +112,7 @@ class CompletedTrainingsScreen : Screen() {
 
     // The filter is there when Health Connect is or once there are activities.
     private val showsFilter: Boolean
-        get() = HealthConnect.availability() != HealthConnect.Availability.UNAVAILABLE || activities.isNotEmpty()
+        get() = isCoachInClientProfile || HealthConnect.availability() != HealthConnect.Availability.UNAVAILABLE || activities.isNotEmpty()
 
     private val filteredActivities: List<ExternalActivity>
         get() {
@@ -164,6 +178,7 @@ class CompletedTrainingsScreen : Screen() {
                     EmptyTrainings()
                 } else {
                     TrainingsSection(stringResource(R.string.trainings_in_progress), filtered.filter { it.isInProgress }, navigator)
+                    TrainingsSection(stringResource(R.string.planned_trainings), planned(filtered), navigator)
                     val entries = (filtered.filter { it.isCompleted }.map { Entry.TrainingEntry(it) } +
                         otherActivities.map { Entry.ActivityEntry(it) })
                         .sortedByDescending { it.date }
@@ -174,8 +189,10 @@ class CompletedTrainingsScreen : Screen() {
                 } else {
                     // Planned trainings are for the coach; started ones are in progress.
                     TrainingsSection(stringResource(R.string.trainings_in_progress), filtered.filter { it.isInProgress }, navigator)
+                    TrainingsSection(stringResource(R.string.planned_trainings), planned(filtered), navigator)
                     TrainingsSection(stringResource(R.string.completed_trainings), filtered.filter { it.isCompleted }, navigator)
                 }
+                Filter.CALENDAR -> CalendarContent(filtered, otherActivities, navigator)
                 Filter.OTHER -> {
                     ConnectActivitiesCard(modifier = Modifier.padding(horizontal = 20.dp)) { launchLoad() }
                     if (otherActivities.isEmpty() && !isLoading) {
@@ -197,6 +214,10 @@ class CompletedTrainingsScreen : Screen() {
                     }
                 }
             }
+        }
+
+        if (showsImport) {
+            TrainingImportSheet(onDismiss = { showsImport = false }, onImported = { launchLoad() })
         }
 
         selectedActivity?.let { activity ->
@@ -241,7 +262,7 @@ class CompletedTrainingsScreen : Screen() {
                 .padding(2.dp),
             horizontalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            Filter.entries.forEach { option ->
+            filters.forEach { option ->
                 val isSelected = option == filter
                 Box(
                     modifier = Modifier
@@ -261,6 +282,44 @@ class CompletedTrainingsScreen : Screen() {
                         textAlign = TextAlign.Center,
                         maxLines = 1
                     )
+                }
+            }
+        }
+    }
+
+    // Month calendar with the selected day's trainings and the import (coach in their client profile).
+    @Composable
+    private fun CalendarContent(trainings: List<Training>, activities: List<ExternalActivity>, navigator: Navigator) {
+        val entries = trainings.map { CalendarEntry.TrainingEntry(it) } + activities.map { CalendarEntry.ActivityEntry(it) }
+        Column(
+            modifier = Modifier.padding(horizontal = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            ApexPrimaryButton(
+                stringResource(R.string.training_import_title),
+                modifier = Modifier.testTag("import-trainings"),
+                icon = Icons.Outlined.FileUpload
+            ) { showsImport = true }
+
+            TrainingsMonthCalendar(entries, selectedDay, onSelectDay = { selectedDay = it })
+
+            ApexLabel(DateFormats.date(selectedDay.atStartOfDay(DateFormats.zone).toInstant()))
+            val dayEntries = entries
+                .filter { it.date.atZone(DateFormats.zone).toLocalDate() == selectedDay }
+                .sortedBy { it.date }
+            if (dayEntries.isEmpty()) {
+                Text(stringResource(R.string.calendar_day_empty), style = ApexText.subheadline, color = ApexColors.secondaryLabel)
+            }
+            dayEntries.forEach { entry ->
+                when (entry) {
+                    is CalendarEntry.TrainingEntry -> {
+                        val training = entry.training
+                        val imageUrl = imageUrl(training)
+                        TrainingCard(training, imageUrl) {
+                            navigator.push(TrainingDetailScreen(training, heroImageUrl = imageUrl, history = this@CompletedTrainingsScreen.trainings))
+                        }
+                    }
+                    is CalendarEntry.ActivityEntry -> ExternalActivityCard(entry.activity) { selectedActivity = entry.activity }
                 }
             }
         }
@@ -355,7 +414,17 @@ class CompletedTrainingsScreen : Screen() {
     private suspend fun load() {
         isLoading = true
         try {
-            trainings = Training.loadStartedOrCompleted()
+            if (AuthManager.hasRole(Roles.CLIENT)) {
+                runCatching { ApiClient.get<Profile>("profile") }.getOrNull()?.let { profile ->
+                    isCoachInClientProfile = profile.isCoachInClientProfile
+                }
+            }
+            // The coach's own planned trainings too; the API returns them only to them.
+            trainings = if (isCoachInClientProfile) Training.loadAll() else Training.loadStartedOrCompleted()
+            if (isCoachInClientProfile && !hasChosenFilter) {
+                hasChosenFilter = true
+                filter = Filter.CALENDAR
+            }
             // Heart rate of trainings the coach marked, once the client allowed Health Connect.
             if (AuthManager.hasRole(Roles.CLIENT)) {
                 trainings = HealthConnect.sendMissing(trainings)

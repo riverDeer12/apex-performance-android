@@ -773,4 +773,23 @@
     <string name="login_choose_profile_back">Natrag</string>
     <string name="login_profile_client">Kao klijent (moji treninzi)</string>
     <string name="login_profile_coach">Kao trener</string>
+    <string name="trainings_filter_calendar">Kalendar</string>
+    <string name="planned_trainings">Planirani treninzi</string>
+    <string name="calendar_day_empty">Taj dan nema treninga.</string>
+    <string name="calendar_today">Danas</string>
+    <string name="calendar_previous_month">Prethodni mjesec</string>
+    <string name="calendar_next_month">Sljedeći mjesec</string>
+    <string name="training_import_title">Uvezi treninge</string>
+    <string name="training_import_intro">Uvezite svoje treninge iz Excel (.xlsx) ili CSV datoteke. Jedan redak je jedna serija; redci s istim datumom i nazivom treninga čine jedan trening.</string>
+    <string name="training_import_choose_file">Odaberi datoteku</string>
+    <string name="training_import_template_title">Predložak</string>
+    <string name="training_import_template_text">Excel predložak s primjerima, uputama i popisom vježbi. Otvorite ga u Numbersu ili Excelu, ispunite i uvezite.</string>
+    <string name="training_import_template_download">Preuzmi predložak</string>
+    <string name="training_import_numbers_title">Numbers datoteka</string>
+    <string name="training_import_numbers_help">Numbers datoteku najprije izvezite: u Numbersu Dijeli → Izvezi → Excel ili CSV, pa uvezite tu datoteku.</string>
+    <string name="training_import_unsupported">Podržane su Excel (.xlsx) i CSV datoteke.</string>
+    <string name="training_import_created">Uvezeno treninga: %d</string>
+    <string name="training_import_skipped">Nije uvezeno treninga: %d</string>
+    <string name="training_import_row">Redak %d</string>
+    <string name="training_import_template_saved">Predložak je spremljen.</string>
 </resources>

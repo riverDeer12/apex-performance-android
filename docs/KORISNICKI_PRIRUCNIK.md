@@ -137,6 +137,9 @@ Tab **Treninzi** (**Moji treninzi**):
 - **Treninzi u tijeku** i **Odrađeni treninzi** – trening postaje vidljiv kad ga trener započne ili označi kao odrađen.
 - Filtri **Svi** i **Ostale aktivnosti** (aktivnosti s drugih uređaja); **Pretraži treninge**.
 - Detalj treninga prikazuje vježbe, serije, težine, bilješke, vrijeme treninga i puls.
+- **Trener prijavljen kao klijent** vidi i svoje planirane treninge te filtar **Kalendar**: mjesečni prikaz (strelice ili povlačenje za drugi mjesec, **Danas**), dodir na dan prikazuje treninge tog dana.
+  - **Uvezi treninge** učitava Excel (.xlsx) ili CSV datoteku; jedan redak je jedna serija, redci s istim datumom i nazivom treninga čine jedan trening. **Preuzmi predložak** sprema Excel predložak s primjerima, uputama i popisom vježbi.
+  - Numbers datoteku najprije izvezite u Excel ili CSV (Dijeli → Izvezi). Trening s greškom ili nepoznatom vježbom se preskače, a prikaže se redak i razlog; trening koji već postoji istog dana s istim nazivom se ne uvozi dvaput.
 
 <p>
   <img src="images/prirucnik/14_client_trainings.png" width="260" alt="Moji treninzi">

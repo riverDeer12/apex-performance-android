@@ -294,7 +294,9 @@ data class Profile(
     val phone: String? = null,
     val hasProfilePicture: Boolean = false,
     // Kept as a string, only used to reload the picture when it changes.
-    val profilePictureUpdatedAt: String? = null
+    val profilePictureUpdatedAt: String? = null,
+    // A coach logged in to their own client profile (sees planned trainings, calendar and import).
+    val isCoachInClientProfile: Boolean = false
 ) {
     val hasPersonalData: Boolean get() = profileType != null
 

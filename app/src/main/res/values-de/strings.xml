@@ -769,4 +769,23 @@
     <string name="login_choose_profile_back">Zurück</string>
     <string name="login_profile_client">Als Kunde (meine Trainings)</string>
     <string name="login_profile_coach">Als Trainer</string>
+    <string name="trainings_filter_calendar">Kalender</string>
+    <string name="planned_trainings">Geplante Trainings</string>
+    <string name="calendar_day_empty">An diesem Tag keine Trainings.</string>
+    <string name="calendar_today">Heute</string>
+    <string name="calendar_previous_month">Vorheriger Monat</string>
+    <string name="calendar_next_month">Nächster Monat</string>
+    <string name="training_import_title">Trainings importieren</string>
+    <string name="training_import_intro">Importiere deine Trainings aus einer Excel- (.xlsx) oder CSV-Datei. Eine Zeile ist ein Satz; Zeilen mit gleichem Datum und Trainingsnamen ergeben ein Training.</string>
+    <string name="training_import_choose_file">Datei auswählen</string>
+    <string name="training_import_template_title">Vorlage</string>
+    <string name="training_import_template_text">Excel-Vorlage mit Beispielen, Anleitung und Übungsliste. In Numbers oder Excel öffnen, ausfüllen und importieren.</string>
+    <string name="training_import_template_download">Vorlage herunterladen</string>
+    <string name="training_import_numbers_title">Numbers-Datei</string>
+    <string name="training_import_numbers_help">Exportiere die Numbers-Datei zuerst: in Numbers Teilen → Exportieren → Excel oder CSV, dann diese Datei importieren.</string>
+    <string name="training_import_unsupported">Unterstützt werden Excel- (.xlsx) und CSV-Dateien.</string>
+    <string name="training_import_created">Importierte Trainings: %d</string>
+    <string name="training_import_skipped">Nicht importierte Trainings: %d</string>
+    <string name="training_import_row">Zeile %d</string>
+    <string name="training_import_template_saved">Vorlage gespeichert.</string>
 </resources>
