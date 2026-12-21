@@ -773,4 +773,23 @@
     <string name="login_choose_profile_back">Indietro</string>
     <string name="login_profile_client">Come cliente (i miei allenamenti)</string>
     <string name="login_profile_coach">Come allenatore</string>
+    <string name="trainings_filter_calendar">Calendario</string>
+    <string name="planned_trainings">Allenamenti pianificati</string>
+    <string name="calendar_day_empty">Nessun allenamento in questo giorno.</string>
+    <string name="calendar_today">Oggi</string>
+    <string name="calendar_previous_month">Mese precedente</string>
+    <string name="calendar_next_month">Mese successivo</string>
+    <string name="training_import_title">Importa allenamenti</string>
+    <string name="training_import_intro">Importa i tuoi allenamenti da un file Excel (.xlsx) o CSV. Una riga è una serie; le righe con la stessa data e lo stesso nome formano un allenamento.</string>
+    <string name="training_import_choose_file">Scegli file</string>
+    <string name="training_import_template_title">Modello</string>
+    <string name="training_import_template_text">Modello Excel con esempi, istruzioni ed elenco degli esercizi. Aprilo in Numbers o Excel, compilalo e importalo.</string>
+    <string name="training_import_template_download">Scarica modello</string>
+    <string name="training_import_numbers_title">File Numbers</string>
+    <string name="training_import_numbers_help">Esporta prima il file Numbers: in Numbers Condividi → Esporta → Excel o CSV, poi importa quel file.</string>
+    <string name="training_import_unsupported">Sono supportati file Excel (.xlsx) e CSV.</string>
+    <string name="training_import_created">Allenamenti importati: %d</string>
+    <string name="training_import_skipped">Allenamenti non importati: %d</string>
+    <string name="training_import_row">Riga %d</string>
+    <string name="training_import_template_saved">Modello salvato.</string>
 </resources>

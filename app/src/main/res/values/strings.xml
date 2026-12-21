@@ -770,4 +770,23 @@
     <string name="login_choose_profile_back">Back</string>
     <string name="login_profile_client">As a client (my trainings)</string>
     <string name="login_profile_coach">As a coach</string>
+    <string name="trainings_filter_calendar">Calendar</string>
+    <string name="planned_trainings">Planned trainings</string>
+    <string name="calendar_day_empty">No trainings on this day.</string>
+    <string name="calendar_today">Today</string>
+    <string name="calendar_previous_month">Previous month</string>
+    <string name="calendar_next_month">Next month</string>
+    <string name="training_import_title">Import trainings</string>
+    <string name="training_import_intro">Import your trainings from an Excel (.xlsx) or CSV file. One row is one set; rows with the same date and training name make one training.</string>
+    <string name="training_import_choose_file">Choose file</string>
+    <string name="training_import_template_title">Template</string>
+    <string name="training_import_template_text">Excel template with examples, instructions and the list of exercises. Open it in Numbers or Excel, fill it in and import it.</string>
+    <string name="training_import_template_download">Download template</string>
+    <string name="training_import_numbers_title">Numbers file</string>
+    <string name="training_import_numbers_help">Export the Numbers file first: in Numbers, Share → Export → Excel or CSV, then import that file.</string>
+    <string name="training_import_unsupported">Excel (.xlsx) and CSV files are supported.</string>
+    <string name="training_import_created">Trainings imported: %d</string>
+    <string name="training_import_skipped">Trainings not imported: %d</string>
+    <string name="training_import_row">Row %d</string>
+    <string name="training_import_template_saved">Template saved.</string>
 </resources>
