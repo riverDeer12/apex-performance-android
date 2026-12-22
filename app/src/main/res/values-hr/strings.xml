@@ -287,6 +287,10 @@
     <string name="join_requests">Zahtjevi za pridruživanje</string>
     <string name="keep">Zadrži</string>
     <string name="keep_editing">Nastavi uređivati</string>
+    <string name="training_autosaved_question">Treninzi su spremljeni i traju</string>
+    <string name="training_autosaved_info">Spremljeni su sami kad je mobitel zaključan ili je aplikacija zatvorena: %1$s. Zadržite ih ako se trening održava, inače ih obrišite.</string>
+    <string name="training_autosaved_keep">Zadrži treninge</string>
+    <string name="training_autosaved_delete">Obriši treninge</string>
     <string name="key">Ključ</string>
     <string name="kg">kg</string>
     <string name="language">Jezik</string>

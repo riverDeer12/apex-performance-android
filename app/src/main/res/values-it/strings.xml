@@ -287,6 +287,10 @@
     <string name="join_requests">Richieste di partecipazione</string>
     <string name="keep">Mantieni</string>
     <string name="keep_editing">Continua a modificare</string>
+    <string name="training_autosaved_question">Gli allenamenti sono salvati e in corso</string>
+    <string name="training_autosaved_info">Sono stati salvati da soli quando il telefono era bloccato o l\'app chiusa: %1$s. Mantienili se l\'allenamento si sta svolgendo, altrimenti eliminali.</string>
+    <string name="training_autosaved_keep">Mantieni allenamenti</string>
+    <string name="training_autosaved_delete">Elimina allenamenti</string>
     <string name="key">Chiave</string>
     <string name="kg">kg</string>
     <string name="language">Lingua</string>
