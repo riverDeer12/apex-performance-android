@@ -33,6 +33,10 @@ abstract class Screen {
     // Forms with changes not saved yet: going back asks before they are lost.
     open val hasUnsavedChanges: Boolean get() = false
 
+    // Back from the user, before the unsaved changes question: true when the
+    // screen handles it itself (e.g. asks something of its own).
+    open fun handlesBack(): Boolean = false
+
     // The chat button and the bell in the top bar (TopBar). Off for forms and
     // the chat, and so for the screens opened from them, like the forms and
     // chat that iOS shows as sheets.
@@ -70,6 +74,7 @@ class Navigator(root: Screen) {
     // screen has unsaved changes. Saving and similar actions use pop().
     fun requestPop() {
         if (!canPop) return
+        if (current.handlesBack()) return
         if (current.hasUnsavedChanges) {
             isConfirmingDiscard = true
         } else {

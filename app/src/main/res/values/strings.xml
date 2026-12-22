@@ -288,6 +288,10 @@
     <string name="join_requests">Join requests</string>
     <string name="keep">Keep</string>
     <string name="keep_editing">Keep editing</string>
+    <string name="training_autosaved_question">The trainings are saved and running</string>
+    <string name="training_autosaved_info">They were saved on their own when the phone was locked or the app was left: %1$s. Keep them if the training is taking place, otherwise delete them.</string>
+    <string name="training_autosaved_keep">Keep trainings</string>
+    <string name="training_autosaved_delete">Delete trainings</string>
     <string name="key">Key</string>
     <string name="kg">kg</string>
     <string name="language">Language</string>

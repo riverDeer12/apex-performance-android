@@ -287,6 +287,10 @@
     <string name="join_requests">Teilnahmeanfragen</string>
     <string name="keep">Behalten</string>
     <string name="keep_editing">Weiter bearbeiten</string>
+    <string name="training_autosaved_question">Die Trainings sind gespeichert und laufen</string>
+    <string name="training_autosaved_info">Sie wurden automatisch gespeichert, als das Telefon gesperrt oder die App verlassen wurde: %1$s. Behalten Sie sie, wenn das Training stattfindet, sonst löschen Sie sie.</string>
+    <string name="training_autosaved_keep">Trainings behalten</string>
+    <string name="training_autosaved_delete">Trainings löschen</string>
     <string name="key">Schlüssel</string>
     <string name="kg">kg</string>
     <string name="language">Sprache</string>

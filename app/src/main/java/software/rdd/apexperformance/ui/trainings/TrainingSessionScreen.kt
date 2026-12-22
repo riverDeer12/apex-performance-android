@@ -176,6 +176,68 @@ class TrainingSessionScreen private constructor(
     // Asked once for all trainings of the session.
     override val hasUnsavedChanges: Boolean get() = forms.values.any { it.hasUnsavedChanges }
 
+    // New trainings saved without Save (in the background) or kept on the
+    // phone to be saved later: they run until ended, so closing asks.
+    private val autosavedNew: List<TrainingSession.Participant>
+        get() = session.participants.filter { participant ->
+            val form = forms[participant.id]
+            existing[participant.id] == null && form != null && (form.savedTrainingId != null || form.isQueued)
+        }
+
+    private var isConfirmingAutosaved by mutableStateOf(false)
+
+    override fun handlesBack(): Boolean {
+        if (hasUnsavedChanges || autosavedNew.isEmpty()) return false
+        isConfirmingAutosaved = true
+        return true
+    }
+
+    private suspend fun deleteAutosaved(navigator: Navigator) {
+        isConfirmingAutosaved = false
+        for (participant in autosavedNew) {
+            val form = forms[participant.id] ?: continue
+            form.savedTrainingId?.let { id ->
+                try {
+                    Training.delete(id)
+                } catch (e: Exception) {
+                    showError(e)
+                    return
+                }
+            }
+            if (form.isQueued) OfflineTrainingQueue.discard(form.queueKey)
+        }
+        navigator.pop()
+    }
+
+    @Composable
+    private fun AutosavedDialog(navigator: Navigator) {
+        AlertDialog(
+            onDismissRequest = { isConfirmingAutosaved = false },
+            containerColor = ApexColors.background,
+            title = { Text(stringResource(R.string.training_autosaved_question), style = ApexText.headline) },
+            text = {
+                Text(
+                    stringResource(R.string.training_autosaved_info, autosavedNew.joinToString(", ") { it.fullName }),
+                    style = ApexText.subheadline,
+                    color = ApexColors.secondaryLabel
+                )
+            },
+            confirmButton = {
+                Column(horizontalAlignment = Alignment.End) {
+                    TextButton(onClick = { isConfirmingAutosaved = false; navigator.pop() }) {
+                        Text(stringResource(R.string.training_autosaved_keep), color = ApexColors.main, fontWeight = FontWeight.SemiBold)
+                    }
+                    TextButton(onClick = { launch { deleteAutosaved(navigator) } }) {
+                        Text(stringResource(R.string.training_autosaved_delete), color = ApexColors.red, fontWeight = FontWeight.SemiBold)
+                    }
+                    TextButton(onClick = { isConfirmingAutosaved = false }) {
+                        Text(stringResource(R.string.keep_editing), color = ApexColors.main, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+        )
+    }
+
     override fun onDispose() {
         forms.values.forEach { it.onDispose() }
         super.onDispose()
@@ -195,7 +257,11 @@ class TrainingSessionScreen private constructor(
         DisposableEffect(lifecycleOwner) {
             val observer = LifecycleEventObserver { _, event ->
                 if (event == Lifecycle.Event.ON_STOP) {
-                    forms.values.forEach { form -> form.launch { form.autosave() } }
+                    // A client added to a saved session opened to edit is saved only
+                    // with Save: in the background it would start at the old
+                    // session's time without the coach saving it.
+                    forms.filterKeys { !isEditing || it in existing }.values
+                        .forEach { form -> form.launch { form.autosave() } }
                 }
             }
             lifecycleOwner.lifecycle.addObserver(observer)
@@ -238,6 +304,8 @@ class TrainingSessionScreen private constructor(
             // Room for the lines about the other clients at the bottom.
             if (session.isShared) Spacer(Modifier.height((56 * session.others.size).dp))
         }
+
+        if (isConfirmingAutosaved) AutosavedDialog(navigator)
 
         removing?.takeIf { existing[it.id] != null }?.let { participant ->
             RemoveSavedDialog(participant, existing.getValue(participant.id))
@@ -611,6 +679,9 @@ class TrainingSessionScreen private constructor(
     // sets, and the coach changes the reps or weights that differ.
     private fun copyExercises(into: String) {
         if (isSaving) return
+        // A client added to a saved session starts empty: the coach enters
+        // their training, it isn't filled with the others' one by itself.
+        if (isEditing && existing[into] == null) return
         // Every form's exercises as they are now (the owners noted earlier stay).
         var current = session
         for (participant in current.participants) {
