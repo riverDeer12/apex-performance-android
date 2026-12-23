@@ -268,5 +268,23 @@ data class TrainingSession(
 
         // Every training complete (name, exercises): the session can be saved.
         fun canSave(valid: List<Boolean>, isSaving: Boolean): Boolean = !isSaving && valid.isNotEmpty() && valid.all { it }
+
+        // Save of a session of several clients with new trainings asks first, listing what
+        // happens to each new one: a wrong client picked or a training wrongly marked
+        // completed is caught before it is saved (21.12.2026, a session of two clients
+        // saved by mistake, one started and one completed). Saved trainings only edited
+        // and a training on its own save without asking.
+        fun needsSaveConfirmation(isShared: Boolean, newTrainings: Int): Boolean = isShared && newTrainings > 0
+
+        // What saving does to a new training of the session.
+        fun saveKind(completes: Boolean, starts: Boolean, sessionEnded: Boolean): SaveKind = when {
+            // Added to an ended session: it gets the session's start and end.
+            sessionEnded -> SaveKind.SESSION_TIMES
+            completes -> SaveKind.COMPLETED
+            starts -> SaveKind.STARTS
+            else -> SaveKind.PLANNED
+        }
     }
+
+    enum class SaveKind { STARTS, COMPLETED, PLANNED, SESSION_TIMES }
 }

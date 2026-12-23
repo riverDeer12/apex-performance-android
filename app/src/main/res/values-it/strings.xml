@@ -287,6 +287,12 @@
     <string name="join_requests">Richieste di partecipazione</string>
     <string name="keep">Mantieni</string>
     <string name="keep_editing">Continua a modificare</string>
+    <string name="session_save_question">Salvare gli allenamenti della sessione?</string>
+    <string name="session_save_info">Controlla i clienti prima di salvare:\n%1$s</string>
+    <string name="session_save_starts">inizia ora</string>
+    <string name="session_save_completed">salvato come completato</string>
+    <string name="session_save_planned">pianificato</string>
+    <string name="session_save_session_times">riceve l\'orario della sessione %1$s</string>
     <string name="training_autosaved_question">Gli allenamenti sono salvati e in corso</string>
     <string name="training_autosaved_info">Sono stati salvati da soli quando il telefono era bloccato o l\'app chiusa: %1$s. Mantienili se l\'allenamento si sta svolgendo, altrimenti eliminali.</string>
     <string name="training_autosaved_keep">Mantieni allenamenti</string>

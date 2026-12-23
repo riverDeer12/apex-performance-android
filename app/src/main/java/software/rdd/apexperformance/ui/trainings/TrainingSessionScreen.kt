@@ -186,6 +186,37 @@ class TrainingSessionScreen private constructor(
 
     private var isConfirmingAutosaved by mutableStateOf(false)
 
+    // Save of a session with new trainings asks first (TrainingSession.needsSaveConfirmation).
+    private var isConfirmingSave by mutableStateOf(false)
+
+    private val newParticipants: List<TrainingSession.Participant>
+        get() = session.participants.filter { existing[it.id] == null }
+
+    // "Ana Anić: starts now", one line per new training.
+    private fun saveSummary(): String {
+        val context = ApexApp.appContext
+        val start = session.startedAt
+        val sessionEnded = start != null && endedAt != null
+        return newParticipants.joinToString("\n") { participant ->
+            val form = forms[participant.id]
+            val kind = TrainingSession.saveKind(
+                completes = form?.completesOnSave == true,
+                starts = form?.startsWithSession == true,
+                sessionEnded = sessionEnded
+            )
+            val what = when (kind) {
+                TrainingSession.SaveKind.STARTS -> context.getString(R.string.session_save_starts)
+                TrainingSession.SaveKind.COMPLETED -> context.getString(R.string.session_save_completed)
+                TrainingSession.SaveKind.PLANNED -> context.getString(R.string.session_save_planned)
+                TrainingSession.SaveKind.SESSION_TIMES -> context.getString(
+                    R.string.session_save_session_times,
+                    "${DateFormats.time(start!!)}–${DateFormats.time(endedAt!!)}"
+                )
+            }
+            "${participant.fullName}: $what"
+        }
+    }
+
     override fun handlesBack(): Boolean {
         if (hasUnsavedChanges || autosavedNew.isEmpty()) return false
         isConfirmingAutosaved = true
@@ -306,6 +337,18 @@ class TrainingSessionScreen private constructor(
         }
 
         if (isConfirmingAutosaved) AutosavedDialog(navigator)
+
+        if (isConfirmingSave) {
+            ConfirmDialog(
+                title = stringResource(R.string.session_save_question),
+                message = stringResource(R.string.session_save_info, saveSummary()),
+                confirmText = stringResource(R.string.save),
+                dismissText = stringResource(R.string.keep_editing),
+                destructive = false,
+                onConfirm = { launch { saveAll(navigator, confirmed = true) } },
+                onDismiss = { isConfirmingSave = false }
+            )
+        }
 
         removing?.takeIf { existing[it.id] != null }?.let { participant ->
             RemoveSavedDialog(participant, existing.getValue(participant.id))
@@ -713,7 +756,7 @@ class TrainingSessionScreen private constructor(
     // Saves every training (again, also those saved by an earlier try, so
     // later changes aren't lost). All saved: the form closes; otherwise the
     // first one not saved is shown with its error.
-    private suspend fun saveAll(navigator: Navigator) {
+    private suspend fun saveAll(navigator: Navigator, confirmed: Boolean = false) {
         if (isSaving) return
         val incomplete = session.firstIncomplete(session.participants.associate { it.id to forms[it.id]?.problem })
         if (incomplete != null) {
@@ -724,6 +767,10 @@ class TrainingSessionScreen private constructor(
             return
         }
         if (!canSave) return
+        if (!confirmed && TrainingSession.needsSaveConfirmation(session.isShared, newParticipants.size)) {
+            isConfirmingSave = true
+            return
+        }
         isSaving = true
         val starting = forms.values.any { it.startsWithSession }
         try {

@@ -287,6 +287,12 @@
     <string name="join_requests">Teilnahmeanfragen</string>
     <string name="keep">Behalten</string>
     <string name="keep_editing">Weiter bearbeiten</string>
+    <string name="session_save_question">Trainings der Sitzung speichern?</string>
+    <string name="session_save_info">Prüfen Sie die Kunden vor dem Speichern:\n%1$s</string>
+    <string name="session_save_starts">beginnt jetzt</string>
+    <string name="session_save_completed">wird als abgeschlossen gespeichert</string>
+    <string name="session_save_planned">geplant</string>
+    <string name="session_save_session_times">erhält die Zeit der Sitzung %1$s</string>
     <string name="training_autosaved_question">Die Trainings sind gespeichert und laufen</string>
     <string name="training_autosaved_info">Sie wurden automatisch gespeichert, als das Telefon gesperrt oder die App verlassen wurde: %1$s. Behalten Sie sie, wenn das Training stattfindet, sonst löschen Sie sie.</string>
     <string name="training_autosaved_keep">Trainings behalten</string>

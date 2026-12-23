@@ -308,6 +308,9 @@ class TrainingFormScreen private constructor(
     // Not planned and not completed: started with the session's time.
     internal val startsWithSession: Boolean get() = startsOnSave
 
+    // Marked as completed: saved as a completed training.
+    internal val completesOnSave: Boolean get() = isCompleted
+
     // The training exists on the server (autosaved or saved).
     internal val savedTrainingId: String? get() = serverTrainingId
 
