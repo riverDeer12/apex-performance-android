@@ -287,6 +287,12 @@
     <string name="join_requests">Zahtjevi za pridruživanje</string>
     <string name="keep">Zadrži</string>
     <string name="keep_editing">Nastavi uređivati</string>
+    <string name="session_save_question">Spremiti treninge sesije?</string>
+    <string name="session_save_info">Provjerite klijente prije spremanja:\n%1$s</string>
+    <string name="session_save_starts">počinje sada</string>
+    <string name="session_save_completed">sprema se kao završen</string>
+    <string name="session_save_planned">planiran</string>
+    <string name="session_save_session_times">dobiva vrijeme sesije %1$s</string>
     <string name="training_autosaved_question">Treninzi su spremljeni i traju</string>
     <string name="training_autosaved_info">Spremljeni su sami kad je mobitel zaključan ili je aplikacija zatvorena: %1$s. Zadržite ih ako se trening održava, inače ih obrišite.</string>
     <string name="training_autosaved_keep">Zadrži treninge</string>

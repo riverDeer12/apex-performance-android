@@ -301,4 +301,30 @@ class TrainingSessionTest {
 
         assertNull(session.firstIncomplete(mapOf(ana.id to null, marko.id to null, ivan.id to null)))
     }
+
+    @Test
+    fun saveOfASessionWithNewTrainingsAsksFirst() {
+        // A new session of two clients (21.12.2026: saved for the wrong clients).
+        assertTrue(TrainingSession.needsSaveConfirmation(isShared = true, newTrainings = 2))
+        // A client added to a saved session.
+        assertTrue(TrainingSession.needsSaveConfirmation(isShared = true, newTrainings = 1))
+        // Saved trainings only edited, or a training on its own: saved without asking.
+        assertFalse(TrainingSession.needsSaveConfirmation(isShared = true, newTrainings = 0))
+        assertFalse(TrainingSession.needsSaveConfirmation(isShared = false, newTrainings = 1))
+    }
+
+    @Test
+    fun theConfirmationSaysWhatHappensToEachTraining() {
+        assertEquals(TrainingSession.SaveKind.STARTS,
+            TrainingSession.saveKind(completes = false, starts = true, sessionEnded = false))
+        assertEquals(TrainingSession.SaveKind.COMPLETED,
+            TrainingSession.saveKind(completes = true, starts = false, sessionEnded = false))
+        assertEquals(TrainingSession.SaveKind.PLANNED,
+            TrainingSession.saveKind(completes = false, starts = false, sessionEnded = false))
+        // Added to an ended session: it gets the session's time, whatever the form says.
+        assertEquals(TrainingSession.SaveKind.SESSION_TIMES,
+            TrainingSession.saveKind(completes = true, starts = false, sessionEnded = true))
+        assertEquals(TrainingSession.SaveKind.SESSION_TIMES,
+            TrainingSession.saveKind(completes = false, starts = true, sessionEnded = true))
+    }
 }
