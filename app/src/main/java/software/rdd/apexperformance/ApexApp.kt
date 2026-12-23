@@ -6,9 +6,11 @@ import android.app.NotificationManager
 import android.content.Context
 import software.rdd.apexperformance.core.auth.AuthManager
 import software.rdd.apexperformance.core.network.ApexMessagingService
+import software.rdd.apexperformance.core.network.DemoAPI
 import software.rdd.apexperformance.core.network.OfflineTrainingQueue
 import software.rdd.apexperformance.core.util.AppLanguage
 import software.rdd.apexperformance.core.util.AppearanceSettings
+import software.rdd.apexperformance.core.util.TestLab
 
 class ApexApp : Application() {
 
@@ -16,6 +18,9 @@ class ApexApp : Application() {
         super.onCreate()
         appContext = applicationContext
         app = this
+
+        // On Google's test devices the app runs with demo data and never calls the API.
+        if (TestLab.isRunning(this)) DemoAPI.enableForTestLab()
 
         AppearanceSettings.init(this)
         AuthManager.init(this)

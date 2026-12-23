@@ -30,10 +30,11 @@ import java.util.Base64
 import java.util.Locale
 import java.util.UUID
 
-// Store screenshots without real people's data, in debug builds only (this
-// file is in the debug source set, release builds don't contain it).
-// Switched on by the screenshot test (DemoAPI.isEnabled = true): every request
-// to the API host is then answered on the device with invented data: coach
+// The app without real people's data: for store screenshots (switched on by the
+// screenshot tests) and on Google's test devices (Firebase Test Lab, which runs
+// Google Play's pre-launch report on every upload; see TestLab). When on, every
+// request to the API host is answered on the device and none reaches the API,
+// with invented data: coach
 // Luka Marić and his clients, Ana Kovač being the demo client. The same people,
 // trainings and messages as DemoAPI on iOS, with the texts people write
 // (chat, notes, goal, reviews...) in the app's language.
@@ -41,6 +42,28 @@ object DemoAPI {
 
     @Volatile
     var isEnabled: Boolean = false
+
+    // A login with neither "coach" nor "client" in the username is the coach:
+    // Google's test robot signs in with the review account, whatever its name.
+    @Volatile
+    var coachByDefault: Boolean = false
+
+    // Google's test devices: since 21.12.2026, when the pre-launch report signed in to
+    // the production API with the review account and saved trainings for real clients.
+    fun enableForTestLab() {
+        coachByDefault = true
+        isEnabled = true
+    }
+
+    internal fun loginRole(username: String): Role {
+        val name = username.lowercase(Locale.ROOT)
+        return when {
+            "coach" in name -> Role.COACH
+            "client" in name -> Role.CLIENT
+            coachByDefault -> Role.COACH
+            else -> Role.CLIENT
+        }
+    }
 
     // Language of the demo texts ("hr", "en", "it", "de"); null follows the app's language.
     @Volatile
@@ -1759,10 +1782,9 @@ private class Fixtures(private val role: DemoAPI.Role, private val language: Str
         // The chat hub (SignalR) isn't faked, it fails quietly and retries.
         if (segments.firstOrNull() == "hubs") return DemoAPI.Reply.notFound
 
-        // Login: a username with "coach" in it is the coach, any other Ana.
+        // Login: a username with "coach" in it is the coach, any other Ana (DemoAPI.loginRole).
         if (route("POST", "authentication/login") != null) {
-            val username = input.string("username").orEmpty().lowercase(Locale.ROOT)
-            return ok(json("token" to DemoAPI.token(if ("coach" in username) DemoAPI.Role.COACH else DemoAPI.Role.CLIENT)))
+            return ok(json("token" to DemoAPI.token(DemoAPI.loginRole(input.string("username").orEmpty()))))
         }
 
         // Cooperation rules: the coach has none to accept, Ana accepted them.
