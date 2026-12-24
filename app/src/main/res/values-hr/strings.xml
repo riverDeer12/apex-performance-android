@@ -802,4 +802,15 @@
     <string name="training_import_skipped">Nije uvezeno treninga: %d</string>
     <string name="training_import_row">Redak %d</string>
     <string name="training_import_template_saved">Predložak je spremljen.</string>
+    <string name="session_not_started">Nije započeto</string>
+    <string name="session_not_started_hint">Trening još nije započeo. Započni ga kad klijent stvarno krene: do tada se ništa ne sprema ni ne šalje klijentu.</string>
+    <string name="session_start_many">Započni sesiju (%1$d)</string>
+    <string name="session_start_question">Započeti sesiju?</string>
+    <string name="training_start_question">Započeti trening?</string>
+    <string name="session_start_info">Trening počinje sada (%1$s) za: %2$s.</string>
+    <string name="session_start_confirm">Započni</string>
+    <string name="late_join_question">Dodati %1$s u sesiju koja traje od %2$s?</string>
+    <string name="late_join_info">Trening mu počinje sada, osim ako trenira od početka sesije.</string>
+    <string name="late_join_now">Počinje sada</string>
+    <string name="late_join_from_start">Od početka sesije</string>
 </resources>

@@ -798,4 +798,15 @@
     <string name="training_import_skipped">Nicht importierte Trainings: %d</string>
     <string name="training_import_row">Zeile %d</string>
     <string name="training_import_template_saved">Vorlage gespeichert.</string>
+    <string name="session_not_started">Nicht gestartet</string>
+    <string name="session_not_started_hint">Das Training hat noch nicht begonnen. Starte es, wenn der Kunde wirklich anfängt: bis dahin wird nichts gespeichert oder an den Kunden gesendet.</string>
+    <string name="session_start_many">Session starten (%1$d)</string>
+    <string name="session_start_question">Session starten?</string>
+    <string name="training_start_question">Training starten?</string>
+    <string name="session_start_info">Das Training beginnt jetzt (%1$s) für: %2$s.</string>
+    <string name="session_start_confirm">Starten</string>
+    <string name="late_join_question">%1$s zur Session hinzufügen, die seit %2$s läuft?</string>
+    <string name="late_join_info">Das Training beginnt jetzt, außer der Kunde trainiert seit Beginn der Session.</string>
+    <string name="late_join_now">Beginnt jetzt</string>
+    <string name="late_join_from_start">Ab Beginn der Session</string>
 </resources>

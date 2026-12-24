@@ -802,4 +802,15 @@
     <string name="training_import_skipped">Allenamenti non importati: %d</string>
     <string name="training_import_row">Riga %d</string>
     <string name="training_import_template_saved">Modello salvato.</string>
+    <string name="session_not_started">Non iniziato</string>
+    <string name="session_not_started_hint">L\'allenamento non è ancora iniziato. Avvialo quando il cliente inizia davvero: fino ad allora non si salva né si invia nulla al cliente.</string>
+    <string name="session_start_many">Avvia sessione (%1$d)</string>
+    <string name="session_start_question">Avviare la sessione?</string>
+    <string name="training_start_question">Avviare l\'allenamento?</string>
+    <string name="session_start_info">L\'allenamento inizia ora (%1$s) per: %2$s.</string>
+    <string name="session_start_confirm">Avvia</string>
+    <string name="late_join_question">Aggiungere %1$s alla sessione in corso dalle %2$s?</string>
+    <string name="late_join_info">Il suo allenamento inizia ora, a meno che non si alleni dall\'inizio della sessione.</string>
+    <string name="late_join_now">Inizia ora</string>
+    <string name="late_join_from_start">Dall\'inizio della sessione</string>
 </resources>

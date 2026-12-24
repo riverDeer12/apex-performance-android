@@ -799,4 +799,15 @@
     <string name="training_import_skipped">Trainings not imported: %d</string>
     <string name="training_import_row">Row %d</string>
     <string name="training_import_template_saved">Template saved.</string>
+    <string name="session_not_started">Not started</string>
+    <string name="session_not_started_hint">The training hasn\'t started. Start it when the client really begins: until then nothing is saved or sent to the client.</string>
+    <string name="session_start_many">Start session (%1$d)</string>
+    <string name="session_start_question">Start the session?</string>
+    <string name="training_start_question">Start the training?</string>
+    <string name="session_start_info">The training starts now (%1$s) for: %2$s.</string>
+    <string name="session_start_confirm">Start</string>
+    <string name="late_join_question">Add %1$s to the session running since %2$s?</string>
+    <string name="late_join_info">Their training starts now, unless they have been training since the start of the session.</string>
+    <string name="late_join_now">Starts now</string>
+    <string name="late_join_from_start">From the session\'s start</string>
 </resources>

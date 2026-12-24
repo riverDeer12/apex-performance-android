@@ -421,7 +421,13 @@ class TrainingFormScreen private constructor(
             footer = if (!isTemplate && canBePlanned) {
                 {
                     Text(
-                        stringResource(if (isPlannedNow) R.string.planned_training_hint else R.string.starts_on_save_hint),
+                        stringResource(
+                            when {
+                                isPlannedNow -> R.string.planned_training_hint
+                                session != null && runningStart == null -> R.string.session_not_started_hint
+                                else -> R.string.starts_on_save_hint
+                            }
+                        ),
                         style = ApexText.footnote,
                         color = ApexColors.secondaryLabel
                     )
@@ -1345,7 +1351,9 @@ class TrainingFormScreen private constructor(
     // A training not marked as planned starts when it is saved, so its
     // time is measured without another tap.
     private val startsOnSave: Boolean
-        get() = !isTemplate && canBePlanned && !isPlannedNow
+        // In a session it starts only once the coach tapped Start (TrainingSessionScreen):
+        // before that, Save keeps it planned and nothing runs.
+        get() = !isTemplate && canBePlanned && !isPlannedNow && (session == null || runningStart != null)
 
     // Saves the running new training as in progress when the app goes to the
     // background (locked phone, another app), so nothing is lost if the app is
@@ -1363,8 +1371,9 @@ class TrainingFormScreen private constructor(
                 note = note.trim().ifEmpty { null },
                 isCompleted = false,
                 exercises = exercises.filter { it.isValid }.mapNotNull { it.request },
-                // The client hears about the new training once.
-                notifyClient = autosaved == null && notifyClient,
+                // Saved without the coach's Save: the client is told only by Save (since 23.12.2026,
+                // after a session saved in the background started two clients' trainings).
+                notifyClient = false,
                 sessionId = session?.sessionId?.invoke()
             )
             val knownId = autosaved?.id ?: OfflineTrainingQueue.knownTrainingId(offlineKey)
@@ -1382,7 +1391,6 @@ class TrainingFormScreen private constructor(
             when (val result = OfflineTrainingQueue.submit(entry)) {
                 is SendResult.Synced -> {
                     autosaved = result.training
-                    notifyClient = false
                     // Nothing to discard any more: it is saved.
                     initialState = formState()
                     onSaved?.invoke(result.training)
