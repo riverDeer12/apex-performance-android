@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material3.DropdownMenu
@@ -65,6 +66,7 @@ import software.rdd.apexperformance.core.util.ToastType
 import software.rdd.apexperformance.model.Client
 import software.rdd.apexperformance.model.Training
 import software.rdd.apexperformance.model.TrainingSession
+import software.rdd.apexperformance.ui.components.ApexPrimaryButton
 import software.rdd.apexperformance.ui.components.ConfirmDialog
 import software.rdd.apexperformance.ui.components.SaveAction
 import software.rdd.apexperformance.ui.components.ScrollScreen
@@ -146,6 +148,21 @@ class TrainingSessionScreen private constructor(
 
     private var isSaving by mutableStateOf(false)
     private var isAddingClient by mutableStateOf(false)
+
+    // Start asks first and names every client whose training starts.
+    private var isConfirmingStart by mutableStateOf(false)
+    // When clients added to a running session started, by participant (they start when added).
+    private var joinedAt by mutableStateOf<Map<String, Instant>>(emptyMap())
+    // A client chosen while the session runs: added once the coach says when their training starts.
+    private var joining by mutableStateOf<Client?>(null)
+
+    // A new session not started yet: its trainings start with Start, not when a name is written.
+    private val canStart: Boolean
+        get() = session.startedAt == null && existing.isEmpty() && !isSaving
+
+    private fun start() {
+        session = session.starting(Instant.now())
+    }
     private var removing by mutableStateOf<TrainingSession.Participant?>(null)
     // All trainings, loaded once a client is added, for their "last time" sets.
     private var allTrainings: List<Training>? = null
@@ -164,9 +181,11 @@ class TrainingSessionScreen private constructor(
             TrainingFormScreen(participant.clientId, history = history, onSaved = onSaved)
         }
         form.session = TrainingFormScreen.SessionHooks(
-            startedAt = { session.startedAt },
+            // A client added to a running session starts when added, unless the coach chose the session's start.
+            startedAt = { joinedAt[participant.id] ?: session.startedAt },
             isShared = { session.isShared },
-            onStart = { session = session.starting(Instant.now()) },
+            // Writing a name no longer starts the training: only Start does (isConfirmingStart).
+            onStart = {},
             sessionId = { if (session.isShared) sessionKey else null },
             onExercises = { list -> session = session.notingExercises(list, participant.id) }
         )
@@ -338,6 +357,51 @@ class TrainingSessionScreen private constructor(
 
         if (isConfirmingAutosaved) AutosavedDialog(navigator)
 
+        if (isConfirmingStart) {
+            ConfirmDialog(
+                title = stringResource(if (session.isShared) R.string.session_start_question else R.string.training_start_question),
+                message = stringResource(
+                    R.string.session_start_info,
+                    DateFormats.time(Instant.now()),
+                    session.participants.joinToString(", ") { it.fullName }
+                ),
+                confirmText = stringResource(R.string.session_start_confirm),
+                destructive = false,
+                onConfirm = { start() },
+                onDismiss = { isConfirmingStart = false }
+            )
+        }
+
+        joining?.let { client ->
+            val start = session.startedAt
+            AlertDialog(
+                onDismissRequest = { joining = null },
+                containerColor = ApexColors.background,
+                title = {
+                    Text(
+                        stringResource(R.string.late_join_question, "${client.firstName} ${client.lastName}".trim(), start?.let { DateFormats.time(it) }.orEmpty()),
+                        style = ApexText.headline
+                    )
+                },
+                text = { Text(stringResource(R.string.late_join_info), style = ApexText.subheadline, color = ApexColors.secondaryLabel) },
+                confirmButton = {
+                    TextButton(onClick = {
+                        joining = null
+                        launch { addClient(client, startsNow = true) }
+                    }) { Text(stringResource(R.string.late_join_now), color = ApexColors.main, fontWeight = FontWeight.SemiBold) }
+                },
+                dismissButton = {
+                    Row {
+                        TextButton(onClick = { joining = null }) { Text(stringResource(R.string.cancel), color = ApexColors.main) }
+                        TextButton(onClick = {
+                            joining = null
+                            launch { addClient(client, startsNow = false) }
+                        }) { Text(stringResource(R.string.late_join_from_start), color = ApexColors.main) }
+                    }
+                }
+            )
+        }
+
         if (isConfirmingSave) {
             ConfirmDialog(
                 title = stringResource(R.string.session_save_question),
@@ -391,7 +455,9 @@ class TrainingSessionScreen private constructor(
                         )
                     }
                     val start = session.startedAt
-                    if (start != null && endedAt != null) {
+                    if (start == null && canStart) {
+                        Text(stringResource(R.string.session_not_started), style = ApexText.footnote, color = ApexColors.secondaryLabel)
+                    } else if (start != null && endedAt != null) {
                         // An ended session (edited later): its times.
                         Text(
                             "${DateFormats.time(start)}–${DateFormats.time(endedAt)}",
@@ -406,6 +472,7 @@ class TrainingSessionScreen private constructor(
                     Switcher()
                     AddClientButton(navigator, compact = true)
                 }
+                if (canStart) StartButton()
             }
         } else {
             // One client: whose training it is, and another client can join.
@@ -418,7 +485,20 @@ class TrainingSessionScreen private constructor(
                 UserNameLabel(session.leader.fullName, session.leader.pictureUrl, modifier = Modifier.weight(1f))
                 AddClientButton(navigator, compact = false)
             }
+            if (canStart) {
+                Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) { StartButton() }
+            }
         }
+    }
+
+    // Starts the session's trainings: the only way they start (not by writing a name).
+    @Composable
+    private fun StartButton() {
+        ApexPrimaryButton(
+            if (session.isShared) stringResource(R.string.session_start_many, session.participants.size)
+            else stringResource(R.string.start_training),
+            icon = Icons.Filled.PlayArrow
+        ) { isConfirmingStart = true }
     }
 
     @Composable
@@ -589,12 +669,14 @@ class TrainingSessionScreen private constructor(
         navigator.push(
             ClientListScreen(R.string.add_client_to_session) { listNavigator, client ->
                 listNavigator.pop()
-                launch { addClient(client) }
+                // Into a running new session: the coach says when the client's training starts.
+                if (session.startedAt != null && endedAt == null && !session.contains(client.id)) joining = client
+                else launch { addClient(client, startsNow = false) }
             }
         )
     }
 
-    private suspend fun addClient(client: Client) {
+    private suspend fun addClient(client: Client, startsNow: Boolean) {
         if (session.contains(client.id)) {
             ToastManager.show(R.string.client_already_in_session, ToastType.INFO)
             return
@@ -611,6 +693,7 @@ class TrainingSessionScreen private constructor(
             }
             val participant = TrainingSession.Participant(client.id, client.firstName, client.lastName, client.pictureUrl)
             val added = session.adding(participant) ?: return
+            if (startsNow) joinedAt = joinedAt + (participant.id to Instant.now())
             forms = forms + (participant.id to makeForm(participant, trainings.filter { it.client.id == client.id }, null))
             session = added
         } finally {

@@ -6,18 +6,18 @@
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
 - **Verzija:** 1.54 (53)
-- **Zadnje ažurirano:** 2026-12-23
+- **Zadnje ažurirano:** 2026-12-24
 
 ## Zadnje isporučeno
+- 2026-12-24 Sesija počinje tek gumbom Započni (s potvrdom), ne upisom naziva; kasno dodan klijent počinje kad je dodan; spremanje u pozadini ne šalje obavijest klijentu; za sljedeću verziju
 - 2026-12-23 Na Googleovim testnim uređajima (pre-launch report, Firebase Test Lab) aplikacija radi s demo podacima i ne šalje ništa na API; za sljedeću verziju
 - 2026-12-23 Spremanje sesije s novim treninzima prvo pita i navodi svakog klijenta i što se sprema (počinje sada, završen, vrijeme sesije); za sljedeću verziju
 - 2026-12-22 1.54 (53): ispravak sesije treninga (dodani klijent se ne sprema i ne pokreće sam); na interno i zatvoreno testiranje
 - 2026-12-22 Ispravak (za 1.54): klijent dodan u spremljenu sesiju više se ne sprema i ne pokreće sam u pozadini sa starim vremenom ni s kopiranim vježbama; natrag pita što sa sam spremljenim treninzima
 - 2026-12-21 1.53 (52): kalendar i uvoz treninga trenera kao klijenta; na internom i zatvorenom testiranju
-- 2026-12-21 Trener kao klijent: mjesečni kalendar treninga (i planirani) te uvoz treninga iz Excela/CSV-a s predloškom; API uvoz je u produkciji od 21. 12.
 
 ## Čeka
-- Potvrda prije spremanja sesije i demo podaci na Googleovim testnim uređajima su u kodu, nisu u izdanju: idu u sljedeću verziju (izdanje na vlasniku).
+- Potvrda prije spremanja sesije, Započni sesiju i demo podaci na Googleovim testnim uređajima su u kodu, nisu u izdanju: idu u sljedeću verziju (izdanje na vlasniku).
 - Play Console i App Store Connect: prijavu za recenziju zamijeniti demo računom umjesto superadmina, zatim promijeniti lozinku superadmina (na vlasniku).
 - 1.54 je na internom i zatvorenom testiranju na Google Playu; za objavu u produkciji treba dovoljno testera (na vlasniku).
 
