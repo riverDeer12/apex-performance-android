@@ -813,4 +813,14 @@
     <string name="late_join_info">Il suo allenamento inizia ora, a meno che non si alleni dall\'inizio della sessione.</string>
     <string name="late_join_now">Inizia ora</string>
     <string name="late_join_from_start">Dall\'inizio della sessione</string>
+    <string name="training_ended_toast">L\'allenamento è terminato.</string>
+    <string name="start_session_question">Avviare l\'allenamento per tutta la sessione?</string>
+    <string name="end_session_question">Terminare la sessione?</string>
+    <string name="end_session_info">L\'allenamento termina ora (%1$s) per: %2$s.</string>
+    <string name="clear_times_question">Eliminare l\'orario dell\'allenamento?</string>
+    <string name="clear_times_info">Inizio e fine vengono eliminati per: %1$s.</string>
+    <string name="clear_times_heart_rate">Viene eliminata anche la frequenza cardiaca letta dal telefono del cliente, e non si può recuperare.</string>
+    <string name="end_session_count">Termina sessione (%1$d)</string>
+    <string name="training_ended_at">Allenamento terminato alle %1$s.</string>
+    <string name="session_ended_at">Gli allenamenti della sessione (%2$d) sono terminati alle %1$s.</string>
 </resources>

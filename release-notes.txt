@@ -3,3 +3,5 @@ Novosti:
 - Klijent dodan u sesiju koja traje počinje kad je dodan, osim ako odabereš početak sesije.
 - Prije spremanja sesije aplikacija navodi svakog klijenta i što se sprema.
 - Klijent dobiva obavijest samo kad spremiš trening, ne kad se sam spremi u pozadini.
+- Započni, Završi i Poništi vrijeme na treningu iz sesije prvo pitaju i navode sve klijente; Započni i Završi može se poništiti.
+- Obavijest o treningu koji traje kaže „Završi sesiju (N)”, a nakon završetka nudi Poništi.

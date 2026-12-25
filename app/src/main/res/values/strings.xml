@@ -810,4 +810,14 @@
     <string name="late_join_info">Their training starts now, unless they have been training since the start of the session.</string>
     <string name="late_join_now">Starts now</string>
     <string name="late_join_from_start">From the session\'s start</string>
+    <string name="training_ended_toast">The training has ended.</string>
+    <string name="start_session_question">Start the training for the whole session?</string>
+    <string name="end_session_question">End the session?</string>
+    <string name="end_session_info">The training ends now (%1$s) for: %2$s.</string>
+    <string name="clear_times_question">Delete the training\'s time?</string>
+    <string name="clear_times_info">The start and end are deleted for: %1$s.</string>
+    <string name="clear_times_heart_rate">The heart rate read from the client\'s phone is deleted too and can\'t be brought back.</string>
+    <string name="end_session_count">End session (%1$d)</string>
+    <string name="training_ended_at">Training ended at %1$s.</string>
+    <string name="session_ended_at">The session\'s trainings (%2$d) ended at %1$s.</string>
 </resources>
