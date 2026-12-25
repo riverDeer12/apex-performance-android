@@ -90,6 +90,9 @@
         <receiver
             android:name=".core.network.EndTrainingReceiver"
             android:exported="false" />
+        <receiver
+            android:name=".core.network.UndoEndTrainingReceiver"
+            android:exported="false" />
 
         <!-- Home screen widget: next appointment, package or pending requests. -->
         <receiver

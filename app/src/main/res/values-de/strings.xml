@@ -809,4 +809,14 @@
     <string name="late_join_info">Das Training beginnt jetzt, außer der Kunde trainiert seit Beginn der Session.</string>
     <string name="late_join_now">Beginnt jetzt</string>
     <string name="late_join_from_start">Ab Beginn der Session</string>
+    <string name="training_ended_toast">Das Training ist beendet.</string>
+    <string name="start_session_question">Training für die ganze Session starten?</string>
+    <string name="end_session_question">Session beenden?</string>
+    <string name="end_session_info">Das Training endet jetzt (%1$s) für: %2$s.</string>
+    <string name="clear_times_question">Trainingszeit löschen?</string>
+    <string name="clear_times_info">Start und Ende werden gelöscht für: %1$s.</string>
+    <string name="clear_times_heart_rate">Auch die vom Handy des Kunden gelesene Herzfrequenz wird gelöscht und lässt sich nicht wiederherstellen.</string>
+    <string name="end_session_count">Session beenden (%1$d)</string>
+    <string name="training_ended_at">Training beendet um %1$s.</string>
+    <string name="session_ended_at">Die Trainings der Session (%2$d) endeten um %1$s.</string>
 </resources>

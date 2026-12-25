@@ -813,4 +813,14 @@
     <string name="late_join_info">Trening mu počinje sada, osim ako trenira od početka sesije.</string>
     <string name="late_join_now">Počinje sada</string>
     <string name="late_join_from_start">Od početka sesije</string>
+    <string name="training_ended_toast">Trening je završen.</string>
+    <string name="start_session_question">Započeti trening za cijelu sesiju?</string>
+    <string name="end_session_question">Završiti sesiju?</string>
+    <string name="end_session_info">Trening završava sada (%1$s) za: %2$s.</string>
+    <string name="clear_times_question">Obrisati vrijeme treninga?</string>
+    <string name="clear_times_info">Brišu se početak i kraj za: %1$s.</string>
+    <string name="clear_times_heart_rate">Briše se i puls očitan s klijentova mobitela, koji se ne može vratiti.</string>
+    <string name="end_session_count">Završi sesiju (%1$d)</string>
+    <string name="training_ended_at">Trening je završen u %1$s.</string>
+    <string name="session_ended_at">Treninzi sesije (%2$d) završeni su u %1$s.</string>
 </resources>

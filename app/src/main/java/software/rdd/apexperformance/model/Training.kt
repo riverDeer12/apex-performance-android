@@ -145,7 +145,7 @@ data class Training(
     }
 
     @Serializable
-    private data class CompletionRequest(val isCompleted: Boolean)
+    internal data class CompletionRequest(val isCompleted: Boolean)
 
     @Serializable
     private data class CompletionResponse(val isCompleted: Boolean, val completedAt: IsoInstant? = null)
@@ -156,6 +156,16 @@ data class Training(
             ApiClient.request<TimesRequest, TimesResponse>(
                 "trainings/$id/times", HttpMethod.PUT,
                 TimesRequest(startedAt.toString(), java.time.Instant.now().toString(), onlyIfRunning = true)
+            )
+        }
+
+        // "Undo" of an end from the reminder: running again from its start, not completed.
+        suspend fun undoEndFromReminder(id: String, startedAt: java.time.Instant) {
+            ApiClient.request<TimesRequest, TimesResponse>(
+                "trainings/$id/times", HttpMethod.PUT, TimesRequest(startedAt.toString(), null)
+            )
+            ApiClient.request<CompletionRequest, CompletionResponse>(
+                "trainings/$id/completion", HttpMethod.PUT, CompletionRequest(false)
             )
         }
 

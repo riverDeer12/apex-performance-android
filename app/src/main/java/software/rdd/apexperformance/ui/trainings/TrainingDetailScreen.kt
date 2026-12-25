@@ -114,6 +114,22 @@ class TrainingDetailScreen(
     private var showSaveAsTemplate by mutableStateOf(false)
     private var templateName by mutableStateOf("")
     private var isSavingTimes by mutableStateOf(false)
+
+    // Start, End or Clear of a training of a session changes every training of the session:
+    // asked first, naming the clients (since 23.12.2026). Null while nothing is asked.
+    private var pendingTimes by mutableStateOf<PendingTimes?>(null)
+
+    private class PendingTimes(
+        val startedAt: Instant?,
+        val endedAt: Instant?,
+        // The session's trainings that change, this one first.
+        val trainings: List<Training>
+    ) {
+        val clears: Boolean get() = startedAt == null
+        // Changed times delete the heart rate, which can't be brought back.
+        val losesHeartRate: Boolean get() = clears && trainings.any { it.heartRate != null }
+        val names: String get() = trainings.joinToString(", ") { it.client.fullName }
+    }
     // The client reading the heart rate from Health Connect.
     private var isReadingHealth by mutableStateOf(false)
     private var hasNoMeasurements by mutableStateOf(false)
@@ -186,6 +202,8 @@ class TrainingDetailScreen(
                 }
             }
         }
+
+        pendingTimes?.let { TimesDialog(it) }
 
         if (showDeleteDialog) {
             ConfirmDialog(
@@ -274,19 +292,19 @@ class TrainingDetailScreen(
                             stringResource(R.string.start_training),
                             icon = Icons.Filled.PlayArrow,
                             isLoading = isSavingTimes
-                        ) { launch { saveTimes(Instant.now(), null) } }
+                        ) { launch { askTimes(Instant.now(), null) } }
                         endedAt == null -> ApexPrimaryButton(
                             stringResource(R.string.end_training),
                             icon = Icons.Filled.Stop,
                             isLoading = isSavingTimes
-                        ) { launch { saveTimes(startedAt, Instant.now()) } }
+                        ) { launch { askTimes(startedAt, Instant.now()) } }
                     }
                     if (startedAt != null) {
                         Text(
                             stringResource(R.string.clear_training_times),
                             style = ApexText.footnote.copy(fontWeight = FontWeight.SemiBold),
                             color = ApexColors.red,
-                            modifier = Modifier.clickable(enabled = !isSavingTimes) { launch { saveTimes(null, null) } }
+                            modifier = Modifier.clickable(enabled = !isSavingTimes) { launch { askTimes(null, null) } }
                         )
                     }
                 }
@@ -381,33 +399,103 @@ class TrainingDetailScreen(
         }
     }
 
-    private suspend fun saveTimes(startedAt: Instant?, endedAt: Instant?) {
+    // Start and End of a training on its own happen at once (with Undo); of a session, and
+    // Clear always, they are asked first with every client named.
+    private suspend fun askTimes(startedAt: Instant?, endedAt: Instant?) {
+        val others = if (training.sessionId == null) emptyList() else try {
+            Training.loadSession(training.id).filter { it.id != training.id }
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            emptyList()
+        }
+        val pending = PendingTimes(startedAt, endedAt, listOf(training) + others)
+        if (others.isEmpty() && !pending.clears) saveTimes(pending) else pendingTimes = pending
+    }
+
+    @Composable
+    private fun TimesDialog(pending: PendingTimes) {
+        val now = DateFormats.time(Instant.now())
+        ConfirmDialog(
+            title = stringResource(
+                when {
+                    pending.clears -> R.string.clear_times_question
+                    pending.endedAt != null -> R.string.end_session_question
+                    else -> R.string.start_session_question
+                }
+            ),
+            message = buildString {
+                append(
+                    when {
+                        pending.clears -> stringResource(R.string.clear_times_info, pending.names)
+                        pending.endedAt != null -> stringResource(R.string.end_session_info, now, pending.names)
+                        else -> stringResource(R.string.session_start_info, now, pending.names)
+                    }
+                )
+                if (pending.losesHeartRate) append("\n\n").append(stringResource(R.string.clear_times_heart_rate))
+            },
+            confirmText = stringResource(
+                when {
+                    pending.clears -> R.string.clear_training_times
+                    pending.endedAt != null -> R.string.end_training
+                    else -> R.string.start_training
+                }
+            ),
+            destructive = pending.clears,
+            onConfirm = { launch { saveTimes(pending) } },
+            onDismiss = { pendingTimes = null }
+        )
+    }
+
+    // Saves the times of every training of the change; Start and End can be undone for a few
+    // seconds (Clear can't: the heart rate is gone).
+    private suspend fun saveTimes(pending: PendingTimes, isUndo: Boolean = false) {
+        val previous = pending.trainings.map { Triple(it, it.startedAt, it.endedAt) }
         isSavingTimes = true
         try {
-            training = training.settingTimes(startedAt, endedAt)
+            training = training.settingTimes(pending.startedAt, pending.endedAt)
             onSaved?.invoke(training)
-            saveSessionTimes(startedAt, endedAt)
+            saveSessionTimes(pending)
         } catch (e: Exception) {
             showError(e)
+            return
         } finally {
             isSavingTimes = false
         }
+        if (isUndo || pending.clears) return
+        ToastManager.showUndo(if (pending.endedAt != null) R.string.training_ended_toast else R.string.training_started_toast) {
+            launch { undoTimes(previous) }
+        }
+    }
+
+    // Puts back the times the trainings had; an End also made them completed, which goes back too.
+    private suspend fun undoTimes(previous: List<Triple<Training, Instant?, Instant?>>) {
+        isSavingTimes = true
+        var failed = false
+        try {
+            for ((before, startedAt, endedAt) in previous) {
+                try {
+                    var undone = before.settingTimes(startedAt, endedAt)
+                    if (!before.isCompleted && undone.isCompleted) undone = undone.settingCompletion(false)
+                    if (before.id == training.id) training = undone
+                    onSaved?.invoke(undone)
+                } catch (e: Exception) {
+                    if (e is kotlinx.coroutines.CancellationException) throw e
+                    failed = true
+                }
+            }
+        } finally {
+            isSavingTimes = false
+        }
+        if (failed) ToastManager.show(R.string.session_times_not_saved, ToastType.ERROR)
     }
 
     // The other trainings of its session (clients training at the same time)
     // share the time: they get the same start and end.
-    private suspend fun saveSessionTimes(startedAt: Instant?, endedAt: Instant?) {
-        if (training.sessionId == null) return
-        val session = try {
-            Training.loadSession(training.id)
-        } catch (e: Exception) {
-            if (e is kotlinx.coroutines.CancellationException) throw e
-            return
-        }
+    private suspend fun saveSessionTimes(pending: PendingTimes) {
         var failed = false
-        for (other in session.filter { it.id != training.id }) {
+        for (other in pending.trainings.filter { it.id != training.id }) {
             try {
-                onSaved?.invoke(other.settingTimes(startedAt, endedAt))
+                onSaved?.invoke(other.settingTimes(pending.startedAt, pending.endedAt))
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
                 failed = true

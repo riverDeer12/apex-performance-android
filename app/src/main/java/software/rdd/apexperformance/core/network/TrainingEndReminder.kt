@@ -19,6 +19,7 @@ import software.rdd.apexperformance.ApexApp
 import software.rdd.apexperformance.BuildConfig
 import software.rdd.apexperformance.MainActivity
 import software.rdd.apexperformance.R
+import software.rdd.apexperformance.core.util.DateFormats
 import software.rdd.apexperformance.model.Training
 import java.time.Instant
 
@@ -81,8 +82,10 @@ object TrainingEndReminder {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        // In the language picked in the app, like the push texts.
-        val endLabel = ApexApp.appContext.getString(R.string.end_training)
+        // In the language picked in the app, like the push texts. A session's reminder says that
+        // every training of the session ends: "End session (3)".
+        val endLabel = if (content.otherTrainingIds.isEmpty()) ApexApp.appContext.getString(R.string.end_training)
+        else ApexApp.appContext.getString(R.string.end_session_count, content.otherTrainingIds.size + 1)
 
         val notification = NotificationCompat.Builder(context, ApexMessagingService.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
@@ -98,6 +101,40 @@ object TrainingEndReminder {
 
         NotificationManagerCompat.from(context).notify(content.notificationId, notification)
     }
+
+    // After "End" from the reminder: "Ended at 10:12" with Undo, for a few minutes.
+    fun showEnded(context: Context, content: Content) {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED
+        ) return
+        val undo = Intent(context, UndoEndTrainingReceiver::class.java).apply {
+            putExtra(EXTRA_TRAINING_ID, content.trainingId)
+            putExtra(EXTRA_STARTED_AT, content.startedAt.toString())
+            putExtra(EXTRA_TRAINING_IDS, content.otherTrainingIds.joinToString(","))
+        }
+        val undoIntent = PendingIntent.getBroadcast(
+            context, content.notificationId, undo,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val count = content.otherTrainingIds.size + 1
+        val text = ApexApp.appContext.getString(
+            if (count > 1) R.string.session_ended_at else R.string.training_ended_at,
+            DateFormats.time(Instant.now()), count
+        )
+        val notification = NotificationCompat.Builder(context, ApexMessagingService.CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setColor(ContextCompat.getColor(context, R.color.apex_main))
+            .setContentTitle(content.title)
+            .setContentText(text)
+            .setAutoCancel(true)
+            .setTimeoutAfter(UNDO_MINUTES * 60_000L)
+            .addAction(0, ApexApp.appContext.getString(R.string.undo), undoIntent)
+            .build()
+        NotificationManagerCompat.from(context).notify(content.notificationId, notification)
+    }
+
+    // How long the "Undo" of an end from the reminder stays.
+    internal const val UNDO_MINUTES = 5
 
     internal const val EXTRA_TRAINING_ID = "trainingId"
     internal const val EXTRA_STARTED_AT = "startedAt"
@@ -143,9 +180,47 @@ class EndTrainingReceiver : BroadcastReceiver() {
                         }
                     }
                 }
+                // Ended from the lock screen without seeing it: the next notification can undo it.
+                TrainingEndReminder.showEnded(appContext, content)
             } catch (e: Exception) {
                 if (BuildConfig.DEBUG) Log.w("TrainingEndReminder", "Training $trainingId not ended", e)
                 TrainingEndReminder.show(appContext, content)
+            } finally {
+                pending.finish()
+            }
+        }
+    }
+}
+
+// "Undo" of an end from the reminder: the session's trainings run again from their start
+// and aren't completed. Removes the notification; a failed one is left as it is.
+class UndoEndTrainingReceiver : BroadcastReceiver() {
+
+    override fun onReceive(context: Context, intent: Intent) {
+        val trainingId = intent.getStringExtra(TrainingEndReminder.EXTRA_TRAINING_ID) ?: return
+        val startedAt = intent.getStringExtra(TrainingEndReminder.EXTRA_STARTED_AT)
+            ?.let { runCatching { Instant.parse(it) }.getOrNull() } ?: return
+        val ids = listOf(trainingId) +
+            TrainingEndReminder.otherIds(intent.getStringExtra(TrainingEndReminder.EXTRA_TRAINING_IDS), trainingId)
+
+        val pending = goAsync()
+        val appContext = context.applicationContext
+        NotificationManagerCompat.from(appContext).cancel("${TrainingEndReminder.TYPE}:$trainingId".hashCode())
+
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            try {
+                withTimeout(8_000) {
+                    for (id in ids) {
+                        try {
+                            Training.undoEndFromReminder(id, startedAt)
+                        } catch (e: Exception) {
+                            if (e is kotlinx.coroutines.CancellationException) throw e
+                            if (BuildConfig.DEBUG) Log.w("TrainingEndReminder", "End of $id not undone", e)
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                if (BuildConfig.DEBUG) Log.w("TrainingEndReminder", "End not undone", e)
             } finally {
                 pending.finish()
             }
