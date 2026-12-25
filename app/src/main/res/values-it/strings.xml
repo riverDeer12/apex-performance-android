@@ -823,4 +823,17 @@
     <string name="end_session_count">Termina sessione (%1$d)</string>
     <string name="training_ended_at">Allenamento terminato alle %1$s.</string>
     <string name="session_ended_at">Gli allenamenti della sessione (%2$d) sono terminati alle %1$s.</string>
+    <string name="saved_by_staff">Non salvato dal coach</string>
+    <string name="saved_by_staff_hint">Salvato dallo studio, non dal coach: controllalo</string>
+    <string name="signature_created">Creato da</string>
+    <string name="signature_started">Avviato da</string>
+    <string name="signature_ended">Terminato da</string>
+    <string name="signature_completed">Segnato svolto da</string>
+    <string name="signature_studio">Studio</string>
+    <string name="role_coach">Coach</string>
+    <string name="role_client">Cliente</string>
+    <string name="role_administrator">Amministratore</string>
+    <string name="role_superadmin">Superadmin</string>
+    <string name="logged_in_as">Accesso come %1$s · %2$s</string>
+    <string name="session_led_by">Guida: %1$s</string>
 </resources>

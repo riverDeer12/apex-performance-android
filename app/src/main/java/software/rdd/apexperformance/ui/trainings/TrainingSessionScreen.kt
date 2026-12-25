@@ -446,7 +446,11 @@ class TrainingSessionScreen private constructor(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(stringResource(R.string.training_session_hint), style = ApexText.footnote, color = ApexColors.secondaryLabel)
+                        Text(
+                            stringResource(R.string.training_session_hint) + " · " + stringResource(R.string.session_led_by, AuthManager.username),
+                            style = ApexText.footnote,
+                            color = ApexColors.secondaryLabel
+                        )
                         Text(
                             session.headerNames,
                             style = ApexText.subheadline.copy(fontWeight = FontWeight.SemiBold),

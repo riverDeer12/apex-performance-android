@@ -26,8 +26,26 @@ data class Training(
     val heartRate: HeartRate? = null,
     // Shared by the trainings of clients training at the same time with the
     // coach (one session, one time); null on its own or from an older API.
-    val sessionId: String? = null
+    val sessionId: String? = null,
+    // Who created, started, ended and completed it (API since 23.12.2026, in the lists of trainings).
+    val signature: Signature? = null
 ) {
+    @Serializable
+    data class Signature(
+        val createdBy: SignaturePerson? = null,
+        val startedBy: SignaturePerson? = null,
+        val endedBy: SignaturePerson? = null,
+        val completedBy: SignaturePerson? = null
+    )
+
+    // Role: "Coach", "Administrator", "Client" or "Staff". Name null: studio staff shown to a client.
+    @Serializable
+    data class SignaturePerson(val name: String? = null, val role: String = "Staff")
+
+    // Saved by an administrator or the superadmin, not by a coach or the client: to be checked.
+    val savedByStaff: Boolean
+        get() = signature?.createdBy?.role.let { it == "Administrator" || it == "Staff" }
+
     // Started by the coach, not completed yet; clients see it then.
     val isInProgress: Boolean get() = !isCompleted && startedAt != null
 

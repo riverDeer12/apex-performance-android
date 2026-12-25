@@ -823,4 +823,17 @@
     <string name="end_session_count">Završi sesiju (%1$d)</string>
     <string name="training_ended_at">Trening je završen u %1$s.</string>
     <string name="session_ended_at">Treninzi sesije (%2$d) završeni su u %1$s.</string>
+    <string name="saved_by_staff">Nije spremio trener</string>
+    <string name="saved_by_staff_hint">Spremio ga je studio, ne trener: provjerite ga</string>
+    <string name="signature_created">Napravio</string>
+    <string name="signature_started">Pokrenuo</string>
+    <string name="signature_ended">Završio</string>
+    <string name="signature_completed">Označio odrađenim</string>
+    <string name="signature_studio">Studio</string>
+    <string name="role_coach">Trener</string>
+    <string name="role_client">Klijent</string>
+    <string name="role_administrator">Administrator</string>
+    <string name="role_superadmin">Superadmin</string>
+    <string name="logged_in_as">Prijavljeni ste kao %1$s · %2$s</string>
+    <string name="session_led_by">Vodi: %1$s</string>
 </resources>

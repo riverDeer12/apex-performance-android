@@ -63,8 +63,9 @@ fun TrainingRows(
                     icon = training.statusIcon,
                     iconTint = training.statusTint,
                     title = training.name,
-                    subtitle = "${DateFormats.date(training.date)} · " +
+                    subtitle = "${training.statusText} · ${DateFormats.date(training.date)} · " +
                         stringResource(R.string.exercises_count, training.exercises.size),
+                    badge = if (onSaved != null && training.savedByStaff) stringResource(R.string.saved_by_staff) else null,
                     showChevron = true,
                     modifier = Modifier.combinedClickable(
                         onClick = {
@@ -205,6 +206,16 @@ val Training.statusIcon: ImageVector
         isInProgress -> Icons.Outlined.Timer
         else -> Icons.Outlined.CalendarMonth
     }
+
+// "Planiran", "U tijeku" or "Odrađen": the status in words, next to its icon and colour.
+val Training.statusText: String
+    @Composable get() = stringResource(
+        when {
+            isCompleted -> R.string.completed
+            isInProgress -> R.string.in_progress
+            else -> R.string.planned
+        }
+    )
 
 val Training.statusTint: Color
     @Composable get() = when {

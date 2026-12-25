@@ -136,7 +136,7 @@ Tab **Treninzi** (**Moji treninzi**):
 
 - **Treninzi u tijeku** i **Odrađeni treninzi** – trening postaje vidljiv kad ga trener započne ili označi kao odrađen.
 - Filtri **Svi** i **Ostale aktivnosti** (aktivnosti s drugih uređaja); **Pretraži treninge**.
-- Detalj treninga prikazuje vježbe, serije, težine, bilješke, vrijeme treninga i puls.
+- Detalj treninga prikazuje vježbe, serije, težine, bilješke, vrijeme treninga i puls, te tko ga je napravio, pokrenuo i završio (**Napravio**, **Pokrenuo**, **Završio**, **Označio odrađenim**; osoblje studija piše se kao **Studio**).
 - **Trener prijavljen kao klijent** vidi i svoje planirane treninge te filtar **Kalendar**: mjesečni prikaz (strelice ili povlačenje za drugi mjesec, **Danas**), dodir na dan prikazuje treninge tog dana.
   - **Uvezi treninge** učitava Excel (.xlsx) ili CSV datoteku; jedan redak je jedna serija, redci s istim datumom i nazivom treninga čine jedan trening. **Preuzmi predložak** sprema Excel predložak s primjerima, uputama i popisom vježbi.
   - Numbers datoteku najprije izvezite u Excel ili CSV (Dijeli → Izvezi). Trening s greškom ili nepoznatom vježbom se preskače, a prikaže se redak i razlog; trening koji već postoji istog dana s istim nazivom se ne uvozi dvaput.
@@ -221,6 +221,8 @@ Tab **Klijenti** (**Upravljaj klijentima**): pretraživanje, filtar po planu, oz
 ### Treninzi
 
 Tab **Treninzi** prikazuje treninge svih klijenata s filtrima **Svi**, **Planiran**, **Odrađen** i **Filtriraj po klijentu**.
+
+Ispod naslova piše čiji je račun prijavljen (npr. **Prijavljeni ste kao ivan · Trener**). Svaki redak počinje stanjem riječima (**Planiran**, **U tijeku**, **Odrađen**), ne samo bojom ikone. Trening koji je spremio administrator ili superadmin, a ne trener, ima oznaku **Nije spremio trener**; u detalju piše crveno **Spremio ga je studio, ne trener: provjerite ga**. Detalj treninga navodi tko ga je napravio, pokrenuo, završio i označio odrađenim. U sesiji uz opis piše **Vodi: …**, tko vodi sesiju.
 
 <p>
   <img src="images/prirucnik/33_coach_trainings.png" width="260" alt="Treninzi svih klijenata">
