@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import software.rdd.apexperformance.ui.components.EmptyStateView
 import androidx.compose.material.icons.outlined.SearchOff
+import software.rdd.apexperformance.core.auth.AuthManager
 import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.outlined.Groups
 import androidx.annotation.StringRes
@@ -150,6 +151,13 @@ class StaffTrainingsScreen : Screen() {
                 stringResource(R.string.trainings),
                 stringResource(R.string.all_trainings_subtitle)
             )
+            // Whose account works here, so nobody mistakes it (since 23.12.2026).
+            Text(
+                stringResource(R.string.logged_in_as, AuthManager.username, stringResource(roleName(AuthManager.userRole))),
+                style = ApexText.footnote,
+                color = ApexColors.secondaryLabel,
+                modifier = Modifier.padding(horizontal = 20.dp)
+            )
 
             // New training: the client is picked first, then the form opens.
             ApexPrimaryButton(
@@ -204,7 +212,8 @@ class StaffTrainingsScreen : Screen() {
                                 icon = training.statusIcon,
                                 iconTint = training.statusTint,
                                 title = training.name,
-                                subtitle = "${training.client.fullName} · ${DateFormats.date(training.date)}",
+                                subtitle = "${training.statusText} · ${training.client.fullName} · ${DateFormats.date(training.date)}",
+                                badge = if (training.savedByStaff) stringResource(R.string.saved_by_staff) else null,
                                 showChevron = true,
                                 person = training.client.fullName to training.client.pictureUrl,
                                 personBadge = training.statusIcon to training.statusTint,
@@ -457,4 +466,13 @@ class ClientListScreen(
             isLoading = false
         }
     }
+}
+
+// The role in words for "Logged in as …".
+@androidx.annotation.StringRes
+internal fun roleName(role: String): Int = when (role) {
+    software.rdd.apexperformance.core.util.Roles.SUPER_ADMIN -> R.string.role_superadmin
+    software.rdd.apexperformance.core.util.Roles.ADMINISTRATOR -> R.string.role_administrator
+    software.rdd.apexperformance.core.util.Roles.COACH -> R.string.role_coach
+    else -> R.string.role_client
 }

@@ -95,6 +95,7 @@ import software.rdd.apexperformance.core.health.HealthConnect
 import software.rdd.apexperformance.core.health.HealthConnectWorkouts
 import java.time.Instant
 import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material.icons.outlined.Info
 
 // Exercises and sets of one training. Staff can edit it.
 class TrainingDetailScreen(
@@ -251,7 +252,43 @@ class TrainingDetailScreen(
             } else {
                 StatusLabel(Icons.Outlined.CalendarMonth, stringResource(R.string.planned), ApexColors.orange)
             }
+            SignatureLines()
         }
+    }
+
+    // Who created, started, ended and completed the training; staff are warned when it wasn't saved by a coach.
+    @Composable
+    private fun SignatureLines() {
+        val signature = training.signature ?: return
+        val steps = listOf(
+            R.string.signature_created to signature.createdBy,
+            R.string.signature_started to signature.startedBy,
+            R.string.signature_ended to signature.endedBy,
+            R.string.signature_completed to signature.completedBy
+        ).mapNotNull { (label, person) -> person?.let { label to it } }
+        if (steps.isNotEmpty()) {
+            Text(
+                steps.map { (label, person) -> "${stringResource(label)}: ${personLabel(person)}" }.joinToString(" · "),
+                style = ApexText.footnote,
+                color = ApexColors.secondaryLabel
+            )
+        }
+        if (AuthManager.isStaff && training.savedByStaff) {
+            StatusLabel(Icons.Outlined.Info, stringResource(R.string.saved_by_staff_hint), ApexColors.red)
+        }
+    }
+
+    // "Ivan Horvat (trener)"; studio staff shown to a client as "Studio".
+    @Composable
+    private fun personLabel(person: Training.SignaturePerson): String {
+        val name = person.name ?: return stringResource(R.string.signature_studio)
+        val role = when (person.role) {
+            "Coach" -> R.string.role_coach
+            "Client" -> R.string.role_client
+            "Administrator" -> R.string.role_administrator
+            else -> R.string.signature_studio
+        }
+        return "$name (${stringResource(role).lowercase()})"
     }
 
     @Composable
