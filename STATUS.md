@@ -5,7 +5,7 @@
 - **Projekt:** Apex Performance – Android
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
-- **Verzija:** 1.54 (53)
+- **Verzija:** 1.55 (54)
 - **Zadnje ažurirano:** 2026-12-25
 
 ## Zadnje isporučeno
