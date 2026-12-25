@@ -1,7 +1,6 @@
 Novosti:
-- Trening i zajednička sesija počinju tek gumbom Započni, uz potvrdu s popisom klijenata; upis naziva ga više ne pokreće.
-- Klijent dodan u sesiju koja traje počinje kad je dodan, osim ako odabereš početak sesije.
-- Prije spremanja sesije aplikacija navodi svakog klijenta i što se sprema.
-- Klijent dobiva obavijest samo kad spremiš trening, ne kad se sam spremi u pozadini.
-- Započni, Završi i Poništi vrijeme na treningu iz sesije prvo pitaju i navode sve klijente; Započni i Završi može se poništiti.
-- Obavijest o treningu koji traje kaže „Završi sesiju (N)”, a nakon završetka nudi Poništi.
+- Trening i sesija počinju tek gumbom Započni, uz potvrdu s popisom klijenata.
+- Kasno dodan klijent počinje kad je dodan ili od početka sesije, po izboru.
+- Spremanje sesije, Započni, Završi i Poništi vrijeme prvo navode sve klijente; Započni i Završi mogu se poništiti.
+- Obavijest kaže „Završi sesiju (N)” i nakon završetka nudi Poništi.
+- Obavijest klijentu šalje samo Spremi, ne spremanje u pozadini.
