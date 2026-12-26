@@ -832,4 +832,6 @@
     <string name="role_superadmin">Superadmin</string>
     <string name="logged_in_as">Angemeldet als %1$s · %2$s</string>
     <string name="session_led_by">Leitung: %1$s</string>
+    <string name="session_from_appointment">Training mit den Kunden des Termins</string>
+    <string name="session_from_appointment_hint">Öffnet eine Session mit ihnen; das Training startet erst mit Starten.</string>
 </resources>

@@ -197,6 +197,7 @@ Tab **Termini** prikazuje **Današnji termini**, **Treninzi u tijeku**, **Zahtje
 - **Novi termini klijenata:** kod termina koji čeka dodirni **Prihvati** ili **Odbij**.
 - **Zahtjevi** (otkazivanje, pridruživanje): ikona **Zahtjevi termina** → otvori zahtjev → **Prihvati izmjenu** ili **Odbij izmjenu**.
 - **Otkazivanje:** otvori termin → **Otkaži termin** → potvrdi.
+- **Trening iz današnjeg termina:** otvori današnji odobreni termin → **Trening s klijentima termina**. Otvara se sesija u kojoj su klijenti termina već dodani; klijenta koji nije u terminu dodaj s **+ Klijent**. Trening počinje tek gumbom **Započni sesiju (N)**. Ovo vidi samo trener, ne administrator ni superadmin.
 - **Raspored za sljedeći tjedan:** ikona **Generiraj raspored za sljedeći tjedan.** stvara ponavljajuće termine.
 
 <p>

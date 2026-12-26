@@ -302,3 +302,9 @@ API prima POST-om.
 | 9 | Pogrešna prijava (401) prikazivala se kao „Sesija je istekla”, nepostojeći korisnik kao „Korisnik nije pronađen”, a 429 bez tijela kao greška poslužitelja. | `LoginScreen`, `mapError` | Zbunjujuće poruke pri prijavi. | Kao na iOS-u. | Ispravljeno (2026-12-10): `loginErrorMessage` |
 | 10 | Udaljenost i tempo uvijek s hrvatskim zarezom, a težine na grafu uvijek s točkom, bez obzira na jezik aplikacije. | `model/Training.kt`, `formatNumber` | Na engleskom „5,25 km”, na hrvatskom „80.4 kg”. | Decimalni separator po jeziku. | Ispravljeno (2026-12-10): `AppNumber` |
 | 11 | „Sredstva” / „Credits / Crediti / Guthaben” za preostale termine; „Leđa” za ključ `back` (na Androidu se ne prikazuje, gumb koristi `back_button`). | `values*/strings.xml` (`back`, `credits`, `credits_remaining`, `out_of_credits`, `remaining_includes_reserved`, `unknown_coach`) | Pogrešan ili nejasan tekst. | Isti tekstovi kao na iOS-u. | Ispravljeno (2026-12-10) |
+
+### Sesija iz današnjeg termina
+
+`AppointmentDetailsScreen` treneru (uloga `Coach`) za današnji odobreni termin s klijentima prikazuje redak
+**Trening s klijentima termina**: učita `Training.loadAll()` (za „prošli put”; bez njih se sesija ipak otvara) i otvara
+`TrainingSessionScreen(clients, history)` sa svim klijentima termina. Sesija počinje gumbom Započni kao svaka nova.
