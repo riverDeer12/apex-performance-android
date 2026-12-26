@@ -5,19 +5,19 @@
 - **Projekt:** Apex Performance – Android
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
-- **Verzija:** 1.56 (55)
+- **Verzija:** 1.57 (56)
 - **Zadnje ažurirano:** 2026-12-26
 
 ## Zadnje isporučeno
+- 2026-12-26 1.57 (56): trening s klijentima današnjeg termina, TalkBack oznake; na interno i zatvoreno testiranje
 - 2026-12-26 Današnji termin: „Trening s klijentima termina” otvara sesiju s njegovim klijentima (samo trener); za sljedeću verziju
 - 2026-12-26 TalkBack: „Odabrano” na odabranim stavkama, oznake strelica kalendara i slike u chatu; za sljedeću verziju
 - 2026-12-26 1.56 (55): potpis i stanje treninga, „Nije spremio trener”, prijavljeni račun; na interno i zatvoreno testiranje
 - 2026-12-25 Trening pokazuje tko ga je napravio, pokrenuo, završio i označio odrađenim; oznaka „Nije spremio trener”; stanje riječima u popisima; „Prijavljeni ste kao …” i „Vodi: …” u sesiji; za sljedeću verziju
 - 2026-12-25 Započni, Završi i Poništi vrijeme na treningu sesije pitaju s popisom klijenata, Poništi za Započni i Završi; obavijest „Završi sesiju (N)” i Poništi nakon završetka; za sljedeću verziju
-- 2026-12-24 Sesija počinje tek gumbom Započni (s potvrdom), ne upisom naziva; kasno dodan klijent počinje kad je dodan; spremanje u pozadini ne šalje obavijest klijentu; za sljedeću verziju
 
 ## Čeka
-- 1.56 (55) na internom i zatvorenom testiranju (sesija, Završi sesiju (N), potpis i stanje treninga); za objavu u produkciji treba dovoljno testera (na vlasniku).
+- 1.57 (56) na internom i zatvorenom testiranju (sesija, Završi sesiju (N), potpis i stanje treninga, sesija iz termina); za objavu u produkciji treba dovoljno testera (na vlasniku).
 - Play Console i App Store Connect: prijavu za recenziju zamijeniti demo računom umjesto superadmina, zatim promijeniti lozinku superadmina (na vlasniku).
 
 ## Klijent
