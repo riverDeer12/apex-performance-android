@@ -116,6 +116,11 @@ class TrainingSessionScreen private constructor(
     constructor(copying: Training, history: List<Training>, onSaved: ((Training) -> Unit)? = null) :
         this(listOf(Seed(participantOf(copying.client), history, copying = copying)), null, onSaved, false)
 
+    // New session for the clients of today's appointment, each with their own trainings for "last time".
+    // It starts with Start, like any new session.
+    constructor(clients: List<Training.Person>, history: List<Training>, onSaved: ((Training) -> Unit)? = null) :
+        this(clients.map { client -> Seed(participantOf(client), history.filter { it.client.id == client.id }) }, null, onSaved, false)
+
     // A saved session (trainings of clients who trained at the same time)
     // opened to edit, with the tapped training's client shown.
     constructor(editing: List<Training>, selectedTrainingId: String, history: List<Training>, onSaved: ((Training) -> Unit)? = null) :

@@ -1,5 +1,11 @@
 package software.rdd.apexperformance.ui.appointments
 
+import androidx.compose.material.icons.outlined.Timer
+import software.rdd.apexperformance.model.Training
+import software.rdd.apexperformance.model.BusinessStatus
+import software.rdd.apexperformance.ui.trainings.TrainingSessionScreen
+import java.time.LocalDate
+import java.time.ZoneId
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -59,6 +65,27 @@ class AppointmentDetailsScreen(private val appointment: Appointment) : Screen() 
 
     private val isClient: Boolean get() = AuthManager.hasRole(Roles.CLIENT)
 
+    // Only a coach runs trainings (not an administrator or the superadmin), on the day of an approved appointment.
+    private val canOpenSession: Boolean
+        get() = AuthManager.hasRole(Roles.COACH) && appointment.clients.isNotEmpty() &&
+            appointment.status.name == BusinessStatus.APPROVED &&
+            appointment.startTime.atZone(ZoneId.systemDefault()).toLocalDate() == LocalDate.now()
+
+    private var isOpeningSession by mutableStateOf(false)
+
+    // The clients' trainings are loaded first, for the "last time" sets; without them the session still opens.
+    private suspend fun openSession(navigator: Navigator) {
+        isOpeningSession = true
+        val trainings = runCatching { Training.loadAll() }.getOrDefault(emptyList())
+        isOpeningSession = false
+        navigator.push(
+            TrainingSessionScreen(
+                appointment.clients.map { Training.Person(it.id, it.firstName, it.lastName, it.pictureUrl) },
+                history = trainings
+            )
+        )
+    }
+
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content() {
@@ -96,6 +123,20 @@ class AppointmentDetailsScreen(private val appointment: Appointment) : Screen() 
                         )
                         if (client.id != appointment.clients.last().id) RowDivider()
                     }
+                }
+            }
+
+            // Today's appointment: the coach opens one session with its clients instead of adding them one by one.
+            if (canOpenSession) {
+                CardView(modifier = Modifier.padding(horizontal = 20.dp)) {
+                    SettingsRow(
+                        icon = Icons.Outlined.Timer,
+                        iconTint = ApexColors.main,
+                        title = stringResource(R.string.session_from_appointment),
+                        subtitle = stringResource(R.string.session_from_appointment_hint),
+                        showChevron = true,
+                        onClick = { if (!isOpeningSession) launch { openSession(navigator) } }
+                    )
                 }
             }
 
