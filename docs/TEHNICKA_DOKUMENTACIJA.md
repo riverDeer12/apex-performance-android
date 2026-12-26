@@ -308,3 +308,11 @@ API prima POST-om.
 `AppointmentDetailsScreen` treneru (uloga `Coach`) za današnji odobreni termin s klijentima prikazuje redak
 **Trening s klijentima termina**: učita `Training.loadAll()` (za „prošli put”; bez njih se sesija ipak otvara) i otvara
 `TrainingSessionScreen(clients, history)` sa svim klijentima termina. Sesija počinje gumbom Započni kao svaka nova.
+### Pristupačnost (TalkBack)
+
+- Ikona s radnjom mora imati `contentDescription`; ukrasna ikona uz tekst ima `null`.
+- Kvačica „odabrano” u izbornicima i popisima ima opis `R.string.a11y_selected` („Odabrano”), pa TalkBack čita
+  odabranu stavku.
+- Strelice kalendara (`CalendarMonth`) imaju oznake „Prethodni mjesec” / „Sljedeći mjesec”, a slika u chatu opis
+  „Slika” i radnju „Otvori sliku”.
+- Veličine teksta su u `sp`, pa prate veličinu fonta sustava.

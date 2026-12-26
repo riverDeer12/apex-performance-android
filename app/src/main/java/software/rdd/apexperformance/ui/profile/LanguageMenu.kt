@@ -43,7 +43,7 @@ fun LanguageMenu(modifier: Modifier = Modifier, anchor: @Composable (open: () ->
                     },
                     trailingIcon = {
                         if (option == selected) {
-                            Icon(Icons.Filled.Check, contentDescription = null, tint = ApexColors.main, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.a11y_selected), tint = ApexColors.main, modifier = Modifier.size(18.dp))
                         }
                     },
                     onClick = {

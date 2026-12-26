@@ -838,4 +838,7 @@
     <string name="session_led_by">Guida: %1$s</string>
     <string name="session_from_appointment">Allenamento con i clienti dell\'appuntamento</string>
     <string name="session_from_appointment_hint">Apre una sessione con loro; l\'allenamento inizia solo con Avvia.</string>
+    <string name="a11y_selected">Selezionato</string>
+    <string name="chat_picture_label">Immagine</string>
+    <string name="chat_picture_open">Apri immagine</string>
 </resources>

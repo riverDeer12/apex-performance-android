@@ -839,7 +839,7 @@ class TrainingFormScreen private constructor(
                             leadingIcon = { Icon(Icons.Filled.Link, contentDescription = null) },
                             trailingIcon = {
                                 if (exercise.isSupersetWithPrevious) {
-                                    Icon(Icons.Filled.Check, contentDescription = null, tint = ApexColors.main)
+                                    Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.a11y_selected), tint = ApexColors.main)
                                 }
                             },
                             onClick = {
@@ -1980,7 +1980,7 @@ private class WorkoutPickerScreen(
                 ) {
                     Text(workout.name.localized, style = ApexText.body, modifier = Modifier.weight(1f))
                     if (workout.id == selection) {
-                        Icon(Icons.Filled.Check, contentDescription = null, tint = ApexColors.main)
+                        Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.a11y_selected), tint = ApexColors.main)
                     }
                     // Not with an API without favorites.
                     if (workout.isFavorite != null && onToggleFavorite != null) {
@@ -2062,7 +2062,7 @@ private class QuickWorkoutScreen(
                     ) {
                         Text(stringResource(option.title), style = ApexText.body, modifier = Modifier.weight(1f))
                         if (option == category) {
-                            Icon(Icons.Filled.Check, contentDescription = null, tint = ApexColors.main)
+                            Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.a11y_selected), tint = ApexColors.main)
                         }
                     }
                     if (option != WorkoutCategory.entries.last()) {

@@ -48,7 +48,7 @@ fun AppearanceSwitcher() {
                     text = { Text(stringResource(option.title)) },
                     trailingIcon = {
                         if (option == appearance) {
-                            Icon(Icons.Filled.Check, contentDescription = null, tint = ApexColors.main, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.a11y_selected), tint = ApexColors.main, modifier = Modifier.size(18.dp))
                         }
                     },
                     onClick = {
