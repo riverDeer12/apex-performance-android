@@ -1,5 +1,3 @@
 Novosti:
-- Na treningu piše tko ga je napravio, pokrenuo, završio i označio odrađenim.
-- Popisi treninga pokazuju stanje riječima (Planiran, U tijeku, Odrađen).
-- Trening koji nije spremio trener ima oznaku „Nije spremio trener”.
-- Treninzi pokazuju s kojim ste računom prijavljeni, a sesija tko je vodi.
+- Na današnjem terminu „Trening s klijentima termina” otvara sesiju sa svim klijentima termina; trening počinje tek gumbom Započni.
+- TalkBack čita „Odabrano” na odabranim stavkama, strelice kalendara i slike u chatu.
