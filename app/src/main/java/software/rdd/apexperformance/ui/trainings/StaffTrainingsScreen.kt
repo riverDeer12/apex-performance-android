@@ -370,7 +370,7 @@ class StaffTrainingsScreen : Screen() {
         DropdownMenuItem(
             text = { Text(text) },
             trailingIcon = {
-                if (isSelected) Icon(Icons.Filled.Check, contentDescription = null, tint = ApexColors.main)
+                if (isSelected) Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.a11y_selected), tint = ApexColors.main)
             },
             onClick = onClick
         )

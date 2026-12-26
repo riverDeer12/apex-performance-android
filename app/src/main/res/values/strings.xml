@@ -835,4 +835,7 @@
     <string name="session_led_by">Led by: %1$s</string>
     <string name="session_from_appointment">Training with the clients of the appointment</string>
     <string name="session_from_appointment_hint">Opens one session with them; the training starts only with Start.</string>
+    <string name="a11y_selected">Selected</string>
+    <string name="chat_picture_label">Picture</string>
+    <string name="chat_picture_open">Open picture</string>
 </resources>

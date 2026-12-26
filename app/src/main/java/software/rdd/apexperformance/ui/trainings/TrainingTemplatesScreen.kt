@@ -518,7 +518,7 @@ class AssignTrainingTemplateScreen(private val template: TrainingTemplate) : Scr
                         ) {
                             UserNameLabel(client.fullName, client.pictureUrl, modifier = Modifier.weight(1f))
                             if (client.id in selectedClients) {
-                                Icon(Icons.Filled.Check, contentDescription = null, tint = ApexColors.main)
+                                Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.a11y_selected), tint = ApexColors.main)
                             }
                         }
                         if (client.id != list.last().id) {

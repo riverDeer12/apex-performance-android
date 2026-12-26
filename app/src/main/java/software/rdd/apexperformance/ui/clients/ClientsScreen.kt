@@ -179,7 +179,7 @@ class ClientsScreen : Screen() {
                 onClick()
             },
             trailingIcon = if (selected) {
-                { Icon(Icons.Filled.Check, contentDescription = null, tint = ApexColors.main) }
+                { Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.a11y_selected), tint = ApexColors.main) }
             } else null
         )
     }

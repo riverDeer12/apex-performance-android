@@ -42,6 +42,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -179,13 +181,17 @@ fun ChatImageBubble(attachment: ChatAttachment, conversationId: String) {
         attachment.width!!.toFloat() / attachment.height!!
     } else 4f / 3f
     val width = 240.dp
+    val pictureLabel = stringResource(R.string.chat_picture_label)
+    val openLabel = stringResource(R.string.chat_picture_open)
 
     Box(
         modifier = Modifier
             .size(width, width / ratio.coerceIn(0.5f, 2f))
             .clip(RoundedCornerShape(16.dp))
             .background(ApexColors.card)
-            .clickable(enabled = data != null) { showsViewer = true },
+            // TalkBack: "Picture, double tap to open" instead of an unlabeled button.
+            .semantics { contentDescription = pictureLabel }
+            .clickable(enabled = data != null, onClickLabel = openLabel) { showsViewer = true },
         contentAlignment = Alignment.Center
     ) {
         val loaded = data

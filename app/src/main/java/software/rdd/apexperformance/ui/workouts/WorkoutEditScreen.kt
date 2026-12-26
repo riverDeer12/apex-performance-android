@@ -228,7 +228,7 @@ class WorkoutEditScreen(
                                 DropdownMenuItem(
                                     text = { Text(name) },
                                     trailingIcon = if (option == role) {
-                                        { Icon(Icons.Filled.Check, contentDescription = null, tint = ApexColors.main) }
+                                        { Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.a11y_selected), tint = ApexColors.main) }
                                     } else null,
                                     onClick = {
                                         muscles = if (option == null) muscles - muscle else muscles + (muscle to option)
@@ -257,7 +257,7 @@ class WorkoutEditScreen(
                     ) {
                         Text(stringResource(option.title), style = ApexText.body, modifier = Modifier.weight(1f))
                         if (option.value == paceType) {
-                            Icon(Icons.Filled.Check, contentDescription = null, tint = ApexColors.main)
+                            Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.a11y_selected), tint = ApexColors.main)
                         }
                     }
                     if (option != PaceTypeOption.entries.last()) Divider()
@@ -278,7 +278,7 @@ class WorkoutEditScreen(
                     ) {
                         Text(stringResource(option.title), style = ApexText.body, modifier = Modifier.weight(1f))
                         if (option == category) {
-                            Icon(Icons.Filled.Check, contentDescription = null, tint = ApexColors.main)
+                            Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.a11y_selected), tint = ApexColors.main)
                         }
                     }
                     if (option != WorkoutCategory.entries.last()) Divider()
@@ -304,7 +304,7 @@ class WorkoutEditScreen(
                         ) {
                             Text(type.name.localized, style = ApexText.body, modifier = Modifier.weight(1f))
                             if (type.id in selectedWorkoutTypeIds) {
-                                Icon(Icons.Filled.Check, contentDescription = null, tint = ApexColors.main)
+                                Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.a11y_selected), tint = ApexColors.main)
                             }
                         }
                         if (type.id != workoutTypes.last().id) Divider()

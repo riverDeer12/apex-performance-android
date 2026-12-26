@@ -838,4 +838,7 @@
     <string name="session_led_by">Vodi: %1$s</string>
     <string name="session_from_appointment">Trening s klijentima termina</string>
     <string name="session_from_appointment_hint">Otvara jednu sesiju s njima; trening počinje tek gumbom Započni.</string>
+    <string name="a11y_selected">Odabrano</string>
+    <string name="chat_picture_label">Slika</string>
+    <string name="chat_picture_open">Otvori sliku</string>
 </resources>
