@@ -1,6 +1,5 @@
 Novosti:
-- Trening i sesija počinju tek gumbom Započni, uz potvrdu s popisom klijenata.
-- Kasno dodan klijent počinje kad je dodan ili od početka sesije, po izboru.
-- Spremanje sesije, Započni, Završi i Poništi vrijeme prvo navode sve klijente; Započni i Završi mogu se poništiti.
-- Obavijest kaže „Završi sesiju (N)” i nakon završetka nudi Poništi.
-- Obavijest klijentu šalje samo Spremi, ne spremanje u pozadini.
+- Na treningu piše tko ga je napravio, pokrenuo, završio i označio odrađenim.
+- Popisi treninga pokazuju stanje riječima (Planiran, U tijeku, Odrađen).
+- Trening koji nije spremio trener ima oznaku „Nije spremio trener”.
+- Treninzi pokazuju s kojim ste računom prijavljeni, a sesija tko je vodi.
