@@ -1,6 +1,8 @@
 package software.rdd.apexperformance.ui.appointments
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -348,17 +350,22 @@ class CreateAppointmentScreen : Screen() {
                 .background(if (isSelected) ApexColors.accent else ApexColors.label.copy(alpha = 0.06f))
                 // The client is already in this appointment.
                 .alpha(if (isOwnAppointment) 0.6f else 1f)
-                .clickable(enabled = enabled && !isOwnAppointment) { selectedTimeSlot = if (isSelected) null else slot.id }
+                // TalkBack reads the slot as selected or not, like a radio button.
+                .selectable(selected = isSelected, enabled = enabled && !isOwnAppointment, role = Role.RadioButton) {
+                    selectedTimeSlot = if (isSelected) null else slot.id
+                }
                 .padding(vertical = 8.dp, horizontal = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically)
         ) {
+            // Two lines with large text, so the end time isn't cut to "08:...".
             Text(
                 time,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = contentColor,
-                maxLines = 1,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
             if (isOwnAppointment) {
