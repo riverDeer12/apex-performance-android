@@ -1,0 +1,13 @@
+font	client_home	target<48dp	"MOJ CILJ I PLAN Cilj: Izgubiti 5 kg masn" tag= size=371x39dp at=53,1606
+font	book_appointment	target<48dp	"19:00 - 20:00" tag= size=165x0dp at=95,1707
+font	exercise_library	target<48dp	"Ukloni iz favorita" tag=workout-favorite size=48x35dp at=769,1615
+font	chats	target<48dp	"MOJ CILJ I PLAN Cilj: Izgubiti 5 kg masn" tag= size=371x39dp at=53,1606
+font	chat	target<48dp	"MOJ CILJ I PLAN Cilj: Izgubiti 5 kg masn" tag= size=371x39dp at=53,1606
+font	chat	target<48dp	"Slika Otvori sliku" tag= size=240x34dp at=418,126
+font	notifications	target<48dp	"Cilj i plan ažurirani Tvoj trener ažurir" tag= size=339x14dp at=95,1672
+font	coach_trainings	target<48dp	"Svi" tag= size=121x15dp at=58,1667
+font	coach_trainings	target<48dp	"Planiran" tag= size=121x15dp at=381,1667
+font	coach_trainings	target<48dp	"Odrađen" tag= size=121x15dp at=704,1667
+font	workouts	target<48dp	"Hodajući iskorak Kvadricepsi, Gluteusi" tag= size=339x1dp at=95,1704
+font	client_details	no-label	tag= at=0,0 size=0x0dp
+font	client_details	no-label	tag= at=0,0 size=0x0dp

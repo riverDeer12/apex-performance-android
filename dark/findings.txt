@@ -1,0 +1,19 @@
+dark	my_package	target<48dp	"29.12.2026 07:30" tag= size=339x36dp at=95,1612
+dark	client_appointments	target<48dp	"14" tag= size=48x27dp at=96,1637
+dark	client_appointments	target<48dp	"15" tag= size=48x27dp at=224,1637
+dark	client_appointments	target<48dp	"16" tag= size=48x27dp at=351,1637
+dark	client_appointments	target<48dp	"17" tag= size=48x27dp at=478,1637
+dark	client_appointments	target<48dp	"18" tag= size=48x27dp at=605,1637
+dark	client_appointments	target<48dp	"19" tag= size=48x27dp at=732,1637
+dark	client_appointments	target<48dp	"20" tag= size=48x27dp at=859,1637
+dark	client_trainings	target<48dp	"22.12.2026 Strava Biciklizam 1 h 32 min " tag=external-activity-row size=371x9dp at=53,1684
+dark	exercise_library	target<48dp	"Mobilnost gležnja Listovi" tag= size=339x40dp at=95,1604
+dark	exercise_library	target<48dp	"Dodaj u favorite" tag=workout-favorite size=48x26dp at=769,1638
+dark	new_appointment	target<48dp	"PN Petra Novak" tag= size=339x5dp at=95,1695
+dark	coach_trainings	target<48dp	"AK Snaga – gornji dio tijela Odrađen · A" tag= size=339x6dp at=95,1693
+dark	new_training	target<48dp	"Bilješka" tag= size=339x35dp at=95,1616
+dark	workouts	target<48dp	"Kosi potisak bučicama Prsa, Ramena" tag= size=339x9dp at=95,1683
+dark	clients	target<48dp	"MŠ Maja Šimić Preostalih termina: 3 · Me" tag=client-row size=339x32dp at=95,1624
+dark	client_details	target<48dp	"Snaga – donji dio tijela Odrađen · 20.12" tag= size=339x47dp at=95,1585
+dark	client_details	no-label	tag= at=0,0 size=0x0dp
+dark	client_details	no-label	tag= at=0,0 size=0x0dp
