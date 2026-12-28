@@ -1,3 +1,3 @@
 Novosti:
-- Na današnjem terminu „Trening s klijentima termina” otvara sesiju sa svim klijentima termina; trening počinje tek gumbom Započni.
-- TalkBack čita „Odabrano” na odabranim stavkama, strelice kalendara i slike u chatu.
+- Prekidači imaju naziv za TalkBack.
+- Uz veliki font početni ekran, Zaboravljena lozinka, Moj paket i vremena termina više se ne preklapaju i ne režu.
