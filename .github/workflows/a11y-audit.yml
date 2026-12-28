@@ -3,14 +3,15 @@ name: Accessibility audit
 # Audit branch only (claude/ui-a11y-audit), not merged into production. Runs AccessibilityAudit
 # (app/src/androidTest) on an emulator with the invented demo data (DemoAPI, debug builds only),
 # in three variants: normal, font (font scale 2.0) and dark (system dark mode). Nothing is pushed
-# or published: the screenshots and findings.txt are kept as the a11y-audit artifact.
+# or published: the screenshots and findings.txt are kept as the a11y-audit artifact and pushed to
+# the a11y-audit-results branch (deleted once the audit is done).
 on:
   push:
     branches: [claude/ui-a11y-audit]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: a11y-audit-${{ github.ref }}
@@ -57,6 +58,20 @@ jobs:
             rm -rf a11y-audit
             adb pull /sdcard/Android/data/software.rdd.apexperformance/files/a11y-audit a11y-audit || true
             adb logcat -d > logcat.txt || true
+
+      - name: Push the results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          [ -d a11y-audit ] || exit 0
+          cd a11y-audit
+          git init -q -b a11y-audit-results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Accessibility audit of ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" a11y-audit-results
 
       - name: Keep the results
         if: always()
