@@ -1,0 +1,69 @@
+name: Accessibility audit
+
+# Audit branch only (claude/ui-a11y-audit), not merged into production. Runs AccessibilityAudit
+# (app/src/androidTest) on an emulator with the invented demo data (DemoAPI, debug builds only),
+# in three variants: normal, font (font scale 2.0) and dark (system dark mode). Nothing is pushed
+# or published: the screenshots and findings.txt are kept as the a11y-audit artifact.
+on:
+  push:
+    branches: [claude/ui-a11y-audit]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a11y-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the app and the tests
+        run: ./gradlew assembleDebug assembleDebugAndroidTest
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run the audit
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb wait-for-device
+            adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 1; done'
+            adb install -r -g app/build/outputs/apk/debug/app-debug.apk
+            adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            adb shell rm -rf /sdcard/Android/data/software.rdd.apexperformance/files/a11y-audit
+            for v in normal font dark; do adb shell am instrument -w -r -e class software.rdd.apexperformance.AccessibilityAudit -e variant $v software.rdd.apexperformance.test/androidx.test.runner.AndroidJUnitRunner | tail -5; done
+            rm -rf a11y-audit
+            adb pull /sdcard/Android/data/software.rdd.apexperformance/files/a11y-audit a11y-audit || true
+            adb logcat -d > logcat.txt || true
+
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11y-audit
+          path: |
+            a11y-audit
+            logcat.txt
+          if-no-files-found: ignore
