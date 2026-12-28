@@ -1,6 +1,8 @@
 package software.rdd.apexperformance.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -440,7 +442,7 @@ fun ToggleRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = enabled) { onCheckedChange(!checked) }
+            .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
             .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -449,9 +451,10 @@ fun ToggleRow(
         } else {
             Text(title, style = ApexText.body, modifier = Modifier.weight(1f))
         }
+        // The row is the switch for TalkBack ("<title>, switch, off"); the Switch only shows it.
         Switch(
             checked = checked,
-            onCheckedChange = onCheckedChange,
+            onCheckedChange = null,
             enabled = enabled,
             colors = SwitchDefaults.colors(checkedTrackColor = ApexColors.green, checkedBorderColor = ApexColors.green)
         )
@@ -471,14 +474,15 @@ fun ToggleRow(title: String, checked: Boolean, onCheckedChange: (Boolean) -> Uni
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onCheckedChange(!checked) }
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
             .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(title, style = ApexText.body, modifier = Modifier.weight(1f))
+        // The row is the switch for TalkBack ("<title>, switch, off"); the Switch only shows it.
         Switch(
             checked = checked,
-            onCheckedChange = onCheckedChange,
+            onCheckedChange = null,
             colors = SwitchDefaults.colors(
                 checkedTrackColor = ApexColors.main,
                 checkedBorderColor = ApexColors.main,
