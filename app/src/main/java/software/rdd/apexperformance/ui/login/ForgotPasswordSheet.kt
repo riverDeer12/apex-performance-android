@@ -1,6 +1,8 @@
 package software.rdd.apexperformance.ui.login
 
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -97,19 +99,26 @@ fun ForgotPasswordSheet(onDismiss: () -> Unit) {
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            // Inline title with a close button, like the sheet's navigation bar on iOS.
+            // Inline title with a close button, like the sheet's navigation bar on iOS. With large
+            // text (130% and up) the title goes under the button, which it would otherwise cover.
+            val stackedHeader = LocalDensity.current.fontScale >= 1.3f
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp)
             ) {
-                TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.CenterStart)) {
+                TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopStart)) {
                     Text(stringResource(R.string.close), color = ApexColors.main, style = ApexText.body.copy(fontWeight = FontWeight.SemiBold))
                 }
                 Text(
                     stringResource(R.string.forgot_password),
                     style = ApexText.navigationTitle,
-                    modifier = Modifier.align(Alignment.Center)
+                    textAlign = TextAlign.Center,
+                    modifier = if (stackedHeader) {
+                        Modifier.fillMaxWidth().padding(top = 52.dp, start = 8.dp, end = 8.dp)
+                    } else {
+                        Modifier.align(Alignment.Center)
+                    }
                 )
             }
 

@@ -1,6 +1,8 @@
 package software.rdd.apexperformance.ui.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -182,7 +184,9 @@ class MyPackageScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(64.dp)
+                    // At least 64 dp, taller when large text needs it (labels were cut off).
+                    .height(IntrinsicSize.Min)
+                    .heightIn(min = 64.dp)
                     .border(1.dp, ApexColors.border, RoundedCornerShape(8.dp))
             ) {
                 Stat(summary.done, stringResource(R.string.done_this_month))
@@ -216,7 +220,7 @@ class MyPackageScreen(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxHeight()
-                .padding(horizontal = 4.dp),
+                .padding(horizontal = 4.dp, vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
         ) {
