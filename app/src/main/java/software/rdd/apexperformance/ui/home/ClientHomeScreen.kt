@@ -1,5 +1,6 @@
 package software.rdd.apexperformance.ui.home
 
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import android.content.Context
 import androidx.compose.foundation.background
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -208,10 +210,15 @@ class ClientHomeScreen(private val openTab: (AppTab) -> Unit) : Screen() {
         val navigator = LocalNavigator.current
         val appointment = nextAppointment
 
+        // Large text (font size 150% and up): the button goes under the date instead of beside it,
+        // so neither is squeezed into a narrow column.
+        val stacked = LocalDensity.current.fontScale >= 1.5f
+
         ApexPictureBackground(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(210.dp),
+                // Grows with large text instead of cutting it off.
+                .heightIn(min = 210.dp),
             icon = Icons.Filled.FitnessCenter,
             shape = RoundedCornerShape(14.dp)
         ) {
@@ -226,58 +233,47 @@ class ClientHomeScreen(private val openTab: (AppTab) -> Unit) : Screen() {
                     )
             )
 
-            Row(
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .fillMaxWidth()
-                    .padding(14.dp),
-                verticalAlignment = Alignment.Bottom,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(3.dp)
-                ) {
-                    when {
-                        appointment != null -> {
-                            Text(
-                                stringResource(
-                                    if (appointment.isPending) R.string.next_appointment_pending
-                                    else R.string.next_appointment
-                                ),
-                                style = ApexText.footnote.copy(fontWeight = FontWeight.Medium),
-                                color = Color.White.copy(alpha = 0.85f)
-                            )
-                            Text(
-                                appointmentDateAndTime(appointment.startTime),
-                                modifier = Modifier.testTag("next-appointment"),
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White
-                            )
-                            // Length of the training, from its start and end.
-                            appointment.durationMinutes?.let { minutes ->
-                                Text(
-                                    stringResource(R.string.duration_minutes, minutes),
-                                    style = ApexText.footnote,
-                                    color = Color.White.copy(alpha = 0.85f)
-                                )
-                            }
-                        }
-                        isLoading -> CircularProgressIndicator(
-                            color = Color.White,
-                            strokeWidth = 2.dp,
-                            modifier = Modifier.size(20.dp)
+            val details: @Composable () -> Unit = {
+                when {
+                    appointment != null -> {
+                        Text(
+                            stringResource(
+                                if (appointment.isPending) R.string.next_appointment_pending
+                                else R.string.next_appointment
+                            ),
+                            style = ApexText.footnote.copy(fontWeight = FontWeight.Medium),
+                            color = Color.White.copy(alpha = 0.85f)
                         )
-                        else -> Text(
-                            stringResource(R.string.no_upcoming_appointments),
-                            fontSize = 16.sp,
+                        Text(
+                            appointmentDateAndTime(appointment.startTime),
+                            modifier = Modifier.testTag("next-appointment"),
+                            fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
                         )
+                        // Length of the training, from its start and end.
+                        appointment.durationMinutes?.let { minutes ->
+                            Text(
+                                stringResource(R.string.duration_minutes, minutes),
+                                style = ApexText.footnote,
+                                color = Color.White.copy(alpha = 0.85f)
+                            )
+                        }
                     }
+                    isLoading -> CircularProgressIndicator(
+                        color = Color.White,
+                        strokeWidth = 2.dp,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    else -> Text(
+                        stringResource(R.string.no_upcoming_appointments),
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
                 }
-
+            }
+            val book: @Composable () -> Unit = {
                 if (canGetAppointments) {
                     ApexCompactButton(
                         stringResource(R.string.book_appointment),
@@ -285,6 +281,29 @@ class ClientHomeScreen(private val openTab: (AppTab) -> Unit) : Screen() {
                     ) {
                         navigator.push(CreateAppointmentScreen())
                     }
+                }
+            }
+            // Top padding keeps the text clear of the countdown badge when large text makes it tall.
+            val contentModifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .padding(start = 14.dp, end = 14.dp, bottom = 14.dp, top = 52.dp)
+            if (stacked) {
+                Column(contentModifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) { details() }
+                    book()
+                }
+            } else {
+                Row(
+                    modifier = contentModifier,
+                    verticalAlignment = Alignment.Bottom,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(3.dp)
+                    ) { details() }
+                    book()
                 }
             }
 

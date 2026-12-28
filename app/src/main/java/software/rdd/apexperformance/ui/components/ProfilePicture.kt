@@ -1,6 +1,8 @@
 package software.rdd.apexperformance.ui.components
 
 import android.graphics.BitmapFactory
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -58,6 +60,8 @@ import software.rdd.apexperformance.ui.theme.ApexColors
 fun ProfilePicture(profile: Profile?, size: Dp = 60.dp, opensFullScreen: Boolean = false) {
     var image by remember { mutableStateOf<ImageBitmap?>(null) }
     var showFullScreen by remember { mutableStateOf(false) }
+    val pictureLabel = stringResource(R.string.profile_picture)
+    val openLabel = stringResource(R.string.chat_picture_open)
     val shape = RoundedCornerShape(size / 6)
 
     LaunchedEffect(profile?.hasProfilePicture, profile?.profilePictureUpdatedAt) {
@@ -82,7 +86,10 @@ fun ProfilePicture(profile: Profile?, size: Dp = 60.dp, opensFullScreen: Boolean
             .clip(shape)
             .background(ApexColors.main.copy(alpha = 0.25f))
             .then(
-                if (opensFullScreen && image != null) Modifier.clickable { showFullScreen = true }
+                // TalkBack: "Profile picture, double tap to open picture" instead of an unlabeled button.
+                if (opensFullScreen && image != null) Modifier
+                    .semantics { contentDescription = pictureLabel }
+                    .clickable(onClickLabel = openLabel) { showFullScreen = true }
                 else Modifier
             ),
         contentAlignment = Alignment.Center

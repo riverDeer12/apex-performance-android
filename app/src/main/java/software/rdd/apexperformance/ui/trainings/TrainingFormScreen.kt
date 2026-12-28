@@ -1,6 +1,8 @@
 package software.rdd.apexperformance.ui.trainings
 
 import software.rdd.apexperformance.model.setFavoriteWorkout
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import software.rdd.apexperformance.ui.workouts.FavoriteStarButton
 import android.net.Uri
 import android.util.Log
@@ -640,14 +642,15 @@ class TrainingFormScreen private constructor(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable { onCheckedChange(!checked) }
+                .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
                 .padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(title, style = ApexText.body, modifier = Modifier.weight(1f))
+            // The row is the switch for TalkBack ("<title>, switch, off"); the Switch only shows it.
             Switch(
                 checked = checked,
-                onCheckedChange = onCheckedChange,
+                onCheckedChange = null,
                 colors = SwitchDefaults.colors(
                     checkedTrackColor = ApexColors.main,
                     checkedBorderColor = ApexColors.main,
