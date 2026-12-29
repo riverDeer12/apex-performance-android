@@ -28,7 +28,9 @@ data class Training(
     // coach (one session, one time); null on its own or from an older API.
     val sessionId: String? = null,
     // Who created, started, ended and completed it (API since 23.12.2026, in the lists of trainings).
-    val signature: Signature? = null
+    val signature: Signature? = null,
+    // What creating it did to the client's credits (API since 29.12.2026, only in the answer of POST trainings).
+    val credit: Credit? = null
 ) {
     @Serializable
     data class Signature(
@@ -39,6 +41,10 @@ data class Training(
     )
 
     // Role: "Coach", "Administrator", "Client" or "Staff". Name null: studio staff shown to a client.
+    // Outcome: "Taken", "AppointmentCharged", "AlreadyTakenToday", "NoCredits" or "NotUsed" (docs/TRAININGS_API.md).
+    @Serializable
+    data class Credit(val outcome: String, val creditsLeft: Int? = null)
+
     @Serializable
     data class SignaturePerson(val name: String? = null, val role: String = "Staff")
 
@@ -209,10 +215,17 @@ data class Training(
         // Sent as the session id to take a training out of its session.
         const val NO_SESSION = "00000000-0000-0000-0000-000000000000"
 
-        // Deletes the training (soft delete on the API, staff only).
-        suspend fun delete(id: String) {
-            ApiClient.requestData("trainings/$id", HttpMethod.DELETE)
+        // Deletes the training (soft delete on the API, staff only). True when the
+        // credit it took was given back to the client (API since 29.12.2026).
+        suspend fun delete(id: String): Boolean {
+            val data = ApiClient.requestData("trainings/$id", HttpMethod.DELETE)
+            return runCatching {
+                ApiClient.json.decodeFromString<DeleteResponse>(data.decodeToString()).creditReturned
+            }.getOrDefault(false)
         }
+
+        @Serializable
+        private data class DeleteResponse(val creditReturned: Boolean = false)
     }
 }
 

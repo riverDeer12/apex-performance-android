@@ -45,7 +45,8 @@ interface TrainingRemote {
 }
 
 object ApiTrainingRemote : TrainingRemote {
-    override suspend fun save(request: SaveTrainingRequest, id: String?): Training = Training.save(request, id)
+    override suspend fun save(request: SaveTrainingRequest, id: String?): Training =
+        Training.save(request, id).also { if (id == null) TrainingCreditNotices.add(it) }
     override suspend fun markStarted(training: Training, start: Instant): Training = training.settingTimes(start, null)
 }
 

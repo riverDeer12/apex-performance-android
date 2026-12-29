@@ -166,8 +166,11 @@ internal suspend fun toggleCompletion(training: Training): Training? = try {
 
 // Deletes the training and shows the result. Returns true when deleted.
 internal suspend fun deleteTraining(training: Training): Boolean = try {
-    Training.delete(training.id)
-    ToastManager.show(R.string.training_deleted_successfully, ToastType.SUCCESS)
+    val creditReturned = Training.delete(training.id)
+    ToastManager.show(
+        if (creditReturned) R.string.training_deleted_credit_returned else R.string.training_deleted_successfully,
+        ToastType.SUCCESS
+    )
     true
 } catch (e: Exception) {
     showError(e)
