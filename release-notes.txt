@@ -1,3 +1,2 @@
 Novosti:
-- Prekidači imaju naziv za TalkBack.
-- Uz veliki font početni ekran, Zaboravljena lozinka, Moj paket i vremena termina više se ne preklapaju i ne režu.
+- Kad klijent nema dovoljno kredita za termin ili pridruživanje, aplikacija to kaže riječima umjesto šifre 1306.

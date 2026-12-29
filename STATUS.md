@@ -5,19 +5,19 @@
 - **Projekt:** Apex Performance – Android
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
-- **Verzija:** 1.58 (57)
+- **Verzija:** 1.59 (58)
 - **Zadnje ažurirano:** 2026-12-29
 
 ## Zadnje isporučeno
+- 2026-12-29 1.59 (58): poruka „Klijent nema dovoljno kredita.” umjesto šifre 1306; na interno i zatvoreno testiranje
 - 2026-12-29 Greška 1306 (API: klijent nema dovoljno kredita) prevedena: „Klijent nema dovoljno kredita.” umjesto šifre pri odobravanju termina i zahtjeva; za sljedeću verziju
 - 2026-12-28 1.58 (57): pristupačnost (prekidači s nazivom za TalkBack, veliki font bez preklapanja); na interno i zatvoreno testiranje
 - 2026-12-28 Pristupačnost: prekidači s nazivom za TalkBack; uz veliki font kartica sljedećeg treninga, Zaboravljena lozinka, Moj paket i vremena termina bez preklapanja i rezanja; za sljedeću verziju
 - 2026-12-26 1.57 (56): trening s klijentima današnjeg termina, TalkBack oznake; na interno i zatvoreno testiranje
 - 2026-12-26 Današnji termin: „Trening s klijentima termina” otvara sesiju s njegovim klijentima (samo trener); za sljedeću verziju
-- 2026-12-26 TalkBack: „Odabrano” na odabranim stavkama, oznake strelica kalendara i slike u chatu; za sljedeću verziju
 
 ## Čeka
-- 1.58 (57) na internom i zatvorenom testiranju (sesija, Završi sesiju (N), potpis i stanje treninga, sesija iz termina); za objavu u produkciji treba dovoljno testera (na vlasniku).
+- 1.59 (58) na internom i zatvorenom testiranju (sesija, Završi sesiju (N), potpis i stanje treninga, sesija iz termina, poruka za grešku 1306); za objavu u produkciji treba dovoljno testera (na vlasniku).
 - Play Console i App Store Connect: prijavu za recenziju zamijeniti demo računom umjesto superadmina, zatim promijeniti lozinku superadmina (na vlasniku).
 
 ## Klijent
