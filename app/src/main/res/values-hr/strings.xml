@@ -200,6 +200,7 @@
     <string name="err_1300">Već postoji.</string>
     <string name="err_1301">Korisničko ime već postoji.</string>
     <string name="err_1302">E-mail već postoji.</string>
+    <string name="err_1306">Klijent nema dovoljno kredita.</string>
     <string name="err_1400">Greška pri spremanju.</string>
     <string name="err_1401">Greška pri slanju e-pošte.</string>
     <string name="err_1500">Previše pokušaja. Pričekaj malo pa pokušaj ponovno.</string>
