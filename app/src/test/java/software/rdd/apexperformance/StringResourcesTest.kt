@@ -78,6 +78,12 @@ class StringResourcesTest {
 
     // API values (error codes, request types) are looked up by resourceName(),
     // so a key that isn't already in that form could never be found.
+    // Error codes the API answers with (ErrorCodes on the API), so none is shown as a bare number.
+    @Test
+    fun apiErrorCodesHaveTexts() {
+        for (code in listOf("1201", "1306")) assertTrue(code, base.containsKey(resourceName(code)))
+    }
+
     @Test
     fun everyKeyIsInTheFormApiValuesAreLookedUpIn() {
         for (key in base.keys) assertEquals(key, resourceName(key))

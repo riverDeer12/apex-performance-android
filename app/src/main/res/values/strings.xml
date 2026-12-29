@@ -201,6 +201,7 @@
     <string name="err_1300">Already exists.</string>
     <string name="err_1301">Username already exists.</string>
     <string name="err_1302">Email already exists.</string>
+    <string name="err_1306">The client does not have enough credits.</string>
     <string name="err_1400">Saving error.</string>
     <string name="err_1401">Error sending email.</string>
     <string name="err_1500">Too many attempts. Please wait a moment and try again.</string>

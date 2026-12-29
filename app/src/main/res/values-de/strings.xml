@@ -200,6 +200,7 @@
     <string name="err_1300">Existiert bereits.</string>
     <string name="err_1301">Benutzername existiert bereits.</string>
     <string name="err_1302">E-Mail existiert bereits.</string>
+    <string name="err_1306">Der Kunde hat nicht genug Credits.</string>
     <string name="err_1400">Fehler beim Speichern.</string>
     <string name="err_1401">Fehler beim Senden der E-Mail.</string>
     <string name="err_1500">Zu viele Versuche. Warte kurz und versuche es erneut.</string>
