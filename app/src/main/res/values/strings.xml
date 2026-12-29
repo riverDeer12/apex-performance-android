@@ -588,6 +588,11 @@
     <string name="total_reps_per_training">Total reps per training</string>
     <string name="training_actions">Training actions</string>
     <string name="training_deleted_successfully">Training deleted.</string>
+    <string name="credit_taken">1 credit was taken from the client (%1$d left).</string>
+    <string name="credit_appointment_charged">No credit taken: the client had an approved appointment that day.</string>
+    <string name="credit_already_taken_today">No credit taken: one was already taken that day for another training.</string>
+    <string name="credit_no_credits">The client has no credits: the training is saved, no credit was taken.</string>
+    <string name="training_deleted_credit_returned">Training deleted. 1 credit was given back to the client.</string>
     <string name="training_duration">Duration</string>
     <string name="training_ended">End</string>
     <string name="training_in_progress">Training in progress</string>

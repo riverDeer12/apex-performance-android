@@ -587,6 +587,11 @@
     <string name="total_reps_per_training">Ripetizioni totali per allenamento</string>
     <string name="training_actions">Azioni allenamento</string>
     <string name="training_deleted_successfully">Allenamento eliminato.</string>
+    <string name="credit_taken">Al cliente è stato scalato 1 credito (rimasti: %1$d).</string>
+    <string name="credit_appointment_charged">Nessun credito scalato: il cliente aveva un appuntamento approvato quel giorno.</string>
+    <string name="credit_already_taken_today">Nessun credito scalato: quel giorno è già stato scalato per un altro allenamento.</string>
+    <string name="credit_no_credits">Il cliente non ha crediti: l\'allenamento è salvato, nessun credito scalato.</string>
+    <string name="training_deleted_credit_returned">Allenamento eliminato. Al cliente è stato restituito 1 credito.</string>
     <string name="training_duration">Durata</string>
     <string name="training_ended">Fine</string>
     <string name="training_in_progress">Allenamento in corso</string>

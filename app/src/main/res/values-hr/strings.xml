@@ -587,6 +587,11 @@
     <string name="total_reps_per_training">Ukupno ponavljanja po treningu</string>
     <string name="training_actions">Radnje treninga</string>
     <string name="training_deleted_successfully">Trening je obrisan.</string>
+    <string name="credit_taken">Klijentu je skinut 1 kredit (ostalo: %1$d).</string>
+    <string name="credit_appointment_charged">Kredit nije skinut: klijent je tog dana imao odobren termin.</string>
+    <string name="credit_already_taken_today">Kredit nije skinut: tog dana je već skinut za drugi trening.</string>
+    <string name="credit_no_credits">Klijent nema kredita: trening je spremljen, kredit nije skinut.</string>
+    <string name="training_deleted_credit_returned">Trening je obrisan. Klijentu je vraćen 1 kredit.</string>
     <string name="training_duration">Trajanje</string>
     <string name="training_ended">Kraj</string>
     <string name="training_in_progress">Trening je u tijeku</string>

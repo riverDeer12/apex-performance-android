@@ -587,6 +587,11 @@
     <string name="total_reps_per_training">Wiederholungen pro Training gesamt</string>
     <string name="training_actions">Trainingsaktionen</string>
     <string name="training_deleted_successfully">Training gelöscht.</string>
+    <string name="credit_taken">Dem Kunden wurde 1 Credit abgezogen (übrig: %1$d).</string>
+    <string name="credit_appointment_charged">Kein Credit abgezogen: Der Kunde hatte an diesem Tag einen bestätigten Termin.</string>
+    <string name="credit_already_taken_today">Kein Credit abgezogen: An diesem Tag wurde bereits einer für ein anderes Training abgezogen.</string>
+    <string name="credit_no_credits">Der Kunde hat keine Credits: Das Training ist gespeichert, kein Credit abgezogen.</string>
+    <string name="training_deleted_credit_returned">Training gelöscht. Dem Kunden wurde 1 Credit zurückgegeben.</string>
     <string name="training_duration">Dauer</string>
     <string name="training_ended">Ende</string>
     <string name="training_in_progress">Training läuft</string>
