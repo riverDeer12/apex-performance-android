@@ -1,2 +1,2 @@
 Novosti:
-- Kad klijent nema dovoljno kredita za termin ili pridruživanje, aplikacija to kaže riječima umjesto šifre 1306.
+- Kad trener spremi trening, aplikacija javi je li klijentu skinut kredit i koliko mu je ostalo, ili zašto nije skinut. Brisanje treninga javlja vraćen kredit.
